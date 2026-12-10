@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>html,body{margin:0;width:1500px;height:2100px;overflow:hidden;background:#050b1f}
+svg{display:block}</style></head><body>
+<svg id="s" width="1500" height="2100" viewBox="0 0 1500 2100" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="sky" cx="50%" cy="18%" r="85%">
+  <stop offset="0" stop-color="#1d3a78"/><stop offset=".45" stop-color="#0d1f4a"/><stop offset="1" stop-color="#040a1c"/></radialGradient>
+ <radialGradient id="starglow" cx="50%" cy="50%" r="50%">
+  <stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".18" stop-color="#f5d98a" stop-opacity=".55"/><stop offset=".5" stop-color="#d9a84a" stop-opacity=".15"/><stop offset="1" stop-color="#d9a84a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="inner" cx="50%" cy="72%" r="70%">
+  <stop offset="0" stop-color="#fff3c4"/><stop offset=".25" stop-color="#f6cf72"/><stop offset=".6" stop-color="#d08a2c"/><stop offset="1" stop-color="#6b3a12"/></radialGradient>
+ <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#fff2bf"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fbe7a6"/><stop offset=".5" stop-color="#e2b65a"/><stop offset="1" stop-color="#b98a2e"/></linearGradient>
+ <radialGradient id="ground" cx="50%" cy="0%" r="80%">
+  <stop offset="0" stop-color="#16244a"/><stop offset="1" stop-color="#060c20"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1500" height="2100" fill="url(#sky)"/>
+<g id="stars"></g>
+
+<!-- Star of Bethlehem -->
+<circle cx="750" cy="300" r="260" fill="url(#starglow)"/>
+<polygon points="750,1170 735,420 765,420" fill="url(#ray)" opacity=".5"/>
+<g transform="translate(750 300)">
+ <path d="M0,-150 L14,-14 L0,150 L-14,-14Z M-95,0 L-12,-12 L95,0 L-12,12Z" fill="#fff7dc"/>
+ <path d="M0,-150 L14,-14 L0,150 L-14,-14Z" fill="#fff7dc" transform="scale(1,1.0)"/>
+ <path d="M0,-70 L8,-8 L70,0 L8,8 L0,70 L-8,8 L-70,0 L-8,-8Z" fill="#fffef6" transform="rotate(45)"/>
+ <circle r="16" fill="#ffffff"/>
+</g>
+
+<!-- Title -->
+<text x="750" y="720" text-anchor="middle" font-family="Great Vibes" font-size="200" fill="url(#gold)" style="filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))">Feliz Navidad</text>
+<text x="750" y="815" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-weight="500" font-size="44" fill="#efe3c2" letter-spacing="0.5">«Hoy les ha nacido un Salvador, que es el Mesías, el Señor»</text>
+<text x="750" y="872" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="28" fill="#d9b765" letter-spacing="6">LUCAS 2, 11</text>
+
+<!-- distant hills & town -->
+<path d="M0,1560 Q220,1470 430,1530 T860,1500 T1250,1520 T1500,1490 L1500,2100 L0,2100Z" fill="#0c1838"/>
+<g fill="#0a1430">
+ <rect x="110" y="1470" width="70" height="80"/><rect x="170" y="1440" width="55" height="110"/><path d="M170,1440 a27,27 0 0 1 55,0Z"/>
+ <rect x="230" y="1490" width="80" height="60"/><rect x="1210" y="1460" width="70" height="90"/><rect x="1270" y="1430" width="50" height="120"/><path d="M1270,1430 a25,25 0 0 1 50,0Z"/><rect x="1320" y="1480" width="80" height="70"/>
+</g>
+<!-- palms -->
+<g fill="#081129" stroke="#081129">
+ <path d="M300,1700 Q310,1580 290,1470" fill="none" stroke-width="14"/>
+ <path d="M290,1470 q-70,-20 -120,30 q60,-15 120,-25Z M290,1470 q70,-25 125,25 q-60,-20 -125,-20Z M290,1470 q-40,-60 -110,-50 q60,15 110,55Z M290,1470 q40,-65 110,-55 q-60,15 -110,60Z M290,1470 q-5,-60 10,-90 q5,50 -10,90Z"/>
+ <path d="M1215,1720 Q1200,1610 1225,1520" fill="none" stroke-width="13"/>
+ <path d="M1225,1520 q-70,-20 -120,30 q60,-15 120,-25Z M1225,1520 q70,-25 125,25 q-60,-20 -125,-20Z M1225,1520 q-40,-60 -110,-50 q60,15 110,55Z M1225,1520 q40,-65 110,-55 q-60,15 -110,60Z"/>
+</g>
+
+<!-- stable glow -->
+<ellipse cx="750" cy="1640" rx="420" ry="330" fill="#f2b552" opacity=".22" filter="url(#soft)"/>
+<!-- stable interior -->
+<path d="M455,1355 L1045,1355 L1045,1860 L455,1860Z" fill="url(#inner)"/>
+<!-- figures -->
+<g fill="#0b1532">
+ <!-- Mary kneeling, veiled, facing the manger -->
+ <path d="M596,1508 q40,-14 58,22 q10,22 2,44 q-6,10 -14,12 q8,18 14,40 l34,22 q10,8 0,14 l-30,-6 q6,30 22,60 q16,30 14,62 l6,82 l-230,0 q6,-70 40,-120 q26,-38 36,-96 q8,-50 26,-92 q10,-28 32,-42Z"/>
+ <!-- Joseph standing, hooded, with staff -->
+ <path d="M902,1418 q34,-2 44,30 q6,22 -2,40 q34,18 44,66 q16,100 22,190 q4,60 12,116 l-186,0 q6,-90 14,-160 q8,-80 24,-140 q-14,-20 -12,-58 q4,-44 40,-84Z"/>
+ <path d="M1012,1455 q0,-32 -26,-32 q-24,2 -24,26" fill="none" stroke="#0b1532" stroke-width="9" stroke-linecap="round"/>
+ <rect x="1007" y="1452" width="9" height="408"/>
+ <path d="M948,1520 q30,20 60,40 l6,16 q-36,-10 -72,-30Z"/>
+ <!-- Joseph's hand reaching toward the Child -->
+ <path d="M890,1560 q-30,40 -56,80 l12,8 q30,-30 60,-70Z"/>
+ <!-- manger -->
+ <path d="M660,1735 l180,0 l-22,52 l-136,0Z"/>
+ <path d="M690,1780 l-30,80 l14,0 l30,-80Z M810,1780 l30,80 l-14,0 l-30,-80Z"/>
+</g>
+<!-- Baby halo & baby -->
+<circle cx="750" cy="1715" r="78" fill="url(#halo)"/>
+<path d="M670,1737 q12,-24 40,-26 q30,-6 55,-6 q40,0 65,26 q5,10 -8,8 l-142,6 q-14,2 -10,-8Z" fill="#fff8e6"/>
+<circle cx="702" cy="1716" r="17" fill="#fffaf0"/>
+<!-- straw -->
+<g stroke="#f7d98b" stroke-width="3" opacity=".9">
+ <line x1="672" y1="1740" x2="660" y2="1726"/><line x1="828" y1="1738" x2="842" y2="1724"/><line x1="690" y1="1738" x2="684" y2="1722"/><line x1="812" y1="1738" x2="820" y2="1722"/>
+</g>
+
+<!-- stable frame -->
+<g fill="#0a1229">
+ <path d="M400,1380 L750,1140 L1100,1380 L1072,1398 L750,1178 L428,1398Z"/>
+ <rect x="436" y="1350" width="28" height="510"/><rect x="1036" y="1350" width="28" height="510"/>
+ <rect x="740" y="1170" width="20" height="185"/>
+ <rect x="440" y="1345" width="620" height="18"/>
+</g>
+<!-- roof thatch lines -->
+<g stroke="#18264f" stroke-width="3"><line x1="470" y1="1360" x2="750" y2="1168"/><line x1="1030" y1="1360" x2="750" y2="1168"/></g>
+
+<!-- foreground ground -->
+<path d="M0,1830 Q380,1790 750,1855 T1500,1820 L1500,2100 L0,2100Z" fill="url(#ground)"/>
+<path d="M0,1900 Q400,1860 800,1920 T1500,1900 L1500,2100 L0,2100Z" fill="#050a1b"/>
+<!-- shepherd sheep -->
+<g fill="#0a132e"><ellipse cx="250" cy="1880" rx="48" ry="28"/><circle cx="300" cy="1868" r="16"/><rect x="225" y="1895" width="7" height="28"/><rect x="268" y="1895" width="7" height="28"/>
+<ellipse cx="1290" cy="1890" rx="44" ry="26"/><circle cx="1243" cy="1878" r="15"/><rect x="1270" y="1905" width="7" height="26"/><rect x="1305" y="1905" width="7" height="26"/></g>
+
+<!-- bottom dedication -->
+<text x="750" y="2010" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="34" fill="#d9b765" letter-spacing="8">PARA EL PADRE FERNANDO</text>
+
+<!-- frame -->
+<rect x="38" y="38" width="1424" height="2024" fill="none" stroke="#d4ae5c" stroke-width="3" opacity=".85"/>
+<rect x="52" y="52" width="1396" height="1996" fill="none" stroke="#d4ae5c" stroke-width="1.2" opacity=".6"/>
+</svg>
+<script>
+// deterministic stars
+let seed=7;const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const g=document.getElementById('stars');let h='';
+for(let i=0;i<260;i++){const x=60+r()*1380,y=60+r()*1400;const d=Math.hypot(x-750,y-300);if(d<230)continue;
+ if(y>900&&r()<.5)continue;
+ const s=r()<.08?2.8:(r()<.3?1.8:1.1);h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s}" fill="#fff7e0" opacity="${(0.35+r()*0.6).toFixed(2)}"/>`;
+ if(s>2.5)h+=`<path d="M${x},${y-9}L${x+1.2},${y}L${x},${y+9}L${x-1.2},${y}Z M${x-9},${y}L${x},${y-1.2}L${x+9},${y}L${x},${y+1.2}Z" fill="#fff7e0" opacity=".7"/>`;}
+g.innerHTML=h;
+</script>
+</body></html>
