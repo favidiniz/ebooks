@@ -41,3 +41,9 @@ Suggested caption: "Before the holiday rush takes over, give your business the g
   sage square with thin cream staircase L L S (S underlined), heavy grotesque "LATTE" (Arimo Bold, Helvetica/Arial-like, bundled),
   "LEGAL" regular + "SOLUTIONS" italic underlined. Still swap in the client's real PNG/SVG logo file if Fatima gets it.
 - Optional: an English caption with hashtags, a static cover, or a version with music.
+
+## Holiday flyers (static PNG, 1080x1350)
+- flyer.html (`?f=xmas` / `?f=ny`), rendered with `python render_flyers.py` -> out/Latte_Legal_Merry_Christmas.png, out/Latte_Legal_Happy_New_Year.png.
+- Christmas: forest bg, "Merry / Christmas" (gold circle), "Feliz Navidad", thank-you line, Canva garland (img/garland.png) on the gold thread.
+- New Year: sage bg, "Happy New Year / 2027" (forest circle), "Feliz Año Nuevo", clock at midnight + planner (img/clock.png).
+  Canva's filter blocked a champagne image, so the clock replaced it.
