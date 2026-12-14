@@ -17,7 +17,7 @@
   Canva's PNG export flattens onto white, so the alpha was rebuilt locally (rembg isnet / Canva's own mask aligned to the hi-res export).
 - The cover is fully composed on frame 0 (nothing fades in), so a slow connection never shows an empty slide;
   motion there is the gold glint on the circle, the gift's slow push-in and float, and snow. On slides 2-6 the photo and headline are also there from frame 0.
-- Fonts: Inter Display Bold (headlines), Inter (body), Lora Italic + Poppins Bold are bundled in fonts/ (Inter must be installed locally).
+- Fonts: Inter Display Bold (headlines), Inter (body), Lora Italic, Arimo (logo) and Poppins Bold are bundled in fonts/ (Inter must be installed locally).
 
 ## Concept: "Year-End Legal Checklist"
 1. Cover: "Wrap up your business / legally (circled in gold) / before you wrap the gifts."
@@ -37,6 +37,7 @@ Suggested caption: "Before the holiday rush takes over, give your business the g
 - Requirements: Python 3, `pip install playwright` + `playwright install chromium` (or set CHROME_PATH), ffmpeg.
 
 ## Pending
-- The logo is HAND-RECREATED in HTML (the `logo()` function) from a blurry screenshot (assets/logo_reference_screenshot.png).
-  Swap in the client's real PNG/SVG logo as soon as Fatima has it.
+- The logo is REBUILT as SVG (the `logo()` function) from Fatima's sharper screenshot of the "3 things you should NEVER do" post:
+  sage square with thin cream staircase L L S (S underlined), heavy grotesque "LATTE" (Arimo Bold, Helvetica/Arial-like, bundled),
+  "LEGAL" regular + "SOLUTIONS" italic underlined. Still swap in the client's real PNG/SVG logo file if Fatima gets it.
 - Optional: an English caption with hashtags, a static cover, or a version with music.
