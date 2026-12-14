@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<!-- Static holiday flyers, 1080x1350. ?f=xmas or ?f=ny. Render: python render_flyers.py -->
+<!-- Static holiday flyers. ?f=xmas | ny | xmas_story | ny_story (feed 1080x1350, story 1080x1920). Render: python render_flyers.py -->
 <style>
 @font-face{font-family:'Lora';font-style:italic;font-weight:500;src:url(fonts/lora-latin-500-italic.woff2) format('woff2')}
 @font-face{font-family:'Arimo';font-weight:700;src:url(fonts/arimo-latin-700-normal.woff2) format('woff2')}
@@ -8,7 +8,8 @@
 @font-face{font-family:'Arimo';font-weight:400;font-style:italic;src:url(fonts/arimo-latin-400-italic.woff2) format('woff2')}
 :root{--sage:#97A47B;--sage2:#B5C09A;--forest:#262E22;--cream:#F4EFE5;--gold:#CDB98C}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden}
+html,body{width:1080px;height:1920px;overflow:hidden}
+.slide.feed{bottom:auto;height:1350px}
 .slide{position:absolute;inset:0;overflow:hidden;font-family:'Inter',sans-serif;color:var(--cream)}
 .bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 0%, rgba(151,164,123,.25), transparent 70%),radial-gradient(800px 800px at 10% 100%, rgba(0,0,0,.35), transparent 70%),linear-gradient(160deg,#2E3829 0%,#232A1F 100%)}
 .bg.light{background:radial-gradient(900px 700px at 20% 0%, rgba(255,255,255,.25), transparent 70%),linear-gradient(160deg,#A3AF88 0%,#8D9A72 100%)}
@@ -36,11 +37,11 @@ const logo=(s,c,ink)=>{const k=s/252,w=Math.round(950*k),h=Math.round(254*k);
  <text x="552" y="230" font-family="Arimo" font-weight="400" font-style="italic" font-size="64" textLength="392" lengthAdjust="spacingAndGlyphs" fill="${c}">SOLUTIONS</text>
  <line x1="548" y1="244" x2="948" y2="244" stroke="${c}" stroke-width="3.5"/></svg>`};
 function rnd(seed){return()=>((seed=Math.imul(seed^seed>>>15,seed|1)+0x6D2B79F5|0)>>>0)/4294967296}
-function dots(n,seed,col,maxsz){const r=rnd(seed);let h='<div class="dots">';for(let i=0;i<n;i++){const z=r(),sz=3+z*maxsz;h+=`<i style="left:${r()*1080}px;top:${r()*1350}px;width:${sz}px;height:${sz}px;opacity:${.15+z*.4};background:${col}"></i>`}return h+'</div>'}
-const grain='<svg class="grain" width="1080" height="1350"><rect width="100%" height="100%" filter="url(#n)"/></svg>';
+function dots(n,seed,col,maxsz,H=1350){const r=rnd(seed);let h='<div class="dots">';for(let i=0;i<n;i++){const z=r(),sz=3+z*maxsz;h+=`<i style="left:${r()*1080}px;top:${r()*H}px;width:${sz}px;height:${sz}px;opacity:${.15+z*.4};background:${col}"></i>`}return h+'</div>'}
+const grain='<svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#n)"/></svg>';
 const circ=(w,h,col)=>`<svg style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:visible" width="${w}" height="${h}" viewBox="0 0 680 240" preserveAspectRatio="none"><path d="M40 150 C 20 40, 420 10, 600 60 C 700 95, 650 200, 420 215 C 220 228, 40 210, 30 140 C 25 100, 90 70, 160 60" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
 
-function xmas(){return `<div class="slide"><div class="bg"></div>${grain}${dots(60,7,'#F4EFE5',9)}
+function xmas(){return `<div class="slide feed"><div class="bg"></div>${grain}${dots(60,7,'#F4EFE5',9)}
  <div style="position:absolute;left:0;right:0;top:80px;display:flex;justify-content:center">${logo(84,'var(--sage)','#F4EFE5')}</div>
  <div class="tag" style="position:absolute;left:0;right:0;top:262px;text-align:center;color:var(--sage2)">SEASON'S GREETINGS · 2026</div>
  <h1 style="position:absolute;left:0;right:0;top:318px;text-align:center;font-size:132px;line-height:1">Merry</h1>
@@ -53,7 +54,7 @@ function xmas(){return `<div class="slide"><div class="bg"></div>${grain}${dots(
  <div class="tag" style="position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:18px;color:rgba(244,239,229,.7)">@LATTELEGALSOLUTIONS</div>
  </div>`}
 
-function ny(){return `<div class="slide"><div class="bg light"></div>${grain}${dots(70,21,'#E9D9A8',10)}
+function ny(){return `<div class="slide feed"><div class="bg light"></div>${grain}${dots(70,21,'#E9D9A8',10)}
  <div style="position:absolute;left:80px;top:80px">${logo(84,'var(--forest)','#F4EFE5')}</div>
  <div class="tag" style="position:absolute;left:80px;top:262px;color:var(--forest)">CHEERS TO A NEW CHAPTER</div>
  <h1 style="position:absolute;left:76px;top:316px;font-size:140px;line-height:.98;color:var(--forest)">Happy<br>New Year</h1>
@@ -65,5 +66,28 @@ function ny(){return `<div class="slide"><div class="bg light"></div>${grain}${d
  <div class="obj light" style="right:-20px;bottom:150px;width:470px;height:470px"><img src="img/clock.png"></div>
  <div class="tag" style="position:absolute;left:80px;bottom:60px;font-size:18px;color:rgba(38,46,34,.7)">@LATTELEGALSOLUTIONS</div>
  </div>`}
-document.getElementById('root').innerHTML=F=='ny'?ny():xmas();
+// Stories 1080x1920: keep content between ~y250 and ~y1600 (IG top bar / reply bar).
+function xmasStory(){return `<div class="slide"><div class="bg"></div>${grain}${dots(85,7,'#F4EFE5',9,1920)}
+ <div style="position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center">${logo(92,'var(--sage)','#F4EFE5')}</div>
+ <div class="tag" style="position:absolute;left:0;right:0;top:450px;text-align:center;color:var(--sage2);font-size:23px">SEASON'S GREETINGS · 2026</div>
+ <h1 style="position:absolute;left:0;right:0;top:515px;text-align:center;font-size:150px;line-height:1">Merry</h1>
+ <div style="position:absolute;left:50%;top:650px;transform:translateX(-50%)">
+  <div class="ser" style="font-size:200px;line-height:1.1;color:var(--sage2);padding:0 30px;white-space:nowrap">Christmas</div>${circ(960,270,'var(--gold)')}</div>
+ <div class="ser" style="position:absolute;left:0;right:0;top:925px;text-align:center;font-size:58px;color:var(--gold)">Feliz Navidad</div>
+ <p style="position:absolute;left:130px;right:130px;top:1030px;text-align:center;font-size:36px;line-height:1.45;font-weight:300;color:rgba(244,239,229,.88)">Thank you for trusting us with what matters most. Wishing you and your business peace, joy and a protected new year.</p>
+ <div class="thread" style="top:1580px;background:linear-gradient(90deg,rgba(205,185,140,.25),var(--gold),rgba(205,185,140,.25))"></div>
+ <div class="obj" style="left:-80px;right:-80px;top:1240px;height:400px"><img src="img/garland.png"></div>
+ </div>`}
+function nyStory(){return `<div class="slide"><div class="bg light"></div>${grain}${dots(95,21,'#E9D9A8',10,1920)}
+ <div style="position:absolute;left:80px;top:250px">${logo(92,'var(--forest)','#F4EFE5')}</div>
+ <div class="tag" style="position:absolute;left:80px;top:450px;color:var(--forest);font-size:23px">CHEERS TO A NEW CHAPTER</div>
+ <h1 style="position:absolute;left:76px;top:510px;font-size:156px;line-height:.98;color:var(--forest)">Happy<br>New Year</h1>
+ <div style="position:absolute;left:60px;top:810px">
+  <div class="ser" style="font-size:280px;line-height:1.05;color:var(--cream);padding:0 30px">2027</div>${circ(730,300,'var(--forest)')}</div>
+ <div class="ser" style="position:absolute;left:80px;top:1150px;font-size:58px;color:var(--forest)">Feliz Año Nuevo</div>
+ <p style="position:absolute;left:80px;top:1245px;width:500px;font-size:36px;line-height:1.45;color:var(--forest)">New year, new chapter. Let's make 2027 your most protected year yet.</p>
+ <div class="thread" style="top:1590px;background:linear-gradient(90deg,rgba(38,46,34,.5),rgba(38,46,34,.2))"></div>
+ <div class="obj light" style="right:-20px;top:1100px;width:500px;height:494px"><img src="img/clock.png"></div>
+ </div>`}
+document.getElementById('root').innerHTML={ny:ny,xmas:xmas,xmas_story:xmasStory,ny_story:nyStory}[F]();
 </script></body></html>
