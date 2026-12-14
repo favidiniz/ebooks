@@ -1,0 +1,42 @@
+# Latte Legal Solutions: animated holiday carousel
+
+## Context
+- Client: Latte Legal Solutions (@lattelegalsolutions), a business litigation lawyer in Miami, FL. Her posts are in English.
+- I'm Fatima, I run the marketing agency that makes her social content. Talk to me in Spanish; carousel copy stays in English.
+- Deliverable: a 6-slide Instagram carousel, each slide a 6 s MP4, 4:5 (1080x1350), 30 fps, no audio (music gets added in Instagram).
+- Brief: holiday-season concept tied to her field, keep her visual identity, elevate the aesthetic with a twist, keep it professional.
+
+## Brand line (from her feed, see assets/ig_*.png)
+- Sage green #97A47B, cream #F4EFE5, dark photo tones. Bold sans headlines + serif italic accents.
+- Her signature: one key word circled with a hand-drawn stroke (e.g. "NEVER").
+- Twist we added: deep forest bg #262E22 with paper grain, champagne gold #CDB98C accents only,
+  very soft snow, animated checkboxes, a gold "thread" line at y=1196 that continues across slides.
+- v2 (Fatima's feedback): the eucalyptus sprig is gone. Each slide now has a large realistic cut-out object sitting on the gold thread,
+  bottom right (img/*.png): gift (cover), contracts, invoices + brass calculator, gavel + pine, kraft folders, latte + sage gift (close).
+  Generated in Canva (generate-image), background removed in Canva (remove-background), exported at full size via a Canva design.
+  Canva's PNG export flattens onto white, so the alpha was rebuilt locally (rembg isnet / Canva's own mask aligned to the hi-res export).
+- The cover is fully composed on frame 0 (nothing fades in), so a slow connection never shows an empty slide;
+  motion there is the gold glint on the circle, the gift's slow push-in and float, and snow. On slides 2-6 the photo and headline are also there from frame 0.
+- Fonts: Inter Display Bold (headlines), Inter (body), Lora Italic + Poppins Bold are bundled in fonts/ (Inter must be installed locally).
+
+## Concept: "Year-End Legal Checklist"
+1. Cover: "Wrap up your business / legally (circled in gold) / before you wrap the gifts."
+2. 01 Review your contracts + pro tip
+3. 02 Follow up on unpaid invoices + pro tip
+4. 03 Update your agreements + pro tip
+5. 04 Organize your paper trail + quote "The person with the best paper trail wins." (her own line from a previous post)
+6. Close, sage bg: "Start 2027 protected." + CTA "DM us 'CHECKLIST'" + "Happy Holidays from" + logo
+Suggested caption: "Before the holiday rush takes over, give your business the gift of peace of mind. Save this checklist for your year-end review 🎄"
+
+## How it's built
+- slide.html: all 6 slides in one file; `?s=1..6` picks the slide. CSS animations get paused and stepped by `window.setT(seconds)`.
+  Copy for slides 2-5 is in the `items` array. Don't name a global `top` (it clashes with window.top).
+- render.py: Playwright screenshots every frame (JPEG) and pipes them into ffmpeg.
+  Check stills first (`python render.py stills 1,6 4.5`), then render the video once.
+- Join a preview: concat demuxer with `-c copy` (see out/).
+- Requirements: Python 3, `pip install playwright` + `playwright install chromium` (or set CHROME_PATH), ffmpeg.
+
+## Pending
+- The logo is HAND-RECREATED in HTML (the `logo()` function) from a blurry screenshot (assets/logo_reference_screenshot.png).
+  Swap in the client's real PNG/SVG logo as soon as Fatima has it.
+- Optional: an English caption with hashtags, a static cover, or a version with music.
