@@ -5,7 +5,7 @@ Los PNG sin fondo son transparentes. Además, cada pieza tiene su **SVG** vector
 
 | Carpeta | Contenido |
 |---|---|
-| `00_manual` | Manual de marca (PNG + PDF), hoja de paleta (PNG + PDF), códigos en `.txt` y variables `.css` |
+| `00_manual` | **Manual completo de 18 páginas** (`tryangle_manual-completo.pdf` y `paginas-manual-4k/` a 3840×2160), collages de presentación (mosaico y perspectiva, 7680 px), lámina resumen, hoja de paleta, `.txt` y `.css` |
 | `01_logo-principal` | Logo a color: transparente, fondo blanco y fondo crema (con y sin claim) |
 | `02_logo-vertical` | "try / angle": color, fondo blanco, negativo, blanco, monocromo azul y monocromo blanco |
 | `03_logo-monocromo` | Azul noche, negro y blanco (con y sin claim) |
