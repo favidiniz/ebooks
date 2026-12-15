@@ -45,6 +45,6 @@ Suggested caption: "Before the holiday rush takes over, give your business the g
 ## Holiday flyers (static PNG, 1080x1350)
 - flyer.html (`?f=xmas` / `ny` / `xmas_story` / `ny_story`), rendered with `python render_flyers.py` -> feed 1080x1350 and story 1080x1920 PNGs in out/ (*_Story.png).
 - Stories keep all content between y≈250 and y≈1600 (Instagram top bar and reply bar); no @handle there since the story shows the account.
-- Happy Holidays (NOT "Merry Christmas": Fatima asked for an inclusive greeting): forest bg, "Happy / Holidays" (gold circle), "Felices Fiestas", thank-you line, Canva garland (img/garland.png) on the gold thread.
+- Happy Holidays (NOT "Merry Christmas": Fatima asked for an inclusive greeting): forest bg, "Happy / Holidays" (gold circle), "Felices Fiestas", thank-you line, Canva garland (img/garland.png) (no gold line on the flyers: Fatima didn't like it).
 - New Year: sage bg, "Happy New Year / 2027" (forest circle), "Feliz Año Nuevo", clock at midnight + planner (img/clock.png).
   Canva's filter blocked a champagne image, so the clock replaced it.
