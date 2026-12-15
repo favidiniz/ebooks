@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<!-- 2nd anniversary invitation, festive version. ?v=feed (1080x1350) | story (1080x1920) | eventbrite (2160x1080, text inside the centre square). Render: python render_invitation.py -->
+<!-- 2nd anniversary invitation, festive version. ?v=feed (1080x1350) | story (1080x1920) | evite (1500x2100, 5:7 portrait card, no RSVP line: Evite has its own RSVP button) | eventbrite (2160x1080, unused). Render: python render_invitation.py -->
 <style>
 @font-face{font-family:'Cormorant';font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Cormorant';font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
@@ -40,7 +40,7 @@ const logo=(s,c,ink)=>{const k=s/252,w=Math.round(950*k),h=Math.round(254*k);
  <text x="306" y="230" font-family="Arimo" font-weight="400" font-size="64" textLength="214" lengthAdjust="spacingAndGlyphs" fill="${c}">LEGAL</text>
  <text x="552" y="230" font-family="Arimo" font-weight="400" font-style="italic" font-size="64" textLength="392" lengthAdjust="spacingAndGlyphs" fill="${c}">SOLUTIONS</text>
  <line x1="548" y1="244" x2="948" y2="244" stroke="${c}" stroke-width="3.5"/></svg>`};
-const S=V=='story'?{W:1080,H:1920,g:1.2,tag:19,pad:0,top:40}:V=='eventbrite'?{W:2160,H:1080,g:.8,tag:15,pad:560,top:0}:{W:1080,H:1350,g:1,tag:17,pad:0,top:0};
+const S=V=='evite'?{W:1500,H:2100,g:1.36,tag:23,pad:0,top:0}:V=='story'?{W:1080,H:1920,g:1.2,tag:19,pad:0,top:40}:V=='eventbrite'?{W:2160,H:1080,g:.8,tag:15,pad:560,top:0}:{W:1080,H:1350,g:1,tag:17,pad:0,top:0};
 const R=document.documentElement.style;R.setProperty('--H',S.H+'px');R.setProperty('--W',S.W+'px');R.setProperty('--tag',S.tag+'px');
 const g=v=>Math.round(v*S.g)+'px';
 function rnd(seed){return()=>((seed=Math.imul(seed^seed>>>15,seed|1)+0x6D2B79F5|0)>>>0)/4294967296}
@@ -49,13 +49,13 @@ const circ=`<svg style="position:absolute;left:50%;top:54%;transform:translate(-
 const venue=V=='eventbrite'?'':`
    <div class="cg" style="font-size:${g(40)};margin-top:${g(44)}">Quest Workspaces · Two Doral</div>
    <div style="font-family:Inter;font-weight:400;font-size:${g(22)};line-height:1.55;margin-top:${g(8)};color:#2F3829">The Event Space, 7th Floor (Suite 700) &amp; Outdoor Terrace<br>3750 NW 87th Avenue, Doral, FL 33178</div>
-   <div class="tag" style="margin-top:${g(40)};color:var(--gold-d)">KINDLY RSVP · @LATTELEGALSOLUTIONS</div>`;
+   ${V=='evite'?'':`<div class="tag" style="margin-top:${g(40)};color:var(--gold-d)">KINDLY RSVP · @LATTELEGALSOLUTIONS</div>`}`;
 const W=S.W,H=S.H,big=V=='eventbrite'?1:0;
 document.getElementById('root').innerHTML=`<div class="page"><div class="bg"></div>
  <svg class="grain" width="${W}" height="${H}"><rect width="100%" height="100%" filter="url(#n)"/></svg>
  ${bokeh(V=='eventbrite'?70:55,11)}
- <img class="deco" src="img/confetti.png" style="left:${big?-40:-120}px;top:${big?-110:-130}px;width:${big?760:600}px;transform:scaleX(-1) rotate(-12deg)">
- <img class="deco" src="img/confetti.png" style="right:${big?-40:-130}px;bottom:${big?-130:(V=='story'?-120:-200)}px;width:${big?760:600}px;transform:scaleX(-1) rotate(168deg)">
+ <img class="deco" src="img/confetti.png" style="left:${big?-40:(V=='evite'?-170:-120)}px;top:${big?-110:(V=='evite'?-180:-130)}px;width:${big?760:(V=='evite'?820:600)}px;transform:scaleX(-1) rotate(-12deg)">
+ <img class="deco" src="img/confetti.png" style="right:${big?-40:(V=='evite'?-180:-130)}px;bottom:${big?-130:(V=='story'?-120:(V=='evite'?-270:-200))}px;width:${big?760:(V=='evite'?820:600)}px;transform:scaleX(-1) rotate(168deg)">
  <div class="content" style="padding:${S.top}px ${S.pad}px 0">
    ${logo(Math.round(66*S.g),'var(--forest)','#FBF7EE')}
    <div class="tag" style="margin-top:${g(48)}">YOU'RE INVITED</div>

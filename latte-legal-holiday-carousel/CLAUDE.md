@@ -50,10 +50,12 @@ Suggested caption: "Before the holiday rush takes over, give your business the g
   Canva's filter blocked a champagne image, so the clock replaced it.
 
 ## Anniversary invitation (static PNG)
-- invitation.html (`?v=feed` 1080x1350 / `?v=story` 1080x1920 / `?v=eventbrite` 2160x1080), rendered with `python render_invitation.py` -> out/Latte_Legal_Anniversary_*.png.
-- It's the firm's 2nd anniversary. The Eventbrite banner (2:1) keeps all text in the centre square (Eventbrite crops a square thumbnail) and drops venue/RSVP (shown on the Eventbrite page).
+- invitation.html (`?v=feed` 1080x1350 / `?v=story` 1080x1920 / `?v=evite` 1500x2100), rendered with `python render_invitation.py` -> out/Latte_Legal_Anniversary_*.
+- It's the firm's 2nd anniversary. The client sends it through EVITE (not Eventbrite: an earlier Eventbrite banner was dropped).
+  Evite "Upload your own design": portrait/square/landscape, all text baked into the image, premium (paid) send, older guides say max 5 MB.
+  Evite version = 5:7 portrait card, delivered as JPG (~300 KB), no RSVP line (Evite has its own RSVP button).
 - v2 festive (v1 cream card + white roses on forest "looked like a funeral" per Fatima: avoid white flowers, dark bg and memorial-style frames):
   light sage bg with warm glow and gold bokeh, big gold-foil "2nd" (Cormorant), "Anniversary" in forest circled in gold, Canva gold confetti/streamers/balloons (img/confetti.png) in two corners.
 - Event: Friday, January 22, 2027, 6:00 PM, Quest Workspaces Two Doral, event space 7th floor (Suite 700) + outdoor terrace,
   3750 NW 87th Avenue, Doral, FL 33178 (researched: Quest's Suite 700 is the Two Doral location, which is in Doral, not the City of Miami).
-- Open point: RSVP line on the Instagram versions still says "Kindly RSVP · @lattelegalsolutions"; switch to Eventbrite wording if RSVPs go through Eventbrite.
+- Open point: RSVP line on the Instagram versions still says "Kindly RSVP · @lattelegalsolutions"; switch to Evite wording if RSVPs go through Evite.
