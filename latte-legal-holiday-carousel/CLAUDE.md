@@ -48,3 +48,10 @@ Suggested caption: "Before the holiday rush takes over, give your business the g
 - Happy Holidays (NOT "Merry Christmas": Fatima asked for an inclusive greeting): forest bg, "Happy / Holidays" (gold circle), "Felices Fiestas", thank-you line, Canva garland (img/garland.png) (no gold line on the flyers: Fatima didn't like it).
 - New Year: sage bg, "Happy New Year / 2027" (forest circle), "Feliz Año Nuevo", clock at midnight + planner (img/clock.png).
   Canva's filter blocked a champagne image, so the clock replaced it.
+
+## Anniversary invitation (static PNG)
+- invitation.html (`?v=feed` 1080x1350 / `?v=story` 1080x1920), rendered with `python render_invitation.py` -> out/Latte_Legal_Anniversary_Invitation(_Story).png.
+- Cream card with double gold frame on forest bg, Cormorant Garamond (bundled) + Inter, "Anniversary" circled in gold, Canva florals (img/florals.png) in two corners.
+- Event: Friday, January 22, 2027, 6:00 PM, Quest Workspaces Two Doral, event space 7th floor (Suite 700) + outdoor terrace,
+  3750 NW 87th Avenue, Doral, FL 33178 (researched: Quest's Suite 700 is the Two Doral location, which is in Doral, not the City of Miami).
+- Open points: which anniversary number (not shown), and the RSVP method (currently "Kindly RSVP · @lattelegalsolutions").

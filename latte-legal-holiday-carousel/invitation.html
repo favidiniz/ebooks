@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Anniversary invitation. ?v=feed (1080x1350) | story (1080x1920). Render: python render_invitation.py -->
+<style>
+@font-face{font-family:'Cormorant';font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant';font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant';font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Arimo';font-weight:700;src:url(fonts/arimo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Arimo';font-weight:400;src:url(fonts/arimo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Arimo';font-weight:400;font-style:italic;src:url(fonts/arimo-latin-400-italic.woff2) format('woff2')}
+:root{--sage:#97A47B;--sage-d:#6E7A56;--forest:#262E22;--cream:#F4EFE5;--gold:#CDB98C;--gold-d:#A8925E}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:var(--H);overflow:hidden;background:var(--forest)}
+.page{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;inset:0;background:radial-gradient(900px 800px at 50% 30%, rgba(151,164,123,.22), transparent 70%),linear-gradient(165deg,#2E3829 0%,#20271C 100%)}
+.grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay}
+.card{position:absolute;background:linear-gradient(170deg,#F8F4EC 0%,#F1EBDF 100%);box-shadow:0 40px 80px rgba(0,0,0,.45),0 8px 18px rgba(0,0,0,.3)}
+.card .paper{position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply}
+.card .frame{position:absolute;inset:26px;border:1.5px solid var(--gold-d)}
+.card .frame:after{content:'';position:absolute;inset:8px;border:.75px solid rgba(168,146,94,.6)}
+.content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--forest);padding:0 90px}
+.tag{font-family:'Inter';font-weight:500;font-size:var(--tag);letter-spacing:.42em;color:var(--sage-d);text-indent:.42em}
+.it{font-family:'Cormorant';font-style:italic;font-weight:500}
+.cg{font-family:'Cormorant';font-weight:600}
+.orn{display:flex;align-items:center;gap:16px;color:var(--gold-d)}
+.orn i{display:block;width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-d))}
+.orn i:last-child{transform:scaleX(-1)}
+.orn b{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--gold-d)}
+.when{display:flex;align-items:center;gap:34px}
+.when .side{font-family:'Inter';font-weight:500;font-size:var(--tag);letter-spacing:.32em;color:var(--forest);width:200px;padding:14px 0;border-top:1px solid var(--gold-d);border-bottom:1px solid var(--gold-d)}
+.flower{position:absolute;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35)) drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+</style></head><body>
+<div id="root"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 0"/></filter>
+<filter id="p"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .35 0"/></filter></svg>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'feed';
+const logo=(s,c,ink)=>{const k=s/252,w=Math.round(950*k),h=Math.round(254*k);
+ return `<svg class="logo" width="${w}" height="${h}" viewBox="0 0 950 254" style="display:block;overflow:visible">
+ <rect x="0" y="0" width="265" height="252" fill="${c}"/>
+ <g fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="square"><path d="M75 34 V102 H106"/><path d="M122 100 V164 H152"/><path d="M146 214 H210"/></g>
+ <text x="176" y="206" text-anchor="middle" font-family="Inter" font-weight="200" font-size="92" fill="${ink}">S</text>
+ <text x="304" y="162" font-family="Arimo" font-weight="700" font-size="204" textLength="642" lengthAdjust="spacingAndGlyphs" fill="${c}">LATTE</text>
+ <text x="306" y="230" font-family="Arimo" font-weight="400" font-size="64" textLength="214" lengthAdjust="spacingAndGlyphs" fill="${c}">LEGAL</text>
+ <text x="552" y="230" font-family="Arimo" font-weight="400" font-style="italic" font-size="64" textLength="392" lengthAdjust="spacingAndGlyphs" fill="${c}">SOLUTIONS</text>
+ <line x1="548" y1="244" x2="948" y2="244" stroke="${c}" stroke-width="3.5"/></svg>`};
+const S=V=='story'?{H:1920,card:[60,250,960,1420],g:1.16,tag:18}:{H:1350,card:[70,70,940,1210],g:1,tag:17};
+document.documentElement.style.setProperty('--H',S.H+'px');document.documentElement.style.setProperty('--tag',S.tag+'px');
+const g=v=>Math.round(v*S.g)+'px';
+const [cx,cy,cw,ch]=S.card;
+const circ=`<svg style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);overflow:visible" width="${V=='story'?760:700}" height="${V=='story'?210:190}" viewBox="0 0 680 240" preserveAspectRatio="none"><path d="M40 150 C 20 40, 420 10, 600 60 C 700 95, 650 200, 420 215 C 220 228, 40 210, 30 140 C 25 100, 90 70, 160 60" fill="none" stroke="#B9A06A" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+document.getElementById('root').innerHTML=`<div class="page"><div class="bg"></div>
+ <svg class="grain" width="1080" height="${S.H}"><rect width="100%" height="100%" filter="url(#n)"/></svg>
+ <div class="card" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px">
+  <svg class="paper" width="${cw}" height="${ch}"><rect width="100%" height="100%" filter="url(#p)"/></svg>
+  <div class="frame"></div>
+  <div class="content">
+   ${logo(V=='story'?78:66,'var(--forest)','#F4EFE5')}
+   <div class="tag" style="margin-top:${g(58)}">YOU ARE CORDIALLY INVITED</div>
+   <div class="it" style="font-size:${g(44)};margin-top:${g(22)};color:var(--sage-d)">to celebrate the</div>
+   <div style="position:relative;margin-top:${g(4)}"><div class="it" style="font-size:${V=='story'?168:150}px;line-height:1.05;padding:0 30px">Anniversary</div>${circ}</div>
+   <div class="it" style="font-size:${g(40)};margin-top:${g(10)};color:var(--sage-d)">of</div>
+   <div class="cg" style="font-size:${g(44)};white-space:nowrap;letter-spacing:${V=='story'?'.16em':'.2em'};text-indent:.2em;margin-top:${g(4)}">LATTE LEGAL SOLUTIONS</div>
+   <div class="orn" style="margin:${g(40)} 0 ${g(34)}"><i></i><b></b><i></i></div>
+   <div class="when">
+    <div class="side">FRIDAY</div>
+    <div><div class="tag" style="color:var(--forest);letter-spacing:.36em">JANUARY</div><div class="cg" style="font-size:${g(118)};line-height:.95">22</div><div class="tag" style="color:var(--forest);letter-spacing:.36em">2027</div></div>
+    <div class="side">6:00 PM</div>
+   </div>
+   <div class="orn" style="margin:${g(34)} 0 ${g(30)}"><i></i><b></b><i></i></div>
+   <div class="cg" style="font-size:${g(40)}">Quest Workspaces · Two Doral</div>
+   <div style="font-family:Inter;font-weight:400;font-size:${V=='story'?24:22}px;line-height:1.55;margin-top:${g(10)};color:#3B4535">The Event Space, 7th Floor (Suite 700) &amp; Outdoor Terrace<br>3750 NW 87th Avenue, Doral, FL 33178</div>
+   <div class="tag" style="margin-top:${g(46)};color:var(--gold-d)">KINDLY RSVP · @LATTELEGALSOLUTIONS</div>
+  </div>
+ </div>
+ <img class="flower" src="img/florals.png" style="left:${cx-120}px;top:${cy-95}px;width:390px">
+ <img class="flower" src="img/florals.png" style="left:${cx+cw-270}px;top:${cy+ch-105}px;width:390px;transform:rotate(180deg)">
+</div>`;
+</script></body></html>
