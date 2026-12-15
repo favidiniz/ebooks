@@ -1,0 +1,42 @@
+TRYANGLE — KIT DE MARCA 2026
+Creative Studio · Ideas que se mueven
+
+QUÉ HAY EN CADA CARPETA
+
+01_Logos
+   PNG_sin-fondo/     Logos con fondo transparente en alta resolución: principal, vertical, monocromo, negativo y variaciones de color.
+   PNG_con-fondo/     Logos listos para usar sobre fondo:
+                        Presentacion-16x9  (3840×2160, PowerPoint / Keynote / YouTube)
+                        Cuadrado-1x1       (3000×3000, posts de Instagram / LinkedIn / foto de perfil)
+                        Historia-9x16      (2160×3840, stories / reels / TikTok)
+                      Cada formato tiene horizontal, horizontal con claim y vertical, sobre los fondos oficiales:
+                      Azul Noche, Blanco, Azul Cielo, Rosa, Morado, Gradiente Noche y Gradiente Play.
+   SVG_vectores/      Los mismos logos en vector, para imprenta, web o cualquier tamaño.
+
+02_Isotipo-y-triangulos
+   PNG_sin-fondo/     El triángulo (play) en todos los colores: sólido, liso y contorno, más los triángulos suaves.
+   PNG_con-fondo/     El isotipo sobre cada fondo oficial en 16:9, 1:1 y 9:16.
+   SVG_vectores/
+
+03_Iconos-de-perfil  El isotipo dentro de círculo, cuadrado y cuadrado redondeado (foto de perfil, favicon, app).
+04_Elementos-graficos Arcos y texturas spray (PNG transparente).
+
+05_Paleta-de-color
+   00_Paleta-completa_Tryangle.png    Hoja con todos los colores y sus códigos.
+   Muestras-PNG/       Una muestra por color. El nombre del archivo lleva el nombre y el código HEX.
+   Archivos-de-paleta/ .txt (HEX, RGB, CMYK y tintes), .ase (Adobe Illustrator / Photoshop / InDesign),
+                       .gpl (GIMP / Inkscape), .css y .json.
+
+06_Gradientes        Play, Noche, Chispa y Brisa (los cuatro oficiales), más Portada y Cierre. En 16:9, 1:1 y 9:16.
+07_Tipografias       Outfit (titulares y textos) e Instrument Serif Italic (el acento en cursiva).
+                     Instala las estáticas de Outfit para PowerPoint y Word. Son gratuitas (licencia OFL).
+08_Brand-Book        Brand book final (v5) en PDF, las páginas en 4K, las vistas de presentación y las versiones anteriores.
+09_Mockups           Teléfono, mano, rótulo, pantalla de evento, papelería y tote.
+10_Templates-PowerPoint  Template «Planes y servicios»: .pptx editable, fondos 4K y ejemplos.
+11_Propuestas        Propuesta de contenido en PDF.
+
+REGLAS RÁPIDAS
+· Fondos: SIEMPRE Blanco, Azul Noche, Azul Cielo, Rosa o Morado.
+· Verde Lima y Naranja son chispas: un detalle por pieza, máximo 10%. Nunca de fondo sólido.
+· Gradientes: máximo uno por pieza, con texto en Blanco o Azul Noche, grande.
+· El play del logo es rosa, salvo sobre Rosa o Morado, donde el logo va todo en blanco.

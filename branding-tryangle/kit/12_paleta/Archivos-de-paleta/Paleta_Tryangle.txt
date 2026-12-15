@@ -1,0 +1,26 @@
+PALETA TRYANGLE — Creative Studio
+
+Fondos permitidos: Azul Noche, Blanco, Azul Cielo, Rosa Play y Morado Eléctrico.
+Chispas (solo detalles, máx. 10% de la pieza): Verde Lima y Naranja Vibrante.
+
+Azul Noche         HEX #07112B   RGB   7  17  43   CMYK 84 60 0 83        Fondo · núcleo
+Rosa Play          HEX #EE1877   RGB 238  24 119   CMYK 0 90 50 7         Fondo · acción
+Morado Eléctrico   HEX #7315A9   RGB 115  21 169   CMYK 32 88 0 34        Fondo · eventos
+Azul Cielo         HEX #ABD5FD   RGB 171 213 253   CMYK 32 16 0 1         Fondo · aprender
+Blanco             HEX #FFFFFF   RGB 255 255 255   CMYK 0 0 0 0           Fondo · aire
+Verde Lima         HEX #CEF059   RGB 206 240  89   CMYK 14 0 63 6         Chispa · solo detalle
+Naranja Vibrante   HEX #FD6E27   RGB 253 110  39   CMYK 0 57 85 1         Chispa · solo detalle
+
+TINTES (paleta extendida, 50 → 700; 500 = color base)
+Azul Noche         50:#EBECEE  100:#CDCFD5  200:#9CA0AA  300:#6A7080  400:#394155  500:#07112B  600:#060F26  700:#050D21
+Rosa Play          50:#FEEDF4  100:#FCD1E4  200:#F8A3C9  300:#F574AD  400:#F14692  500:#EE1877  600:#C01768  700:#921559
+Morado Eléctrico   50:#F4ECF8  100:#E3D0EE  200:#C7A1DD  300:#AB73CB  400:#8F44BA  500:#7315A9  600:#5D1490  700:#481377
+Azul Cielo         50:#F8FCFF  100:#EEF7FF  200:#DDEEFE  300:#CDE6FE  400:#BCDDFD  500:#ABD5FD  600:#8AAED3  700:#6987A9
+Verde Lima         50:#FBFEF2  100:#F5FCDE  200:#EBF9BD  300:#E2F69B  400:#D8F37A  500:#CEF059  600:#A6C350  700:#7E9747
+Naranja Vibrante   50:#FFF3EE  100:#FFE2D4  200:#FEC5A9  300:#FEA87D  400:#FD8B52  500:#FD6E27  600:#CC5B28  700:#9B4929
+
+GRADIENTES OFICIALES
+Play     #EE1877 · #7315A9 · #FD6E27   Portadas, campañas, el cover del álbum
+Noche    #07112B · #7315A9 · #EE1877   Fondos web, presentaciones, vídeo
+Chispa   #FD6E27 · #EE1877 · #CEF059   Ofertas y momentos de máxima energía
+Brisa    #ABD5FD · #7315A9 · #CEF059   Contenido educativo y aire en layouts
