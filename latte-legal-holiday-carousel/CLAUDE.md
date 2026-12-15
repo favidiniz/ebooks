@@ -50,8 +50,9 @@ Suggested caption: "Before the holiday rush takes over, give your business the g
   Canva's filter blocked a champagne image, so the clock replaced it.
 
 ## Anniversary invitation (static PNG)
-- invitation.html (`?v=feed` 1080x1350 / `?v=story` 1080x1920), rendered with `python render_invitation.py` -> out/Latte_Legal_Anniversary_Invitation(_Story).png.
+- invitation.html (`?v=feed` 1080x1350 / `?v=story` 1080x1920 / `?v=eventbrite` 2160x1080), rendered with `python render_invitation.py` -> out/Latte_Legal_Anniversary_*.png.
+- It's the firm's 2nd anniversary. The Eventbrite banner (2:1) keeps all text in the centre square (Eventbrite crops a square thumbnail) and drops venue/RSVP (shown on the Eventbrite page).
 - Cream card with double gold frame on forest bg, Cormorant Garamond (bundled) + Inter, "Anniversary" circled in gold, Canva florals (img/florals.png) in two corners.
 - Event: Friday, January 22, 2027, 6:00 PM, Quest Workspaces Two Doral, event space 7th floor (Suite 700) + outdoor terrace,
   3750 NW 87th Avenue, Doral, FL 33178 (researched: Quest's Suite 700 is the Two Doral location, which is in Doral, not the City of Miami).
-- Open points: which anniversary number (not shown), and the RSVP method (currently "Kindly RSVP · @lattelegalsolutions").
+- Open point: RSVP line on the Instagram versions still says "Kindly RSVP · @lattelegalsolutions"; switch to Eventbrite wording if RSVPs go through Eventbrite.
