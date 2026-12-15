@@ -1,0 +1,125 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel Enero completado</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9AA5C;--hi:#EBD7A0;--lo:#8F7030;--iv:#F5F2EB}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#0C0B09}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0C0B09;font-family:Montserrat,sans-serif;color:var(--iv)}
+.sc{position:absolute;inset:0;opacity:0}
+@keyframes keep{from{opacity:1}to{opacity:1}}
+@keyframes scin{from{opacity:0}to{opacity:1}}
+@keyframes scout{from{opacity:1}to{opacity:0}}
+@keyframes whipIn{from{opacity:1;transform:translateX(100%);filter:blur(24px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes punchScene{from{opacity:0;transform:scale(1.25);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+.bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:saturate(.22) brightness(.55) contrast(1.08)}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 50%,transparent 40%,rgba(8,7,5,.78) 100%)}
+#grain{position:absolute;inset:0;z-index:50;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>")}
+@keyframes drift{from{transform:scale(1.12)}to{transform:scale(1.03)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes hide{from{opacity:1}to{opacity:0}}
+@keyframes fadeup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes punchIn{from{transform:scale(1.35)}to{transform:none}}
+@keyframes panList{from{transform:none}to{transform:translateY(-60px) scale(1.12)}}
+@keyframes zoomItem{from{transform:none}to{transform:translateY(-345px) scale(1.75)}}
+@keyframes slideIn{from{transform:translateX(700px)}to{transform:none}}
+@keyframes panR{from{transform:scale(1.15) translateX(-60px)}to{transform:scale(1.15) translateX(60px)}}
+@keyframes panL{from{transform:scale(1.15) translateX(60px)}to{transform:scale(1.15) translateX(-60px)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes punchZoom{from{transform:scale(1.5)}to{transform:scale(1.05)}}
+@keyframes slowZoom{from{transform:scale(1.05)}to{transform:scale(1.14)}}
+@keyframes wipeD{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes outlIn{from{opacity:0;transform:scale(.9)}20%{opacity:1}to{opacity:1;transform:scale(1.05)}}
+@keyframes approach{from{transform:scale(.92) translateY(30px)}to{transform:scale(1.04)}}
+@keyframes pullback{from{transform:scale(1.2)}to{transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes sweep{from{transform:translateX(-120%) skewX(-12deg)}to{transform:translateX(380%) skewX(-12deg)}}
+@keyframes wrise{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+.tx{position:absolute;left:60px;right:60px;text-align:center;z-index:20;font:500 84px/1.04 "Cormorant Garamond",serif;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em}
+.w{display:inline-block;animation:wrise .55s cubic-bezier(.16,1,.3,1) both}
+.cap{position:absolute;left:60px;right:60px;text-align:center;z-index:20;font:700 26px Montserrat;letter-spacing:.2em;text-transform:uppercase;color:var(--hi);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.nw{position:absolute;inset:0}
+.note{position:absolute;left:200px;top:560px;width:680px}
+.note>img{width:100%;display:block;filter:drop-shadow(0 50px 60px rgba(0,0,0,.8))}
+.pg{position:absolute;inset:0;mix-blend-mode:multiply;color:#1E1A14}
+.ti{position:absolute;left:0;right:0;top:11%;text-align:center;font:italic 500 96px/1 "Cormorant Garamond",serif}
+.yr{position:absolute;left:0;right:0;top:21.5%;text-align:center;font:700 20px Montserrat;letter-spacing:.5em;color:#8F7030;padding-left:.5em}
+.it{position:absolute;left:11%;right:8%;display:flex;align-items:center;gap:26px;font:500 48px/1 "Cormorant Garamond",serif;padding-bottom:22px;border-bottom:1.5px solid rgba(143,112,48,.35)}
+.bx{position:relative;flex:none;width:50px;height:50px;border:2.5px solid #8F7030;border-radius:8px}
+.ck svg{position:absolute;left:-6px;top:-14px;width:66px;height:66px;fill:none;stroke:#8F7030;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw .45s ease both;animation-delay:inherit}
+.ck{animation:fade .01s both}
+.ar{position:absolute;inset:0;z-index:15;overflow:visible}
+.ar{filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.ar path{fill:none;stroke:#B8933F;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw .6s cubic-bezier(.6,0,.2,1) both}
+.prod{position:absolute;z-index:10}
+.prod img{width:100%;display:block;filter:drop-shadow(0 40px 50px rgba(0,0,0,.75))}
+.shd{position:absolute;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(8px);z-index:9}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(245,242,235,.09),transparent);z-index:5}
+.half{position:absolute;left:0;width:1080px;height:960px;overflow:hidden}
+.half img{width:100%;height:100%;object-fit:cover;display:block}
+.divl{position:absolute;left:0;right:0;top:958px;height:4px;background:var(--gold);z-index:12;transform-origin:left}
+.band{position:absolute;left:0;right:0;top:820px;margin:0 auto;width:max-content;max-width:940px;z-index:20;text-align:center;background:rgba(12,11,9,.86);border:1.5px solid rgba(201,170,92,.7);border-radius:22px;padding:26px 46px;font:500 66px/1.08 "Cormorant Garamond",serif;color:var(--iv)}
+.band small{display:block;font:800 20px Montserrat;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.card{position:absolute;z-index:10;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1.5px rgba(201,170,92,.55),0 60px 90px -40px rgba(0,0,0,.9)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.sweep{position:absolute;top:-20%;bottom:-20%;width:35%;left:0;background:linear-gradient(100deg,transparent,rgba(255,240,210,.3),transparent);mix-blend-mode:screen;animation:sweep 1.2s ease-in-out both}
+.strip{position:absolute;top:0;width:360px;height:1920px;overflow:hidden;border-right:3px solid #0C0B09}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.shade3{position:absolute;inset:0;background:rgba(8,7,5,.35);z-index:5}
+.outl{position:absolute;left:0;right:0;top:600px;text-align:center;z-index:6;font:800 190px/1 Montserrat;letter-spacing:.02em;color:transparent;-webkit-text-stroke:2px rgba(235,215,160,.45)}
+.logo{position:absolute;left:50%;top:230px;width:300px;margin-left:-150px;z-index:20;background:#FBF8F1;padding:16px 22px;border-radius:14px}
+.logo img{width:100%;display:block}
+.nm{position:absolute;left:0;right:0;top:650px;text-align:center;z-index:20}
+.nm span{display:inline-block;background:rgba(12,11,9,.8);border:1.5px solid rgba(201,170,92,.6);border-radius:999px;padding:14px 34px 14px 40px;font:800 26px Montserrat;letter-spacing:.3em;text-transform:uppercase;color:var(--hi)}
+.cta{position:absolute;left:0;right:0;top:1440px;display:flex;justify-content:center;z-index:20}
+.sl{display:flex;align-items:center;gap:18px;background:rgba(12,11,9,.82);border:1.5px solid rgba(201,170,92,.7);border-radius:20px;padding:22px 32px;font:600 28px/1.3 Montserrat;color:#E6DCC6}
+.sl svg{width:44px;height:44px;color:var(--gold);flex:none}.sl b{color:var(--hi)}
+.rif{position:absolute;left:0;right:0;top:1600px;text-align:center;z-index:20;font:700 18px Montserrat;letter-spacing:.24em;color:#CFC6B4}
+</style></head><body>
+<div id="st">
+<div class="sc" style="animation:keep .4s cubic-bezier(.12,.9,.25,1) -1s both,scout .35s ease-in 7.05s forwards"><div class="bg" style="background-image:url(assets/reel/linen.jpg);animation:drift 7.4s linear 0s both"></div><div class="vig"></div>
+<div class="nw" style="animation:punchIn 0.6s cubic-bezier(.12,.9,.25,1) 0s both"><div class="nw" style="transform-origin:50% 40%;animation:panList 0.7s cubic-bezier(.2,.7,.2,1) 2.5s both"><div class="nw" style="transform-origin:50% 70%;animation:zoomItem 0.55s cubic-bezier(.12,.9,.25,1) 5.2s both">
+  <div class="note"><img src="assets/reel2/note.png" alt=""><div class="pg"><div class="ti">Enero</div><div class="yr">2027</div><div class="it" style="top:34%"><i class="bx"><span class="ck" style="animation-delay:2.9s"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg></span></i><span>La cuesta de enero</span></div><div class="it" style="top:48%"><i class="bx"><span class="ck" style="animation-delay:3.5s"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg></span></i><span>Volver a clases</span></div><div class="it" style="top:62%"><i class="bx"><span class="ck" style="animation-delay:4.1s"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg></span></i><span>Esperar la quincena</span></div><div class="it" style="top:76%"><i class="bx"></i><span>Descansar de verdad</span></div></div></div></div></div></div>
+<div class="tx " style="top:250px;font-size:104px;animation:hide 0.3s ease 2.35s both"><span class="wm"><span class="w" style="animation-delay:0.20s">Enero:</span></span><br><span class="wm"><span class="w" style="animation-delay:0.27s">completado.</span></span></div>
+<svg class="ar" viewBox="0 0 1080 1920"><path pathLength="1" style="animation-delay:5.9s" d="M930 1450 C935 1300 915 1170 880 1080"/><path pathLength="1" style="animation-delay:6.5s" d="M856 1108 L878 1074 L906 1104"/></svg>
+<div class="tx " style="top:1560px;font-size:76px;"><span class="wm"><span class="w" style="animation-delay:5.70s">Faltó</span></span> <span class="wm"><span class="w" style="animation-delay:5.77s">lo</span></span> <span class="wm"><span class="w" style="animation-delay:5.84s">más</span></span> <span class="wm"><span class="w" style="animation-delay:5.91s">importante.</span></span></div></div><div class="sc" style="animation:whipIn .4s cubic-bezier(.12,.9,.25,1) 7.4s both,scout .35s ease-in 9.45s forwards"><div class="bg" style="background-image:url(assets/reel/satin.jpg);transform:scale(1.15)"></div><div class="vig"></div>
+<div class="glow" style="left:40px;top:800px;width:1000px;height:600px"></div>
+<div class="prod" style="left:70px;top:860px;width:940px;animation:slideIn 0.75s cubic-bezier(.12,.9,.25,1) 7.4s both"><img src="assets/reel2/therapy.png" alt=""></div>
+<div class="shd" style="left:150px;top:1300px;width:780px;animation:fade 0.6s ease 7.8s both"></div>
+<div class="tx " style="top:380px;font-size:96px;"><span class="wm"><span class="w" style="animation-delay:7.75s">Eso</span></span> <span class="wm"><span class="w" style="animation-delay:7.82s">lo</span></span> <span class="wm"><span class="w" style="animation-delay:7.89s">arreglamos.</span></span></div></div><div class="sc" style="animation:whipIn .4s cubic-bezier(.12,.9,.25,1) 9.8s both,scout .35s ease-in 12.05s forwards"><div class="half" style="top:0"><img src="assets/reel2/top.jpg" alt="" style="animation:panR 2.6s linear 9.8s both"></div>
+<div class="half" style="top:960px"><img src="assets/reel2/side.jpg" alt="" style="animation:panL 2.6s linear 9.8s both"></div>
+<div class="divl" style="animation:grow 0.5s cubic-bezier(.2,.7,.2,1) 10.0s both"></div>
+<div class="band" style="animation:pop 0.5s cubic-bezier(.12,.9,.25,1) 10.2s both"><small>Therapy Pillow</small>Capa tipo pillow<br>envolvente</div></div><div class="sc" style="animation:punchScene .4s cubic-bezier(.12,.9,.25,1) 12.4s both,scout .35s ease-in 14.45s forwards"><div class="bg" style="background-image:url(assets/reel/linen.jpg);transform:scaleX(-1) scale(1.1)"></div><div class="vig"></div>
+<div class="card" style="left:110px;top:520px;width:860px;height:1050px"><img src="assets/reel2/label.jpg" alt="" style="object-position:50% 45%;transform-origin:45% 45%;animation:punchZoom 0.6s cubic-bezier(.12,.9,.25,1) 12.5s both,slowZoom 1.8s linear 13.1s both"><div class="sweep" style="animation-delay:13.0s"></div></div>
+<div class="tx " style="top:270px;font-size:100px;"><span class="wm"><span class="w" style="animation-delay:12.60s">Núcleo</span></span> <span class="wm"><span class="w" style="animation-delay:12.67s">firme.</span></span></div>
+<div class="cap" style="top:1620px;animation:fadeup 0.6s cubic-bezier(.2,.7,.2,1) 13.1s both">Favorece la alineación de la columna</div></div><div class="sc" style="animation:keep .4s cubic-bezier(.12,.9,.25,1) 14.8s both,scout .35s ease-in 17.05s forwards"><div class="strip" style="left:0;animation:wipeD 0.45s cubic-bezier(.12,.9,.25,1) 14.85s both"><img src="assets/reel2/top.jpg" alt="" style="object-position:30% 50%"></div>
+<div class="strip" style="left:360px;animation:wipeU 0.45s cubic-bezier(.12,.9,.25,1) 15.05s both"><img src="assets/reel2/side.jpg" alt="" style="object-position:50% 40%"></div>
+<div class="strip" style="left:720px;animation:wipeD 0.45s cubic-bezier(.12,.9,.25,1) 15.25s both"><img src="assets/reel2/label.jpg" alt="" style="object-position:40% 45%"></div>
+<div class="shade3"></div>
+<div class="band" style="top:700px;animation:pop 0.5s cubic-bezier(.12,.9,.25,1) 15.5s both">Ortopédico.</div>
+<div class="band" style="top:1000px;animation:pop 0.5s cubic-bezier(.12,.9,.25,1) 16.0s both">8 años de garantía.</div></div><div class="sc" style="animation:whipIn .4s cubic-bezier(.12,.9,.25,1) 17.4s both,scout .35s ease-in 19.45s forwards"><div class="bg" style="background-image:url(assets/reel/satin.jpg);transform:scaleY(-1) scale(1.12)"></div><div class="vig"></div>
+<div class="outl" style="animation:outlIn 2.4s linear 17.4s both">THERAPY</div>
+<div class="prod" style="left:110px;top:820px;width:860px;animation:approach 2.4s cubic-bezier(.2,.7,.2,1) 17.4s both"><img src="assets/reel2/therapy.png" alt=""></div>
+<div class="shd" style="left:180px;top:1240px;width:720px"></div>
+<div class="tx " style="top:330px;font-size:78px;"><span class="wm"><span class="w" style="animation-delay:17.60s">Bienestar</span></span> <span class="wm"><span class="w" style="animation-delay:17.67s">y</span></span> <span class="wm"><span class="w" style="animation-delay:17.74s">confort</span></span><br><span class="wm"><span class="w" style="animation-delay:17.81s">en</span></span> <span class="wm"><span class="w" style="animation-delay:17.88s">un</span></span> <span class="wm"><span class="w" style="animation-delay:17.95s">solo</span></span> <span class="wm"><span class="w" style="animation-delay:18.02s">colchón.</span></span></div></div><div class="sc" style="animation:punchScene .4s cubic-bezier(.12,.9,.25,1) 19.8s both,scout .35s ease-in 21.85s forwards"><div class="bg" style="background-image:url(assets/reel/linen.jpg);transform:scale(1.15)"></div><div class="vig"></div>
+<div class="nw" style="transform-origin:50% 70%;transform:translateY(-345px) scale(1.75)"><div class="note"><img src="assets/reel2/note.png" alt=""><div class="pg"><div class="ti">Enero</div><div class="yr">2027</div><div class="it" style="top:34%"><i class="bx"><span class="ck" style="animation-delay:1s"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg></span></i><span>La cuesta de enero</span></div><div class="it" style="top:48%"><i class="bx"><span class="ck" style="animation-delay:1s"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg></span></i><span>Volver a clases</span></div><div class="it" style="top:62%"><i class="bx"><span class="ck" style="animation-delay:1s"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg></span></i><span>Esperar la quincena</span></div><div class="it" style="top:76%"><i class="bx"><span class="ck" style="animation-delay:20.4s"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg></span></i><span>Descansar de verdad</span></div></div></div></div>
+<div class="tx " style="top:1520px;font-size:110px;"><span class="wm"><span class="w" style="animation-delay:20.00s">Ahora</span></span> <span class="wm"><span class="w" style="animation-delay:20.07s">sí.</span></span></div></div><div class="sc" style="animation:scin .4s cubic-bezier(.12,.9,.25,1) 22.2s both,scout .35s ease-in 98.65s forwards"><div class="bg" style="background-image:url(assets/reel/satin.jpg);animation:drift 3.8s linear 22.2s both"></div><div class="vig"></div>
+<div class="glow" style="left:40px;top:820px;width:1000px;height:560px"></div>
+<div class="prod" style="left:150px;top:880px;width:780px;animation:pullback 2s cubic-bezier(.2,.7,.2,1) 22.2s both"><img src="assets/reel2/therapy.png" alt=""></div>
+<div class="shd" style="left:210px;top:1240px;width:660px"></div>
+<div class="logo" style="animation:fade 0.6s ease 22.3s both"><img src="assets/logo-dark.png" alt="Colchones Imperia"></div>
+<div class="tx " style="top:410px;font-size:84px;"><span class="wm"><span class="w" style="animation-delay:22.50s">Febrero,</span></span> <span class="wm"><span class="w" style="animation-delay:22.57s">te</span></span> <span class="wm"><span class="w" style="animation-delay:22.64s">esperamos</span></span><br><span class="wm"><span class="w" style="animation-delay:22.71s">descansados.</span></span></div>
+<div class="nm" style="animation:fadeup 0.6s cubic-bezier(.2,.7,.2,1) 23.2s both"><span>Therapy Pillow</span></div>
+<div class="cta" style="animation:fadeup 0.6s cubic-bezier(.2,.7,.2,1) 23.5s both"><div class="sl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 9.5L5 4h14l1.5 5.5"/><path d="M3.5 9.5c0 1.4 1.1 2.5 2.4 2.5s2.4-1.1 2.4-2.5c0 1.4 1.1 2.5 2.4 2.5s2.4-1.1 2.4-2.5c0 1.4 1.1 2.5 2.4 2.5s2.4-1.1 2.4-2.5"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg><span><b>¡Llegamos a donde estés!</b><br>En tiendas aliadas a nivel nacional.</span></div></div>
+<div class="rif" style="animation:fade 0.6s ease 23.7s both">RIF J-50441309-6</div></div>
+<div id="grain"></div>
+</div>
+<script>
+window.__ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>0))));
+window.__seek=t=>{document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000;});};
+if(!/render/.test(location.search)){const t0=performance.now();(function loop(){__seek(((performance.now()-t0)/1000)%26);requestAnimationFrame(loop)})();}
+</script>
+</body></html>
