@@ -21,7 +21,7 @@ body{padding:0;background:#F4F0EA;display:block}
   <div id="msg" class="el c" style="top:935px;padding:0 110px;font-size:44px;line-height:1.25;font-weight:500">Que llegue con más salud, más metas cumplidas y la <b class="o">tranquilidad de saberte protegido</b>.</div>
 
   <svg id="glasses" class="el" style="left:327px;top:1092px" width="425" height="323" viewBox="0 0 500 380"></svg>
-  <div id="gracias" class="el c hand" style="top:1412px;font-size:56px;transform:rotate(-2deg)">¡Gracias por confiar en nosotros!</div>
+  <div id="gracias" class="el c" style="top:1420px;font-size:30px;font-weight:700;letter-spacing:.28em;padding-left:.28em;color:#EC6C2D">GRACIAS POR CONFIAR EN NOSOTROS</div>
   <img class="el" src="img/LCA_logo_color.svg" style="left:445px;top:1508px;width:190px">
   <div class="rifv">J-30215603-3</div>
 </div>
@@ -84,7 +84,7 @@ window.render=function(t){
   spark.setAttribute('opacity',(s>0&&s<1?1-s*.9:0).toFixed(2));
   document.getElementById('y2027').style.backgroundPosition=`${(100-((t%5)/5)*200).toFixed(1)}% 0`;
   document.getElementById('y2027').style.transform=`scale(${(1+.02*Math.sin(TAU*t/2.5)).toFixed(4)})`;
-  document.getElementById('gracias').style.transform=`rotate(${(-2+1.2*Math.sin(TAU*t/5)).toFixed(2)}deg)`;
+  
 };
 render(0);
 </script></body></html>

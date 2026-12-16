@@ -14,8 +14,9 @@ body{padding:0;background:#EC6C2D;display:block}
   <svg id="orn" class="el" style="left:0;top:0" width="1080" height="560" viewBox="0 0 1080 560"></svg>
   <div id="snow"></div>
 
-  <div id="feliz" class="el c" style="top:520px;font-family:Caveat;font-weight:700;font-size:210px;color:#FBE3D1;line-height:1">Feliz</div>
-  <div id="nav" class="el c" style="top:690px;font-size:196px;font-weight:900;letter-spacing:-.04em;line-height:1">Navidad</div>
+  <div id="feliz" class="el c" style="top:600px;font-weight:500;font-size:64px;letter-spacing:.62em;padding-left:.62em;color:#FBE3D1;line-height:1">FELIZ</div>
+  <div id="rule" class="el" style="left:390px;top:686px;width:300px;height:3px;background:#FBE3D1;opacity:.7"></div>
+  <div id="nav" class="el c" style="top:705px;font-size:196px;font-weight:900;letter-spacing:-.04em;line-height:1">Navidad</div>
   <div id="msg" class="el c" style="top:930px;padding:0 120px;font-size:44px;line-height:1.25;font-weight:500">Que la paz, la salud y la tranquilidad<br>se sienten a tu mesa.</div>
 
   <svg id="tree" class="el" style="left:240px;top:1035px" width="600" height="470" viewBox="0 0 600 470"></svg>
@@ -26,21 +27,18 @@ body{padding:0;background:#EC6C2D;display:block}
 const NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
 const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e;};
 // ── adornos colgantes
-const ORN=[[110,230,58,'#F4F0EA','stripe'],[310,360,72,'#ADADAD','dots'],[540,170,52,'#FFFFFF','swoosh'],[770,310,68,'#F4F0EA','dots'],[965,210,56,'#FFFFFF','stripe']];
+const ORN=[[110,230,54,'#F4F0EA','line'],[310,360,66,'#ADADAD','line'],[540,170,48,'#FFFFFF','line'],[770,310,62,'#F4F0EA','line'],[965,210,52,'#D9D2CB','line']];
 const orn=document.getElementById('orn'), og=[];
 ORN.forEach(([x,len,r,col,pat],i)=>{
   const g=mk('g',{},orn);
-  mk('line',{x1:x,y1:0,x2:x,y2:len,stroke:'#FBE3D1','stroke-width':4},g);
+  mk('line',{x1:x,y1:0,x2:x,y2:len,stroke:'#FBE3D1','stroke-width':2.5},g);
   mk('rect',{x:x-14,y:len-6,width:28,height:18,rx:4,fill:'#D9D2CB'},g);
-  mk('circle',{cx:x,cy:len+12+r,r:r,fill:col},g);
-  const cy=len+12+r;
-  if(pat==='stripe'){const id='cp'+i; const cp=mk('clipPath',{id},g); mk('circle',{cx:x,cy:cy,r:r},cp);
-    mk('rect',{x:x-r,y:cy-r*.32,width:2*r,height:r*.26,fill:'#EC6C2D','clip-path':`url(#${id})`},g);
-    mk('rect',{x:x-r,y:cy+r*.12,width:2*r,height:r*.12,fill:'#ADADAD','clip-path':`url(#${id})`},g);}
-  if(pat==='dots'){[[-.45,-.3],[.4,-.35],[0,.15],[-.35,.45],[.42,.38]].forEach(([dx,dy])=>mk('circle',{cx:x+dx*r,cy:cy+dy*r,r:r*.13,fill:'#EC6C2D'},g));}
+  const cy=len+12+r; const gid='bg'+i; const rg=mk('radialGradient',{id:gid,cx:'35%',cy:'30%',r:'75%'},g); mk('stop',{offset:0,'stop-color':'#FFFFFF'},rg); mk('stop',{offset:1,'stop-color':col},rg);
+  mk('circle',{cx:x,cy:cy,r:r,fill:`url(#${gid})`},g);
+  if(pat==='line'){const id='cp'+i; const cp=mk('clipPath',{id},g); mk('circle',{cx:x,cy:cy,r:r},cp);
+    mk('rect',{x:x-r,y:cy-3,width:2*r,height:6,fill:col==='#ADADAD'?'#FFFFFF':'#EC6C2D','clip-path':`url(#${id})`},g); mk('rect',{x:x-r,y:cy+10,width:2*r,height:2.5,fill:col==='#ADADAD'?'#FFFFFF':'#EC6C2D',opacity:.6,'clip-path':`url(#${id})`},g);}
   if(pat==='swoosh'){mk('path',{d:`M${x-r*.8} ${cy+r*.15} Q${x} ${cy+r*.55} ${x+r*.8} ${cy-r*.05} Q${x} ${cy+r*.25} ${x-r*.8} ${cy+r*.15}Z`,fill:'#EC6C2D'},g);
     mk('path',{d:`M${x-r*.7} ${cy-r*.1} Q${x} ${cy+r*.1} ${x+r*.6} ${cy-r*.2}`,stroke:'#ADADAD','stroke-width':5,fill:'none'},g);}
-  mk('ellipse',{cx:x-r*.35,cy:cy-r*.4,rx:r*.22,ry:r*.13,fill:'#fff',opacity:.6,transform:`rotate(-30 ${x-r*.35} ${cy-r*.4})`},g);
   og.push({g,x,ph:i*1.3,amp:4+i%3});
 });
 // ── árbol hecho de swooshes del logo
@@ -54,7 +52,7 @@ L.forEach(([cx,y,w,col],i)=>{
   tw.push({g,cx,y,ph:i*.9});
   const n=Math.round(w/70);
   for(let k=0;k<n;k++){const u=(k+.5)/n, px=cx-w/2+u*w, py=y+ (h*1.5-(h*1.5+h*.55)*u)*(u)*0.9+h*.25*Math.sin(u*Math.PI);
-    lights.push({e:mk('circle',{cx:px,cy:py-4,r:9,fill:(k+i)%2?'#FFD27A':'#EC6C2D'},g),ph:(k*1.7+i*.6)});}
+    lights.push({e:mk('circle',{cx:px,cy:py-4,r:6,fill:(k+i)%2?'#FFE7B8':'#FFFFFF'},g),ph:(k*1.7+i*.6)});}
 });
 // estrella
 const starG=mk('g',{transform:'translate(300 70)'},tree);
@@ -74,7 +72,7 @@ window.render=function(t){
   rays.setAttribute('transform',`rotate(${(36*t)%360}) scale(${(1+.12*Math.sin(TAU*t/2.5)).toFixed(3)})`);
   starG.setAttribute('transform',`translate(300 70) scale(${(1+.06*Math.sin(TAU*t/2.5)).toFixed(3)})`);
   fl.forEach(f=>{const y=((f.y0+f.k*196*t)%1960)-40, x=f.x+f.amp*Math.sin(TAU*t/5*f.k+f.ph);f.d.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;});
-  document.getElementById('feliz').style.transform=`rotate(${(-4+1.2*Math.sin(TAU*t/5)).toFixed(2)}deg) translateY(${(6*Math.sin(TAU*t/5)).toFixed(1)}px)`;
+  document.getElementById('feliz').style.letterSpacing=`${(.62+.04*Math.sin(TAU*t/5)).toFixed(3)}em`;document.getElementById('rule').style.transform=`scaleX(${(.85+.15*Math.sin(TAU*t/5)).toFixed(3)})`;
   document.getElementById('nav').style.transform=`scale(${(1+.015*Math.sin(TAU*t/2.5)).toFixed(4)})`;
 };
 render(0);
