@@ -1,38 +1,60 @@
-# Mini campaña Divina Pastora · Visita 169 · 14 de enero de 2027 (jueves)
+# Mini campaña Divina Pastora · Visita 169 · jueves 14 de enero de 2027 (v2)
 
-## Lo que ya existe (historial en el Drive)
-| Año | Qué se hizo o planteó |
-|---|---|
-| **Ene 2024** | Fotos de **arreglos de flores naranja** en la ruta y en el altar de la Virgen: el **«Punto Naranja»** de LC&A en la procesión (el mismo concepto que usaron en el Congreso del Maíz). |
-| **Dic 2023** (plan para el 14 ene 2024) | Video profesional con **Willy Duarte**: «todos los puntos de vista de quienes viven la Divina Pastora». El que la camina, el que paga su promesa descalzo, el que trota, el que tira mandarinas, el que vende raspado, y el equipo saliendo del edificio para caminarla. VO: *«Cada uno vive este día de forma distinta, pero todos te lo ofrecemos a ti. Gracias, Divina Pastora».* |
-| **Dic 2024** (nota de reunión) | *«Pensar Divina Pastora. Hacer algo con la **arquidiócesis**. Nos avisan de presencia en la DP. **Reforzar lo del color naranja**».* |
-| **Ene 2025** (visita 167) | Reel: altar hogareño con flores blancas, alguien caminando con franela blanca y detalles de la imagen. Cierre: *«Con fe y propósito, caminemos juntos esta visita 167 de nuestra Pastora de Bendiciones».* Story set **«Consejos para la procesión»** (hidratación, comer bien, ropa cómoda y franela blanca, protector solar, artículos personales). Carrusel **«Así vivió nuestro equipo el 14 de enero»** (fotos del equipo con la camisa de Lozada: maratón, tarima, Santa Rosa, cargando a la Virgen, repartiendo cosas). Stories: *«Demos continuidad a la tradición que iniciamos el año pasado»* + **«Comparte tu foto de la Divina Pastora en un Punto Naranja»** (plantilla «Tu turno»). |
-| **Ene 2026** (visita 168) | Reel «Visita 168»: velas y rosario, amanecer sobre la ruta, pies caminando, la Virgen rodeada de flores, rostros en oración, **sombrilla o agua entregada por LC&A** («Acompañamos tu camino») y plano amplio de la procesión. VO: *«…por eso, hoy más que nunca, caminamos contigo»*. Stories: rostro con halo, mapa del recorrido, peregrinos, multitud. |
+**Condiciones reales:**
+- Sin stands, sin aliados y sin inversión.
+- El equipo no camina en grupo.
+- La camarógrafa es la community manager, que también hace la peregrinación: poco tiempo y poca señal.
+- La Virgen va siempre en **fotos reales**. Animación mínima, solo íconos y detalles.
 
-**Hilos que se repiten:** el Punto Naranja, el equipo caminándola, «caminamos contigo / acompañamos tu camino», la prevención para el peregrino y la participación de la gente con sus fotos.
+**Concepto: «Caminamos contigo · Visita 169».** LC&A acompaña al peregrino antes (con información útil), durante (llevando las peticiones de su comunidad) y después (con gratitud).
 
-## Propuesta 2027: «Caminamos contigo · Visita 169»
-Concepto: **LC&A acompaña el camino del peregrino**. Antes, con prevención; durante, con presencia (el Punto Naranja); después, con gratitud. Tono respetuoso y devocional, sin vender. RIF y fuentes en todo.
+## Datos del recorrido (con fuente; confirmar el cronograma 2027 cuando lo publique la arquidiócesis)
+- Sale de la iglesia de **Santa Rosa** y llega a la **Catedral** de Barquisimeto: **unos 7,5 km** y **cerca de 7 horas** ([El Diario](https://eldiario.com/2020/01/15/procesion-de-la-divina-pastora-7-5-km-que-desdibujan-las-diferencias/), [Diario de Los Andes](https://diariodelosandes.com/procesion-de-la-divina-pastora-miles-de-feligreses-se-reunen-en-barquisimeto-para-acompanar-el-recorrido-de-75-kilometros)).
+- En 2026 la procesión arrancó **a las 9:00 am**, después de la misa de despedida ([El Diario](https://eldiario.com/2026/01/14/visita-168-de-la-divina-pastora-a-barquisimeto/)). La llegada suele ser **al final de la tarde**: buena luz naranja para la foto de llegada.
+- **Más de 2,7 millones** de fieles en 2024 ([ACI Prensa](https://www.aciprensa.com/noticias/109869/venezuela-millones-estaran-en-la-procesion-de-la-divina-pastora-el-14-de-enero)).
 
-| Fecha | Pieza | Formato | Depende del evento |
-|---|---|---|---|
-| Sáb 9 ene | **Cuenta regresiva** «Faltan 5 días para la visita 169»: el contador baja día a día (5, 4, 3, 2, 1) | Historias animadas | No |
-| Lun 11 ene | **«Guía del peregrino»**: prevención para caminarla (hidratación, calzado, sol, niños identificados con pulsera y teléfono, punto de encuentro familiar, condiciones de salud, qué llevar) | Carrusel animado de 4 slides con fuentes (Protección Civil, Bomberos y aliados de salud) | No |
-| Mar 12 ene | **Mapa animado de la ruta** Santa Rosa → Catedral con los **Puntos Naranja** de LC&A (hidratación, sombra o atención con un aliado de salud, si se confirma) | Historia o reel animado | Sí (presencia) |
-| Mié 13 ene | **«¿Cómo la vives tú?»**: encuesta y caja de preguntas (la caminas, la esperas, la ves en TV, pagas promesa…). Alimenta el reel del día 15. | Historias | No |
-| **Jue 14 ene** | **Flyer animado** «Bendito 14 de enero»: la Virgen sugerida con línea y luz, flores naranja animadas. Además, **historias en vivo** del equipo caminándola y del Punto Naranja, más la plantilla **«Tu foto en un Punto Naranja»** | Historia animada + historias en vivo | Parcial |
-| Vie 15 ene | **Reel emotivo** «Cada uno la vive a su manera» (la idea de 2023): descalzo, trotando, mandarinas, raspado, familias y el equipo LC&A | Reel con material real | Sí (grabación) |
-| Sáb 17 ene | **«Así vivimos la visita 169»**: recap del equipo, de los Puntos Naranja y de las fotos que mandó la gente | Carrusel + reposts | Sí |
+## Curiosidades verificables (para el carrusel «Lo que quizá no sabías»)
+1. **Llegó por un error de encargo (1736):** Santa Rosa pidió una Inmaculada Concepción y Barquisimeto una Divina Pastora, y el escultor las intercambió. Cuando quisieron devolverla, el cajón «no se pudo levantar» ([Wikipedia](https://en.wikipedia.org/wiki/Divina_Pastora_(Barquisimeto)), [Contrapunto](https://contrapunto.com/nacional/iglesia/contrapunto-te-explica-5-datos-que-debes-saber-sobre-la-historia-y-la-adoracion-a-la-divina-pastora/)).
+2. **La procesión nació por la epidemia de cólera de 1855:** la sacaron a la calle para pedir que cesara ([Contrapunto](https://contrapunto.com/nacional/iglesia/contrapunto-te-explica-5-datos-que-debes-saber-sobre-la-historia-y-la-adoracion-a-la-divina-pastora/), [El Diario](https://eldiario.com/2025/01/14/divina-pastora-datos-curiosos-patrona-de-lara/)).
+3. **Sobrevivió al terremoto de 1812:** el templo cayó y la imagen quedó intacta ([Turismo Religioso](https://turismoreligioso.travel/santuarios-de-america/divina-pastora-barquisimeto/)).
+4. **Solo tiene talladas la cara, las manos y los pies**: es una imagen de vestir y estrena traje cada año. En 2026 vistió el traje del Tamunangue ([Turismo Religioso](https://turismoreligioso.travel/santuarios-de-america/divina-pastora-barquisimeto/), [El Diario](https://eldiario.com/2026/01/12/imagen-divina-pastora-traje-tipico-tamunangue-visita-168/)).
+5. **La advocación nació en Sevilla en 1703**, por una visión de fray Isidoro de Sevilla ([Contrapunto](https://contrapunto.com/nacional/iglesia/contrapunto-te-explica-5-datos-que-debes-saber-sobre-la-historia-y-la-adoracion-a-la-divina-pastora/)).
 
-## Datos para usar (con fuente)
-- 2025 fue la visita 167 y 2026 la 168 ([El Diario](https://eldiario.com/2026/01/14/visita-168-de-la-divina-pastora-a-barquisimeto/), [VOA](https://www.vozdeamerica.com/a/galeria-una-multitud-en-venezuela-acompaño-a-divina-pastora-en-su-procesion-167-/7936992.html)), así que **2027 = visita 169**. Confirmarlo con la arquidiócesis.
-- En 2024 se estimaron **más de 2,7 millones de fieles** ([ACI Prensa](https://www.aciprensa.com/noticias/109869/venezuela-millones-estaran-en-la-procesion-de-la-divina-pastora-el-14-de-enero)).
-- La procesión sale de la iglesia de **Santa Rosa** y llega a la **Catedral** de Barquisimeto ([La Patilla](https://lapatilla.com/2025/01/14/dia-de-la-divina-pastora-historia-y-oraciones-para-conmemorar-a-la-patrona-de-barquisimeto/)).
-- En 2025 se desplegaron **13 mil funcionarios** de seguridad ([El Diario](https://eldiario.com/2025/01/13/procesion-de-la-divina-pastora-desplegaron-miles-funcionarios-en-lara/)).
-- En 2026 la imagen vistió el traje típico del **Tamunangue** ([El Diario](https://eldiario.com/2026/01/12/imagen-divina-pastora-traje-tipico-tamunangue-visita-168/)).
+## Calendario
+| Fecha | Pieza | Quién la hace |
+|---|---|---|
+| Vie 8 – Mié 13 | **Cuenta regresiva** en historias, con fotos reales de la Virgen de años anteriores, número grande e ícono mínimo | Yo (con fotos del Drive o tuyas) |
+| Sáb 9 | **«Guía del peregrino que viene de afuera»** (carrusel): mapa Santa Rosa → Catedral (7,5 km, ~7 h), cuándo llegar, dónde reunirse con la familia, qué llevar y cuidados de salud | Yo |
+| Lun 11 | 💡 **«El bolso del peregrino»** (carrusel o historias): foto cenital de lo que llevas, con etiquetas (gorra naranja, agua, protector, rosario, estampita, abanico, cédula, **carnet del seguro y número de emergencias**, cargador portátil) | Tú tomas 1 foto en casa; yo la diseño |
+| Mar 12 | 💡 **«Lo que quizá no sabías de la Divina Pastora»** (carrusel): las 5 curiosidades, con fotos reales | Yo |
+| Mar 12 – Mié 13 | 💡 **«Tu petición camina con nosotros»**: caja de preguntas «¿Qué le pides o agradeces a la Divina Pastora?». Las anotas en una libreta o tarjeta y **las llevas en la procesión** | Yo hago las historias; tú llevas la libreta |
+| **Jue 14, 6:00 am** | **Flyer del día** con foto real, *programado la noche anterior* (no necesita señal) | Yo |
+| **Jue 14, durante** | 2–3 historias **cuando haya señal**, con el **kit de marcos** que te preparo antes (logo, RIF y texto listo): «En camino desde Santa Rosa», «Llevamos sus peticiones», «Llegó a la Catedral» | Tú (pegas tu foto debajo del marco en IG) |
+| Vie 15 | **Foto protagonista: la Virgen al atardecer** llegando a la Catedral, con cielo naranja + «Que su manto nos cubra este 2027» | Tu foto; yo hago el post |
+| Sáb 16 | **Reel «Cada paso es una promesa»**: pies, manos, flores, multitud, la Virgen pasando y la llegada al atardecer, con el sonido real de la procesión | Tus clips; yo edito |
+| Dom 17 | **«Llevamos sus peticiones»**: cierre con la foto de la libreta frente a la Virgen y gracias a la comunidad | Tus fotos; yo diseño |
 
-## Decisiones pendientes del cliente
-1. ¿Habrá **presencia física** (Punto Naranja, flores, hidratación, sombrillas, abanicos)? ¿Dónde y con qué aliado (arquidiócesis, Venemergencia, Grupo 9-1-1)?
-2. ¿El **equipo la camina** con franela o camisa de Lozada?
-3. ¿Hay **camarógrafo** (Willy Duarte) para el reel del día 15 y el recap?
-4. ¿Se puede usar **foto de la imagen de la Virgen** de la arquidiócesis, o la trabajamos solo con ilustración, flores y luz?
+## Lista de tomas (★ = imprescindible)
+**En casa, antes del 11:**
+- ★ **Bolso del peregrino**: todo extendido sobre una superficie clara, foto **desde arriba**, con luz de ventana y sin flash. Incluye la gorra naranja.
+- ★ **La libreta o tarjeta de peticiones** en tu mano (luego la llevas a la procesión).
+
+**El 14 (vertical, 4K 30 fps, cada clip de 5–8 s sin mover):**
+1. ★ **La Virgen llegando a la Catedral al atardecer.** Contraluz con el cielo naranja: toca el cielo en la pantalla, **baja la exposición** y toma en ráfaga. Haz una amplia (0,5x, con la multitud) y una cerrada (2x–3x, con rostro y flores).
+2. ★ **Detalles de la Virgen:** rostro, manos, flores y traje. Foto y video corto.
+3. ★ **Pies y pasos:** 8–10 clips a ras del suelo (zapatos, descalzos pagando promesa). Sin rostros.
+4. ★ **Tu mano con la libreta de peticiones** y la Virgen o la multitud detrás. Una en el camino y otra en la Catedral.
+5. ★ **Sonido ambiente:** 3 clips de 15 s (cantos, rezos, campanas, aplausos), para el reel.
+6. **Detalles naranja:** tu gorra, flores naranja, mandarinas, banderas. Arman la paleta de la marca sin poner un stand.
+7. **Multitud desde un punto alto** (puente, escaleras): 10 s fijo o con paneo lento, en vertical y en horizontal.
+8. **Manos:** rosarios, estampitas, velas y flores lanzadas.
+9. Si llegas temprano: **Santa Rosa con la luz de la mañana** (fachada y gente esperando). Un time-lapse de 10 s funciona muy bien.
+10. Opcional: **tu POV caminando** («aquí vamos»), para darle autenticidad.
+
+**Consejos técnicos:**
+- Limpia el lente.
+- Usa la cuadrícula y el bloqueo de foco y exposición (mantén el dedo en la pantalla).
+- Modo avión o ahorro de batería entre tomas, y lleva un cargador portátil.
+- Sube todo con wifi en la noche.
+- Evita primeros planos de niños sin permiso.
+- Respeta los momentos de oración.
