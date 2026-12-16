@@ -1,40 +1,102 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
 <style>
+/* Portada: mundo Tryangle adaptado (Azul Noche + Azul Cielo), tipografías Tryangle */
+@font-face{font-family:Outfit;font-weight:800;src:url(fonts/Outfit-ExtraBold.ttf)}
+@font-face{font-family:Outfit;font-weight:600;src:url(fonts/Outfit-SemiBold.ttf)}
+@font-face{font-family:Outfit;font-weight:400;src:url(fonts/Outfit-Regular.ttf)}
+@font-face{font-family:ISerif;font-style:italic;src:url(fonts/InstrumentSerif-Italic.ttf)}
+:root{--noche:#07112B;--cielo:#ABD5FD}
+.s{font-family:Outfit}
 .bg{position:absolute;inset:0;background:
-  radial-gradient(60% 42% at 50% 40%, #2a2d33 0%, #121317 55%, #08090a 100%)}
-.halo{position:absolute;left:50%;top:540px;width:1000px;height:1000px;margin:-500px 0 0 -450px;border-radius:50%;
-  background:radial-gradient(closest-side, rgba(0,122,255,.38), rgba(0,122,255,.10) 55%, transparent 75%);mix-blend-mode:screen}
-.floor{position:absolute;left:0;right:0;top:940px;height:410px;background:linear-gradient(#0d0e11,#050506)}
-.floor:before{content:"";position:absolute;left:10%;right:10%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
-.shadow{position:absolute;left:50%;top:830px;width:600px;height:60px;margin-left:-300px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);filter:blur(6px)}
-.copy{position:absolute;left:84px;right:84px;top:890px;z-index:10}
-.copy .pills{margin-bottom:28px}
-.copy .h1{font-size:108px}
-.copy .h1 b{color:#fff}
-.dot{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--azul);margin-left:.05em;vertical-align:.05em;box-shadow:0 0 24px var(--azul)}
-.cta{position:absolute;right:84px;top:1150px;font-family:Mont;font-weight:600;font-size:20px;letter-spacing:.22em;text-transform:uppercase;opacity:.75;z-index:10}
-.sub{position:absolute;left:84px;top:1192px;font-family:Mont;font-weight:500;font-size:20px;letter-spacing:.22em;text-transform:uppercase;opacity:.55;z-index:10}
+  radial-gradient(70% 46% at 50% 38%, rgba(171,213,253,.55) 0%, rgba(110,150,205,.30) 38%, rgba(7,17,43,0) 72%),
+  radial-gradient(60% 40% at 100% 78%, rgba(171,213,253,.28) 0%, rgba(7,17,43,0) 70%),
+  linear-gradient(180deg,#0b1a3f 0%, #07112B 62%, #050c20 100%)}
+.halo{position:absolute;left:540px;top:520px;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(200,228,255,.55), rgba(171,213,253,.18) 45%, transparent 72%);mix-blend-mode:screen;opacity:0}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.shadow{position:absolute;left:50%;top:842px;width:560px;height:54px;margin-left:-280px;border-radius:50%;background:radial-gradient(closest-side,rgba(2,6,18,.75),transparent);filter:blur(8px);opacity:0}
+.copy{position:absolute;left:84px;right:84px;top:884px;z-index:10}
+.copy .pills{margin-bottom:30px}
+.pill{font-family:Outfit;font-weight:600;font-size:19px;letter-spacing:.14em;border-color:rgba(171,213,253,.45);background:rgba(7,17,43,.35);color:#fff}
+.pill.on{background:var(--cielo);border-color:var(--cielo);color:var(--noche)}
+.h1{font-family:Outfit;font-weight:800;font-size:100px;line-height:1;letter-spacing:-.035em}
+.h1 em{font-family:ISerif;font-style:italic;font-weight:400;font-size:142px;letter-spacing:-.01em;color:var(--cielo);line-height:.8}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;background:#fff;margin-left:-6px;box-shadow:0 0 22px rgba(171,213,253,.9)}
+.cta{position:absolute;right:84px;top:1158px;font-family:Outfit;font-weight:600;font-size:21px;letter-spacing:.2em;text-transform:uppercase;z-index:10;color:var(--cielo)}
+.top,.foot{font-family:Outfit}
+.num,.foot{font-family:Outfit;font-weight:400}
+.ftrack{background:rgba(171,213,253,.22)}
+.ftrack i{background:var(--cielo)}
+.w{display:inline-block}
 </style></head><body><div class="s">
 <div class="bg"></div><div class="halo" id="halo"></div><div class="shadow" id="shadow"></div>
-<canvas class="gl" id="gl"></canvas>
+<canvas class="gl" id="gl"></canvas><div class="grain"></div>
 <div class="copy">
- <div class="pills"><span class="pill on">Caso real</span><span class="pill">Branding</span><span class="pill">Accesorios Apple</span></div>
- <div class="h1">Una marca que<br><b>encaja</b><span class="dot"></span></div>
+ <div class="pills"><span class="pill on" id="p1">Caso real</span><span class="pill" id="p2">Branding</span><span class="pill" id="p3">Accesorios Apple</span></div>
+ <div class="h1"><span class="mask"><span class="w" id="w1">Una</span></span> <span class="mask"><span class="w" id="w2">marca</span></span> <span class="mask"><span class="w" id="w3">que</span></span><br>
+ <span class="mask" style="padding:0 .1em .12em 0"><em class="w" id="w4">encaja</em></span><span class="dot" id="dot"></span></div>
 </div>
-<div class="cta">Desliza →</div>
+<div class="cta" id="cta">Desliza →</div>
 </div>
 <script src="data.js"></script><script src="lib.js"></script>
 <script type="module">
-import {THREE,makeRenderer,studioEnv,buildIso} from './m3d.js';
+import {THREE,makeRenderer,studioEnv,buildIso,MAT,makeAccum} from './m3d.js';
 chrome(1,10);
-const r=makeRenderer($('gl'));const sc=new THREE.Scene();sc.environment=studioEnv(r);
-const cam=new THREE.PerspectiveCamera(26,1080/1350,.1,50);cam.position.set(0,0,4.2);
-const {group,parts}=buildIso();sc.add(group);
-const key=new THREE.DirectionalLight(0xffffff,1.2);key.position.set(-2,3,4);sc.add(key);
+const top=document.querySelector('.top'),foot=document.querySelector('.foot');
+const r=makeRenderer($('gl'),{exposure:1.0});const sc=new THREE.Scene();
+sc.environment=studioEnv(r,{tint:0x050c22,front:1.05,frontTint:[.78,.88,1.0]});
+const cam=new THREE.PerspectiveCamera(26,1080/1350,.1,60);
+const plata=MAT.plataLin(),pulido=MAT.plata();
+const {group,parts}=buildIso({matBars:plata,matRing:pulido});
+const rig=new THREE.Group();rig.add(group);sc.add(rig);
+// ondas de carga MagSafe: anillos de luz que salen del anillo al hacer contacto
+const C=window.MAGNO.C,ISO=window.MAGNO.ISO;const ringC=new THREE.Vector3((C[0]-(ISO[0]+ISO[2])/2)/1000,-(C[1]-(ISO[1]+ISO[3])/2)/1000,0);
+const waves=[0,1,2,3].map(()=>{const m=new THREE.Mesh(new THREE.TorusGeometry(.1765,.006,8,160),new THREE.MeshBasicMaterial({color:0xcfe6ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0}));
+  m.position.copy(ringC);group.add(m);return m;});
+// coreografía (segundos)
+const T={ring:[0,.72],legs:[.5,1.04],bars:[.74,1.26],spin:[1.95,2.95]};
+const dirs={legL:[-1.5,-.35,.4],legR:[1.5,-.35,.4],barL:[-1.2,1.15,.3],barR:[1.2,1.15,.3]};
+const rots={legL:[0,.9,-.6],legR:[0,-.9,.6],barL:[.6,.5,.8],barR:[.6,-.5,-.8]};
+function bounce(t,tc,A=.035,k=11,w=26){if(t<tc)return 0;const d=t-tc;return A*Math.exp(-k*d)*Math.sin(w*d);}
+function attract(name,t,[a,b]){
+  const p=parts[name],h=p.userData.home,d=dirs[name],ro=rots[name];
+  const q=cl((t-a)/(b-a));const e=Math.pow(q,2.4); // atracción: acelera al acercarse
+  const off=1-e,bo=bounce(t,b);
+  p.position.set(h.x+d[0]*off+d[0]*bo*.35,h.y+d[1]*off+d[1]*bo*.35,h.z+d[2]*off);
+  p.rotation.set(ro[0]*off,ro[1]*off,ro[2]*off);
+  p.visible=t>=a-.001;
+}
+function jolt(t){let j=0;for(const tc of [T.ring[1],T.legs[1],T.bars[1]])j+=bounce(t,tc,.018,14,40);return j;}
+function apply(t){
+  // anillo: viene desde el fondo girando, como un MagSafe que se acerca
+  const rp=P(t,T.ring[0],T.ring[1],'o3'),rg=parts.ring;
+  rg.position.set(rg.userData.home.x,rg.userData.home.y,rg.userData.home.z-5.5*(1-rp));
+  rg.rotation.set(0,0,-4.2*(1-rp));rg.scale.setScalar(L(.6,1,rp)+bounce(t,T.ring[1],.05,9,30));
+  ['legL','legR'].forEach(n=>attract(n,t,T.legs));['barL','barR'].forEach(n=>attract(n,t,T.bars));
+  // ondas
+  const hits=[T.ring[1],T.legs[1],T.bars[1],T.bars[1]+.16];
+  waves.forEach((w,i)=>{const d=t-hits[i];const on=d>0&&d<1.1;w.visible=on;if(on){const e=E.o3(d/1.1);w.scale.setScalar(1+e*(i==3?3.2:2.2));w.material.opacity=(1-e)*(i==3?.9:.7);}});
+  // giro "zuuum" sobre su eje + rebote al frenar
+  const sp=P(t,T.spin[0],T.spin[1],'io');const settle=bounce(t,T.spin[1],.11,6,14);
+  const idle=Math.sin((t-T.spin[1])*1.1)*.05*P(t,T.spin[1],T.spin[1]+1.2);
+  rig.rotation.set(-.07+jolt(t)*.6,-.24+sp*Math.PI*2+settle*1.4+idle,0);
+  rig.position.set(0,.235+jolt(t)*.25,0);
+  const push=P(t,0,2.2,'o3');cam.position.set(0,0,L(4.6,4.25,push));cam.lookAt(0,0,0);
+}
+const render=makeAccum(r);
 window.scene=t=>{
-  group.position.set(0,.23,0);group.rotation.set(-.06,-.26,0);
-  r.render(sc,cam);
+  const fast=(t>T.ring[0]&&t<T.bars[1]+.25)||(t>T.spin[0]+.05&&t<T.spin[1]+.1);
+  render(sc,cam,t,fast?12:1,1/30*.9,apply);
+  // capas 2D
+  $('halo').style.opacity=.25+.75*P(t,.55,1.4)+.25*Math.max(0,1-Math.abs(t-T.bars[1])*4);
+  $('shadow').style.opacity=P(t,.9,1.6);
+  top.style.opacity=foot.style.opacity=P(t,.1,.7);
+  [['p1',2.25],['p2',2.35],['p3',2.45]].forEach(([id,a])=>{const p=P(t,a,a+.5,'back');$(id).style.opacity=cl(p*2);$(id).style.transform=`translateY(${(1-p)*24}px) scale(${L(.85,1,p)})`;});
+  [['w1',2.55],['w2',2.65],['w3',2.75]].forEach(([id,a])=>{const p=P(t,a,a+.6,'o5');$(id).style.transform=`translateY(${(1-p)*135}%)`;});
+  const pe=P(t,3.05,3.85,'o5');$('w4').style.transform=`translateY(${(1-pe)*140}%) skewX(${(1-pe)*-12}deg)`;
+  const pd=P(t,3.7,4.15,'back');$('dot').style.transform=`scale(${pd})`;
+  const pc=P(t,4.0,4.6,'o3');$('cta').style.opacity=pc;$('cta').style.transform=`translateX(${(1-pc)*-30+Math.sin(Math.max(0,t-4.6)*3)*6*P(t,4.6,5)}px)`;
 };
-window.READY_OK=true;seek(99);
+window.READY_OK=true;seek(+(location.hash.slice(1)||6));
 </script></body></html>
