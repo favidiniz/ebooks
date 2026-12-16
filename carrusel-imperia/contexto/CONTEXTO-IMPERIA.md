@@ -42,6 +42,8 @@
 Todos son **ortopédicos**. El catálogo no trae medidas en cm (dice “0 x 0 cm”): **no inventes centímetros ni precios**.
 
 **Garantía:** la clienta confirmó **10 años de garantía** (línea Premium; su etiqueta dice “Años de garantía”). La etiqueta real del **San Remo** dice **6 años**; la del **Therapy Pillow** (DSC_7258) dice **8 años de garantía · Ortopédico**. Si un post habla de garantía sin aclarar la línea, confirmar con la clienta.
+**OJO (16 dic 2026):** la clienta duda de las cifras de garantía de las etiquetas (cree que son más años). **No poner años de garantía en nada nuevo** hasta que ella confirme.
+**Escenas de "problema" (mal descanso, villano, etc.):** usar un colchón genérico sin marca, nunca un colchón Imperia; Imperia solo aparece como la solución.
 
 ### Fotos de estudio → modelo (identificación por forma/color; confirmar con la clienta si hay duda)
 - **DSC_7166**: Premium Doble Pillow top (gris, grueso, pillow top doble).
