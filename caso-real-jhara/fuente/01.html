@@ -1,0 +1,153 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.s{background:#1a0d06}
+.bgl{position:absolute;inset:-60px;will-change:transform}
+.pat{position:absolute;right:-120px;top:-60px;width:760px;height:750px;opacity:.55}
+.pat path{fill:none;stroke:#863C0D;stroke-width:2.2;stroke-linecap:round}
+.sweep{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+ background:linear-gradient(115deg,transparent 40%,rgba(182,163,139,.10) 50%,transparent 60%);background-size:300% 100%}
+.pills{position:absolute;top:156px;left:72px}
+.pill{display:inline-block}
+.iso{position:absolute;right:120px;top:220px;width:150px;height:130.4px}
+.iso div{position:absolute;background:url(a/c_iso_beige.png) no-repeat;transform-origin:50% 50%;opacity:.92}
+h1{position:absolute;left:68px;top:250px;font-family:Migra;font-weight:800;font-size:150px;line-height:.98;letter-spacing:-3px;z-index:4}
+h1 .ln{display:block;overflow:hidden;padding:0 30px 26px 0;margin-bottom:-26px}
+h1 .ln span{display:inline-block}
+h1 em{font-style:italic;position:relative;display:inline-block;padding:0 18px 0 10px;margin-left:-10px}
+h1 em .hl{position:absolute;left:0;right:0;top:26%;bottom:4%;background:var(--cobre);border-radius:16px;z-index:-1;transform-origin:0 50%}
+.sub{position:absolute;left:72px;top:592px;width:660px;font-size:30px;line-height:1.38;font-weight:300;z-index:4}
+.sub b{font-weight:700}
+.wrap{position:absolute;transform-origin:50% 50%}
+.card{position:absolute;inset:0;overflow:hidden}
+.stage{position:absolute}
+.stage img,.stage svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.sk path{fill:none;stroke:#E9DCC8;stroke-linecap:round;stroke-linejoin:round}
+.kit{left:500px;top:690px;width:640px;height:600px}
+.kit .card{border-radius:34px}
+.kit .stage{left:0;top:-6.6px;width:640px;height:613.3px}
+.coas{left:70px;top:870px;width:350px;height:300px;z-index:3}
+.coas .card{border-radius:26px}
+.coas .stage{left:0;top:-7.2px;width:350px;height:314.4px}
+.frame{position:absolute;inset:0;pointer-events:none}
+.note{position:absolute;left:120px;top:775px;font-family:Exmouth;font-size:50px;color:var(--arena);transform:rotate(-7deg);z-index:6;white-space:nowrap}
+.arrow{position:absolute;left:400px;top:770px;width:190px;z-index:6}
+.bar{z-index:8}
+</style></head><body><div class="s" id="S">
+<div class="bgl" id="bg"></div>
+<svg class="pat" id="pat" viewBox="0 0 870 860"></svg>
+<div class="sweep" id="sweep"></div>
+<div class="top" id="top"><img src="a/tryangle_negativo_transparente.svg"><span class="num">01 / 09</span></div>
+<div class="pills" id="pills"><span class="pill on">Caso real</span><span class="pill">Branding</span><span class="pill">Nightlife</span></div>
+<div class="iso" id="iso"></div>
+<h1><span class="ln"><span id="l1">La noche,</span></span><span class="ln"><span id="l2">en su&nbsp;</span><em id="em"><i class="hl" id="hl"></i><span id="pw">punto.</span></em></span></h1>
+<p class="sub" id="sub">Todo el branding de <b>JHARA</b>, la terraza del Jirahara Padel Club, del concepto a la mesa.</p>
+
+<div class="wrap kit" id="kit">
+ <div class="card" id="kitCard"><div class="stage"><img id="kitPh" src="a/prkit.jpg"></div></div>
+ <div class="frame" id="kitFrame" style="border-radius:34px"></div>
+ <div class="stage"><svg class="sk" id="kitSk" viewBox="0 0 982 941"></svg><img id="kitCut" src="a/kit_cut.png"></div>
+</div>
+<div class="wrap coas" id="coas">
+ <div class="card" id="coasCard"><div class="stage"><img id="coasPh" src="a/posavasos.jpg"></div></div>
+ <div class="frame" id="coasFrame" style="border-radius:26px"></div>
+ <div class="stage"><svg class="sk" id="coasSk" viewBox="0 0 354 318"></svg><img id="coasCut" src="a/coas_cut.png"></div>
+</div>
+
+<div class="note" id="note">con brindis incluido</div>
+<svg class="arrow" id="arrow" viewBox="0 0 190 120" fill="none" stroke="#B6A38B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path id="a1" d="M8 30 C 60 0, 140 10, 172 82"/><path id="a2" d="M150 70 L173 86 L182 58"/></svg>
+<div class="bar" id="bar"><span class="lbl">DESLIZA</span><span class="h">→</span><span class="track"><i id="prog"></i></span><span class="h">@tryangleagency</span></div>
+<div class="grain"></div>
+</div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const E={o3:t=>1-Math.pow(1-t,3),o5:t=>1-Math.pow(1-t,5),io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+ back:t=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(t-1,3)+c*Math.pow(t-1,2)},
+ spring:t=>t>=1?1:1-Math.exp(-6.5*t)*Math.cos(10*t)};
+const P=(t,a,b,e='o3')=>E[e](cl((t-a)/(b-a)));
+const L=(a,b,p)=>a+(b-a)*p;
+
+// paths de bocetos
+function build(svg,data,order,w){
+  const ps=data.paths.map((p,i)=>{const el=document.createElementNS(NS,'path');el.setAttribute('d',p.d);el.style.strokeWidth=w;svg.appendChild(el);
+    const len=el.getTotalLength();el.style.strokeDasharray=len+' '+len;return {el,len,k:order(p,i)}});
+  const ks=ps.map(p=>p.k).sort((a,b)=>a-b);ps.forEach(p=>p.r=ks.indexOf(p.k)/ps.length);return ps;}
+const kitP=build($('kitSk'),D.kit,(p,i)=>i<12?i*0.001:0.05+p.y/941*0.95,2.6);
+const coasP=build($('coasSk'),D.coas,(p,i)=>i<8?i*0.001:0.05+p.y/318*0.95,1.4);
+const patP=build($('pat'),D.patron,(p,i)=>p.x/870*0.6+p.y/860*0.4,2.2);
+function drawSk(ps,p,spread=.55){ps.forEach(q=>{const loc=cl((p-q.r*spread)/(1-spread));q.el.style.strokeDashoffset=q.len*(1-E.io(loc));});}
+
+// isotipo en barras
+const S=150/D.iso.w;const bars=D.iso.bars.map((b,i)=>{const d=document.createElement('div');const[x0,x1,y0,y1]=b;
+ Object.assign(d.style,{left:x0*S+'px',top:y0*S+'px',width:(x1-x0)*S+'px',height:(y1-y0)*S+'px',
+  backgroundSize:D.iso.w*S+'px '+D.iso.h*S+'px',backgroundPosition:(-x0*S)+'px '+(-y0*S)+'px'});$('iso').appendChild(d);return {d,i};});
+const arrLen=[ $('a1').getTotalLength(), $('a2').getTotalLength() ];
+
+function seek(t){
+ // fondo vivo
+ const gx=Math.sin(t*.6)*4, gy=Math.cos(t*.5)*3;
+ $('bg').style.background=`radial-gradient(70% 55% at ${85+gx}% ${78+gy}%, rgba(134,60,13,${.25+.3*P(t,1.5,4.5)}) 0%, transparent 70%),
+  radial-gradient(60% 45% at ${10-gx}% ${10+gy}%, rgba(77,39,14,.7) 0%, transparent 70%),
+  radial-gradient(50% 40% at 0% 95%, rgba(22,48,43,${.2+.35*P(t,3,6)}) 0%, transparent 70%), #1a0d06`;
+ $('bg').style.transform=`scale(${L(1.08,1,P(t,0,4,'o3'))})`;
+ $('sweep').style.backgroundPosition=`${L(120,-40,P(t,.3,2.6,'io'))}% 0`;
+ $('sweep').style.opacity=1-P(t,2.4,3);
+ drawSk(patP,P(t,0,3.2,'o3'),.6); $('pat').style.opacity=.32-.2*P(t,3.2,5);
+ $('pat').style.transform=`translateY(${-20*P(t,0,7.5,'o3')}px)`;
+
+ // top + pills
+ const tp=P(t,.1,.7); $('top').style.opacity=tp; $('top').style.transform=`translateY(${(1-tp)*-20}px)`;
+ [...$('pills').children].forEach((c,i)=>{const p=P(t,.45+i*.09,.95+i*.09,'back');c.style.opacity=cl(p*2);c.style.transform=`scale(${L(.6,1,p)}) translateY(${(1-p)*16}px)`;});
+
+ // isotipo: barras crecen desde el centro
+ bars.forEach(({d,i})=>{const dist=Math.abs(i-6);const p=P(t,.35+dist*.07,.95+dist*.07,'back');
+  d.style.transform=`scaleY(${Math.max(0.001,p)})`;d.style.opacity=.92*cl(p*3);});
+ $('iso').style.transform=`translateY(${Math.sin(t*1.3)*3*P(t,2,3)}px)`;
+
+ // titular
+ const l1=P(t,.6,1.25,'o5'),l2=P(t,.8,1.45,'o5'),pw=P(t,1.0,1.7,'back');
+ $('l1').style.transform=`translateY(${(1-l1)*110}%)`; $('l2').style.transform=`translateY(${(1-l2)*110}%)`;
+ $('pw').style.display='inline-block';$('pw').style.transform=`translateY(${(1-pw)*110}%) rotate(${(1-pw)*-6}deg)`;
+ const hl=P(t,1.35,1.9,'io'); $('hl').style.transform=`scaleX(${hl}) rotate(-1.2deg)`;
+ const sb=P(t,1.6,2.3); $('sub').style.opacity=.92*sb; $('sub').style.transform=`translateY(${(1-sb)*24}px)`;
+
+ // KIT: boceto -> foto -> se posiciona -> el objeto se separa del fondo
+ obj('kit',kitP,t,{sk:[1.5,3.3],ph:[3.0,3.9],mv:[2.6,4.3],pop:[4.1,4.8],
+   from:{x:-210,y:-90,r:-3,s:.86},to:{x:0,y:0,r:4,s:1}});
+ obj('coas',coasP,t,{sk:[2.2,3.6],ph:[3.5,4.3],mv:[3.0,4.6],pop:[4.5,5.2],
+   from:{x:120,y:-60,r:3,s:.8},to:{x:0,y:0,r:-6,s:1},ring:8});
+
+ // nota a mano + flecha
+ const nt=P(t,5.0,5.9,'io'); $('note').style.clipPath=`inset(-20px ${100-nt*100}% -20px -10px)`;$('note').style.visibility=nt>0?'visible':'hidden';
+ const a1=P(t,5.5,6.1,'io'),a2=P(t,6.0,6.3,'o3');
+ $('a1').style.strokeDasharray=arrLen[0];$('a1').style.strokeDashoffset=arrLen[0]*(1-a1);
+ $('a2').style.strokeDasharray=arrLen[1];$('a2').style.strokeDashoffset=arrLen[1]*(1-a2);
+
+ // barra
+ const br=P(t,5.4,6.1,'back'); $('bar').style.transform=`translateY(${(1-br)*170}px)`; $('bar').style.opacity=cl(br*1.5);
+ $('prog').style.width=(11*P(t,6.0,6.8,'io'))+'%';
+}
+function obj(n,ps,t,o){
+ const w=$(n), card=$(n+'Card'), ph=$(n+'Ph'), cut=$(n+'Cut'), sk=$(n+'Sk'), fr=$(n+'Frame');
+ const mv=P(t,o.mv[0],o.mv[1],'spring');
+ const f=o.from,g=o.to, idle=P(t,o.pop[1],o.pop[1]+.6);
+ const fl=Math.sin((t-o.pop[1])*1.6)*4*idle;
+ w.style.transform=`translate(${L(f.x,g.x,mv)}px,${L(f.y,g.y,mv)+fl}px) rotate(${L(f.r,g.r,mv)}deg) scale(${L(f.s,g.s,mv)})`;
+ drawSk(ps,P(t,o.sk[0],o.sk[1],'o3'));
+ const phP=P(t,o.ph[0],o.ph[1],'io');
+ // foto se revela desde el centro, el boceto se funde
+ card.style.clipPath=`circle(${phP*75}% at 55% 55%)`;
+ sk.style.opacity=1-P(t,o.ph[0]+.35,o.ph[1]+.2);
+ const bs=n==='kit'?'0 50px 90px rgba(0,0,0,.55)':'0 40px 70px rgba(0,0,0,.6)';
+ card.style.boxShadow='none';
+ fr.style.boxShadow=phP>0?`${bs.replace(/[\d.]+\)$/,m=>(parseFloat(m)*phP)+')')}, 0 0 0 ${o.ring?o.ring*phP:1.5}px ${o.ring?'rgba(244,237,227,'+phP+')':'rgba(244,237,227,'+(.14*phP)+')'}`:'none';
+ // separación: el objeto se despega del fondo
+ const pp=P(t,o.pop[0],o.pop[1],'back');
+ cut.style.opacity=phP>=1?1:0;
+ cut.style.transform=`translate(${-4*pp}px,${-9*pp}px) scale(${1+.06*pp})`;
+ cut.style.filter=`drop-shadow(0 ${24*pp}px ${30*pp}px rgba(0,0,0,${.6*pp}))`;
+ ph.style.filter=`brightness(${1-.35*pp}) blur(${2.5*pp}px)`;
+}
+window.seek=seek; seek(+(location.hash.slice(1)||7));
+</script></body></html>
