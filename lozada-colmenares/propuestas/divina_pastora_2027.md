@@ -58,3 +58,18 @@
 - Sube todo con wifi en la noche.
 - Evita primeros planos de niños sin permiso.
 - Respeta los momentos de oración.
+
+## Dónde conseguir fotos de la Virgen (para descargar y pedir permiso)
+| Fuente | Qué tiene | Licencia / permiso |
+|---|---|---|
+| [Wikimedia Commons · Category:Divina Pastora (Barquisimeto)](https://commons.wikimedia.org/wiki/Category:Divina_Pastora_(Barquisimeto)) | Fotos de la imagen y de la devoción | Licencias libres (CC o dominio público): revisar cada archivo y dar el crédito que pida. No pude abrirla desde aquí. |
+| [El Impulso · galería visita 167 (2025)](https://www.elimpulso.com/2025/01/14/fotos-la-divina-pastora-reune-a-los-barquisimetanos-en-su-visita-167-14ene/) | **Llegada a la Catedral** y misa de recibimiento (luz de la tarde) | © El Impulso: pedir permiso al medio o al fotógrafo |
+| [El Impulso · galería 17 ene 2026](https://www.elimpulso.com/2026/01/17/fotos-la-divina-pastora-inicia-su-recorrido-por-las-parroquias-de-barquisimeto-17ene/) | La Virgen recorriendo parroquias (2026) | © El Impulso |
+| [VOA · «Una multitud pidió por la paz» (visita 167)](https://www.vozdeamerica.com/a/galeria-una-multitud-en-venezuela-acompa%C3%B1o-a-divina-pastora-en-su-procesion-167-/7936992.html) | Multitud de blanco, la Virgen en andas | Lo propio de VOA suele ser de dominio público, pero estas fotos tienen crédito de colaboradores o agencias: revisar el crédito y pedir permiso |
+| [VOA · «Rostros de esperanza»](https://www.vozdeamerica.com/a/rostros-de-esperanza-que-veneran-a-la-divina-pastora/7440325.html) | Retratos de devotos (manos, rostros, flores) | Igual que la anterior |
+| [El Diario · visita 168 (2026)](https://eldiario.com/2026/01/14/visita-168-de-la-divina-pastora-a-barquisimeto/) · [preparativos 2026](https://eldiario.com/2026/01/13/preparativos-visita-168-divina-pastora-barquisimeto/) · [2020, fotos de Víctor Salazar](https://eldiario.com/2020/01/15/procesion-de-la-divina-pastora-7-5-km-que-desdibujan-las-diferencias/) | Procesión, traje del Tamunangue, Santa Rosa | © El Diario o el fotógrafo |
+| [La Patilla · 14 ene 2026](https://lapatilla.com/2026/01/14/barquisimeto-se-viste-de-fe-con-la-celebracion-de-del-dia-de-la-divina-pastora/) | Galería del día | © La Patilla o la agencia del crédito |
+| [Notitarde · «Camino de fe» (2026)](https://www.notitarde.com.ve/pais/92837/camino-de-fe-visita-168-de-la-divina-pastora-en-barquisimeto) | Procesión 2026 | © Notitarde |
+| [Aleteia (2026)](https://es.aleteia.org/2026/01/16/venezuela-4-millones-de-personas-en-la-procesion-de-la-divina-pastora/) | Fotos de la procesión 2026 | © Aleteia o la agencia |
+
+En Instagram conviene buscar las cuentas oficiales de la **Arquidiócesis de Barquisimeto** y del **Santuario de la Divina Pastora (Santa Rosa)**, y a fotógrafos locales que publiquen la procesión. Pedir permiso por DM es lo más rápido: un fotógrafo local suele aceptar a cambio del crédito.
