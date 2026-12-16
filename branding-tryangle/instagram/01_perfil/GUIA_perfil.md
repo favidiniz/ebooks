@@ -4,7 +4,7 @@
 
 **Nombre** (Instagram busca por este campo):
 ```
-Tryangle · Branding, redes y tarjetería
+Tryangle · Branding, redes y papelería
 ```
 
 **Categoría:** Diseñador gráfico (o Servicio de branding/marketing si aparece)
@@ -12,7 +12,7 @@ Tryangle · Branding, redes y tarjetería
 **Bio** (copiar tal cual, 4 líneas):
 ```
 Diseño para tu marca y tu evento, desde otro ángulo.
-Branding · Redes · Tarjetería personalizada
+Branding · Redes · Papelería personalizada
 Barquisimeto · Caracas · Valencia · Miami · España
 ↓ Cotiza tu proyecto
 ```
@@ -27,4 +27,4 @@ https://wa.me/14075805391?text=Hola%20Tryangle%2C%20quiero%20cotizar%20un%20proy
 **Foto de perfil:** `foto-de-perfil/perfil_A_gradiente-noche.png` (recomendada).
 
 **Historias destacadas** (en este orden, portadas en `portadas-destacadas/`):
-1. Marcas · 2. Tarjetería (antes «Eventos») · 3. Ángulos (crearla tras el lanzamiento) · 4. Proceso (antes «BTS») · 5. Clientes · 6. Cotiza (antes «Contacto»)
+1. Marcas · 2. Papelería (antes «Eventos») · 3. Ángulos (crearla tras el lanzamiento) · 4. Proceso (antes «BTS») · 5. Clientes · 6. Cotiza (antes «Contacto»)
