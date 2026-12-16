@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+#stage{background:var(--marino)}
+.tile{position:absolute;width:120px;opacity:.16}
+#logo{position:absolute;left:50%;top:300px;width:640px;margin-left:-320px;transform-origin:50% 40%;z-index:5}
+.onda{position:absolute;left:540px;top:500px;border:3px solid #7AB2B1;border-radius:50%;z-index:3}
+.cap{left:0;right:0;top:1040px;text-align:center;color:#fff;z-index:6}
+.cap .k{font-weight:700;font-size:24px;letter-spacing:.3em;color:var(--teal)}
+.cap .s{font-family:Kaushan;font-size:64px;margin-top:8px;color:#fff}
+.cap .d{font-weight:500;font-size:27px;margin-top:10px;color:#cfe3e2}
+</style></head><body>
+<div id="stage">
+  <div id="tiles"></div>
+  <div class="onda" id="o1"></div><div class="onda" id="o2"></div>
+  <img id="logo" src="assets/greta_logo_blanco.png">
+  <div class="abs cap"><div class="k" id="k">EL LOGO</div><div class="s" id="s">su sello</div><div class="d" id="d">Su cerebro trazado de un solo gesto, dentro de un globo de diálogo.</div></div>
+</div>
+<script src="lib.js"></script>
+<script>
+window.DUR = 6.0;
+firma(3, 10, true);
+const T = $('#tiles'), tiles = [];
+for (let r = -1; r < 10; r++) for (let c = -1; c < 8; c++) {
+  const x = c * 160 + (r % 2 ? 80 : 0), y = r * 150;
+  const cx = x + 60, cy = y + 66;
+  const d = Math.hypot(cx - 540, cy - 520);
+  if (d < 330) continue;                     // deja aire alrededor del logo
+  if (cy > 990 && cy < 1250 && Math.abs(cx - 540) < 520) continue;   // y alrededor del texto
+  const im = document.createElement('img'); im.src = 'assets/greta_globo_blanco.png'; im.className = 'tile';
+  im.style.left = x + 'px'; im.style.top = y + 'px'; T.appendChild(im);
+  tiles.push({ im, d, rot: (rnd(r * 13 + c) - .5) * 30 });
+}
+window.scene = t => {
+  // inhala (0.1-1.5): el globo entra pequeño y se llena de aire
+  const ki = E.sine(prog(t, .1, 1.5));
+  const ke = E.out3(prog(t, 1.5, 2.1));      // exhala
+  const breath = t < 1.5 ? lerp(.55, 1.1, ki) : lerp(1.1, 1, ke) + .015 * Math.sin((t - 2.1) * 1.6) * (t > 2.1);
+  css('#logo', { opacity: prog(t, .1, .5), transform: `scale(${breath})` });
+  // ondas al exhalar
+  [['#o1', 1.5], ['#o2', 1.75]].forEach(([id, a]) => {
+    const k = prog(t, a, a + 1.3), R = lerp(200, 900, E.out3(k));
+    css(id, { width: R * 2 + 'px', height: R * 2 + 'px', marginLeft: -R + 'px', marginTop: -R + 'px', opacity: (1 - k) * (k > 0) * .7 });
+  });
+  // el patrón nace del logo: los globos aparecen de adentro hacia afuera
+  tiles.forEach(o => {
+    const a = 1.6 + (o.d - 330) / 700 * 1.4, k = prog(t, a, a + .45);
+    o.im.style.transform = `scale(${E.backS(k)}) rotate(${o.rot * (1 - E.out3(k))}deg)`;
+    o.im.style.opacity = .17 * clamp(k * 3) + .03 * Math.sin(t * 2 + o.d / 80) * (k >= 1);
+  });
+  css('#k', { opacity: prog(t, 2.9, 3.2) });
+  css('#s', { clipPath: `inset(-20% ${100 - E.io(prog(t, 3.1, 4.0)) * 100}% -20% 0)` });
+  css('#d', { opacity: prog(t, 3.8, 4.2), transform: `translateY(${lerp(16, 0, E.out3(prog(t, 3.8, 4.3)))}px)` });
+};
+seek(window.DUR);
+</script>
+</body></html>

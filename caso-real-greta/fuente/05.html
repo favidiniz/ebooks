@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+#stage{background:var(--crema)}
+.kick{left:96px;top:170px;font-weight:700;font-size:24px;letter-spacing:.28em;color:var(--teal2)}
+.t1{left:92px;top:210px;font-weight:900;font-size:80px;letter-spacing:-.02em;color:var(--marino);line-height:1}
+.t2{left:96px;top:282px;font-family:Kaushan;font-size:96px;color:var(--teal2);line-height:1.3;transform:rotate(-4deg);padding:0 16px}
+.b{position:absolute;width:380px;height:272px}
+.b svg{position:absolute;inset:0;overflow:visible}
+.lab{position:absolute;left:54px;top:86px;z-index:2}
+.lab .n{font-weight:800;font-size:34px}
+.lab .h{font-weight:600;font-size:25px;letter-spacing:.08em;margin-top:6px;font-variant-numeric:tabular-nums}
+.guia{left:600px;right:auto;top:316px;text-align:left;text-align:center;font-family:Caveat;font-weight:700;font-size:40px;color:var(--pizarra)}
+.tipo{left:96px;top:1022px;width:888px;display:flex;gap:22px}
+.card{flex:1;background:#fff;border-radius:26px;padding:20px 26px;box-shadow:0 14px 34px rgba(0,45,82,.10);color:var(--marino)}
+.card .aa{font-size:62px;line-height:1}
+.card .nm{font-weight:800;font-size:23px;margin-top:10px}
+.card .us{font-weight:500;font-size:20px;color:var(--pizarra);margin-top:4px}
+.prop{left:96px;top:1208px;font-family:Caveat;font-weight:500;font-size:27px;color:var(--pizarra)}
+</style></head><body>
+<div id="stage">
+  <div class="abs kick">COLOR Y TIPOGRAFÍA</div>
+  <div class="abs t1" id="t1">Una paleta que</div>
+  <div class="abs t2" id="t2">calma</div>
+  <div class="abs guia" id="guia">inhala…</div>
+
+  <div id="blobs"></div>
+
+  <div class="abs tipo" id="tipo">
+    <div class="card"><div class="aa" style="font-family:Montserrat;font-weight:900">Aa</div><div class="nm">Montserrat</div><div class="us">Titulares y textos</div></div>
+    <div class="card"><div class="aa" style="font-family:Kaushan">Aa</div><div class="nm">Script de pincel</div><div class="us">La palabra emocional</div></div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center"><img src="assets/greta_logo_marino.png" style="width:88%"><div class="us" style="margin-top:10px">Serif del logotipo</div></div>
+  </div>
+  
+</div>
+<script src="lib.js"></script>
+<script>
+window.DUR = 7.0;
+firma(5, 10, false);
+const C = [
+  { n: 'Marino', h: '#002D52', fg: '#fff', x: 100, y: 450, d: 'M40,40 C120,-20 300,0 380,60 C450,120 420,240 330,280 C230,320 120,300 50,250 C-20,200 -30,100 40,40Z' },
+  { n: 'Agua', h: '#7AB2B1', fg: '#002D52', x: 580, y: 440, d: 'M60,20 C170,-15 330,10 395,90 C450,160 400,270 300,290 C190,310 80,295 30,220 C-15,150 -10,50 60,20Z' },
+  { n: 'Salvia', h: '#B5BEA7', fg: '#002D52', x: 110, y: 728, d: 'M30,70 C80,0 260,-10 360,40 C440,85 430,220 360,270 C280,325 120,310 50,250 C-10,200 -15,130 30,70Z' },
+  { n: 'Oliva', h: '#597054', fg: '#fff', x: 590, y: 720, d: 'M70,30 C160,-10 320,-5 390,70 C445,135 420,250 330,285 C230,320 100,305 40,240 C-15,180 0,65 70,30Z' },
+];
+const B = $('#blobs');
+C.forEach((c, i) => {
+  B.insertAdjacentHTML('beforeend', `<div class="b" id="b${i}" style="left:${c.x}px;top:${c.y}px"><svg viewBox="0 0 420 300"><path d="${c.d}" fill="${c.h}"/></svg>
+    <div class="lab" style="color:${c.fg}"><div class="n">${c.n}</div><div class="h" id="h${i}">${c.h}</div></div></div>`);
+});
+window.scene = t => {
+  css('.kick', { opacity: prog(t, .1, .4) });
+  css('#t1', { opacity: prog(t, .1, .3), transform: `translateY(${lerp(40, 0, E.out5(prog(t, .1, .7)))}px)` });
+  css('#t2', { clipPath: `inset(-20% ${100 - E.io(prog(t, .5, 1.2)) * 100}% -20% 0)` });
+  // respiración guiada 4-4: inhala (0.8-2.8) · sostén (2.8-3.4) · exhala (3.4-4.8)
+  const ph = t < 2.8 ? 'inhala…' : t < 3.4 ? 'sostén…' : t < 4.9 ? 'exhala…' : 'así se siente su marca';
+  $('#guia').textContent = ph;
+  css('#guia', { opacity: prog(t, .7, 1) });
+  C.forEach((c, i) => {
+    const kin = E.sine(prog(t, .8 + i * .12, 2.8));
+    const kex = E.sine(prog(t, 3.4, 4.8));
+    const s = lerp(0, 1.08, kin) - .08 * kex + .015 * Math.sin((t - 4.8) * 1.5 + i) * (t > 4.8);
+    const el = $('#b' + i);
+    el.style.transform = `scale(${s}) rotate(${(1 - kin) * (i % 2 ? 12 : -12) + Math.sin(t * .9 + i) * 1.5}deg)`;
+    el.style.opacity = prog(t, .8 + i * .12, 1.2 + i * .12);
+    // el código aparece al exhalar, dígito a dígito
+    const kh = prog(t, 3.5 + i * .1, 4.3 + i * .1), n = Math.round(kh * 7);
+    $('#h' + i).textContent = c.h.slice(0, n) || '\u00a0';
+  });
+  const kt = prog(t, 4.6, 5.3);
+  css('#tipo', { opacity: prog(t, 4.6, 4.8), transform: `translateY(${lerp(70, 0, E.out5(kt))}px)` });
+  css('#prop', { opacity: prog(t, 5.3, 5.6) });
+};
+seek(window.DUR);
+</script>
+</body></html>
