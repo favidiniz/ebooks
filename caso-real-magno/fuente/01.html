@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+<style>
+.bg{position:absolute;inset:0;background:
+  radial-gradient(60% 42% at 50% 40%, #2a2d33 0%, #121317 55%, #08090a 100%)}
+.halo{position:absolute;left:50%;top:540px;width:1000px;height:1000px;margin:-500px 0 0 -450px;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(0,122,255,.38), rgba(0,122,255,.10) 55%, transparent 75%);mix-blend-mode:screen}
+.floor{position:absolute;left:0;right:0;top:940px;height:410px;background:linear-gradient(#0d0e11,#050506)}
+.floor:before{content:"";position:absolute;left:10%;right:10%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+.shadow{position:absolute;left:50%;top:830px;width:600px;height:60px;margin-left:-300px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);filter:blur(6px)}
+.copy{position:absolute;left:84px;right:84px;top:890px;z-index:10}
+.copy .pills{margin-bottom:28px}
+.copy .h1{font-size:108px}
+.copy .h1 b{color:#fff}
+.dot{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--azul);margin-left:.05em;vertical-align:.05em;box-shadow:0 0 24px var(--azul)}
+.cta{position:absolute;right:84px;top:1150px;font-family:Mont;font-weight:600;font-size:20px;letter-spacing:.22em;text-transform:uppercase;opacity:.75;z-index:10}
+.sub{position:absolute;left:84px;top:1192px;font-family:Mont;font-weight:500;font-size:20px;letter-spacing:.22em;text-transform:uppercase;opacity:.55;z-index:10}
+</style></head><body><div class="s">
+<div class="bg"></div><div class="halo" id="halo"></div><div class="shadow" id="shadow"></div>
+<canvas class="gl" id="gl"></canvas>
+<div class="copy">
+ <div class="pills"><span class="pill on">Caso real</span><span class="pill">Branding</span><span class="pill">Accesorios Apple</span></div>
+ <div class="h1">Una marca que<br><b>encaja</b><span class="dot"></span></div>
+</div>
+<div class="cta">Desliza →</div>
+</div>
+<script src="data.js"></script><script src="lib.js"></script>
+<script type="module">
+import {THREE,makeRenderer,studioEnv,buildIso} from './m3d.js';
+chrome(1,10);
+const r=makeRenderer($('gl'));const sc=new THREE.Scene();sc.environment=studioEnv(r);
+const cam=new THREE.PerspectiveCamera(26,1080/1350,.1,50);cam.position.set(0,0,4.2);
+const {group,parts}=buildIso();sc.add(group);
+const key=new THREE.DirectionalLight(0xffffff,1.2);key.position.set(-2,3,4);sc.add(key);
+window.scene=t=>{
+  group.position.set(0,.23,0);group.rotation.set(-.06,-.26,0);
+  r.render(sc,cam);
+};
+window.READY_OK=true;seek(99);
+</script></body></html>
