@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+#stage{background:var(--salvia)}
+.patron{position:absolute;inset:-40px;background:url(assets/patron_globo.png) 0 0/150px auto;opacity:.55;transform:rotate(-8deg) scale(1.1)}
+.tit1{left:92px;top:300px;font-weight:800;font-size:86px;letter-spacing:-.01em;color:#fff;line-height:1}
+.tit2{left:84px;top:376px;font-weight:900;font-size:236px;letter-spacing:-.04em;color:#fff;line-height:1}
+.tit3{left:120px;top:590px;font-family:Kaushan;font-size:104px;color:var(--teal);line-height:1;transform:rotate(-5deg)}
+.sub{left:96px;top:730px;width:520px;font-weight:600;font-size:31px;line-height:1.32;color:#fff}
+.sub b{font-weight:800;color:var(--teal)}
+.pills{left:56px;top:150px;z-index:20}
+.greta{right:-30px;bottom:105px;height:820px;z-index:12;filter:drop-shadow(0 26px 40px rgba(0,25,50,.35))}
+.logo{left:100px;top:858px;width:170px;z-index:14}
+.nota{left:380px;top:1030px;z-index:30;font-family:Caveat;font-weight:700;font-size:44px;color:var(--marino);transform:rotate(-7deg)}
+.dato{left:640px;top:236px;z-index:20;background:#fff;border-radius:22px;padding:16px 22px 14px;box-shadow:0 18px 40px rgba(0,30,60,.28);transform:rotate(4deg)}
+.dato .n{font-weight:900;font-size:44px;line-height:1;color:var(--marino)}
+.dato .t{font-weight:600;font-size:19px;color:var(--pizarra);margin-top:4px}
+.dato:after{content:"";position:absolute;left:34px;bottom:-16px;border:12px solid transparent;border-top:18px solid #fff;border-bottom:0}
+.pills .pill.line{border-color:rgba(255,255,255,.8);color:#fff}
+.pills .pill.fill{background:#fff;color:var(--marino)}
+</style></head><body>
+<div id="stage">
+  <div class="patron"></div>
+
+  <!-- mancha marina -->
+  <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <path id="blob" fill="#002D52" d="M-60,120 C120,60 360,110 520,170 C700,236 760,360 720,520 C690,640 760,720 740,830 C716,960 560,990 420,960 C300,935 220,1000 90,990 C-20,982 -70,900 -80,780 Z"/>
+  </svg>
+  <svg class="abs" style="left:0;top:0;z-index:13" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <path d="M-40,1120 C110,1040 230,1210 390,1170 C540,1132 600,1250 760,1230 C900,1212 960,1160 1120,1190" fill="none" stroke="#002D52" stroke-width="58" stroke-linecap="round"/>
+    <path d="M-40,1074 C100,996 236,1162 384,1124 C540,1086 606,1202 766,1184 C900,1168 966,1114 1120,1142" fill="none" stroke="#002D52" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+
+  <div class="abs pills"><span class="pill fill">Caso real</span><span class="pill line">Branding</span><span class="pill line">Redes sociales</span></div>
+
+  <div class="abs tit1">DE 200 A</div>
+  <div class="abs tit2">4.125</div>
+  <div class="abs tit3">seguidores</div>
+  <div class="abs sub">…con un océano de por medio. Ella en <b>Madrid</b>, nosotras en <b>Venezuela</b>.</div>
+
+  <div class="abs dato"><div class="n">597,8K</div><div class="t">vistas en un solo TikTok</div></div>
+
+  <img class="abs greta" src="assets/greta_sticker.png">
+  <img class="abs logo" src="assets/greta_logo_blanco.png">
+  <div class="abs nota">desliza →</div>
+
+  <img class="ty-logo" src="assets/tryangle_principal_color.svg">
+  <div class="ty-num">01 / 10</div>
+  <div class="ty-foot"><span>@tryangleagency</span><span class="ty-bar"><i style="width:10%"></i></span><span>Caso real · GRETA</span></div>
+</div>
+</body></html>

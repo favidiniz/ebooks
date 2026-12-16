@@ -1,0 +1,33 @@
+@font-face{font-family:Montserrat;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Kaushan;src:url(fonts/kaushan-script-latin-400-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:500;src:url(fonts/outfit-latin-500-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:600;src:url(fonts/outfit-latin-600-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:800;src:url(fonts/outfit-latin-800-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:500;src:url(fonts/caveat-latin-500-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:300;src:url(fonts/poppins-latin-300-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:400;src:url(fonts/poppins-latin-400-normal.woff2)}
+
+:root{
+  --marino:#002D52; --teal:#7AB2B1; --teal2:#5E9896; --salvia:#B5BEA7; --salvia2:#9EA98E;
+  --oliva:#597054; --pizarra:#48666A; --crema:#F4F2EC; --blanco:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Montserrat,sans-serif;color:var(--marino)}
+.abs{position:absolute}
+
+/* Firma Tryangle (todas las láminas) */
+.ty-logo{position:absolute;left:56px;top:50px;height:40px;z-index:50}
+.ty-num{position:absolute;right:58px;top:52px;z-index:50;font-family:Outfit;font-weight:600;font-size:24px;letter-spacing:.08em}
+.ty-foot{position:absolute;left:56px;right:56px;bottom:40px;height:30px;z-index:50;display:flex;align-items:center;gap:22px;font-family:Outfit;font-weight:500;font-size:20px;letter-spacing:.03em}
+.ty-bar{flex:1;height:3px;border-radius:3px;background:currentColor;opacity:.22;position:relative;overflow:hidden}
+.ty-bar i{position:absolute;left:0;top:0;bottom:0;background:currentColor;opacity:1;border-radius:3px}
+.pill{display:inline-block;font-family:Outfit;font-weight:600;font-size:22px;padding:11px 24px;border-radius:99px;letter-spacing:.02em;margin-right:10px}
+.pill.fill{background:var(--marino);color:#fff}
+.pill.line{border:2px solid var(--marino);color:var(--marino);padding:9px 22px}
+.dark{color:#fff}
