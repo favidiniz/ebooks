@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+#stage{background:var(--oliva)}
+.kick{left:96px;top:170px;font-weight:700;font-size:24px;letter-spacing:.28em;color:#dfe7d8}
+.t1{left:92px;top:210px;font-weight:900;font-size:78px;letter-spacing:-.02em;color:#fff;line-height:1}
+.t2{left:96px;top:286px;font-family:Kaushan;font-size:80px;color:var(--salvia);line-height:1.3;transform:rotate(-3deg);padding:0 16px}
+.pg{position:absolute;width:250px;height:399px;left:0;top:0;border-radius:10px;box-shadow:0 22px 44px rgba(0,0,0,.35);transform-origin:50% 100%;background-size:cover}
+.lbl{color:#fff}
+.lbl .a{font-weight:800;font-size:32px}
+.lbl .b{font-weight:500;font-size:24px;color:#dfe7d8;margin-top:4px;line-height:1.3}
+.card{position:absolute;width:290px;height:206px;perspective:1200px}
+.card .in{position:absolute;inset:0;transform-style:preserve-3d}
+.card .f{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;background-size:cover;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.card .bk{transform:rotateY(180deg)}
+.sello{right:80px;top:440px;font-family:Caveat;font-weight:700;font-size:40px;color:#fff;transform:rotate(7deg);text-align:center;line-height:1.05}
+</style></head><body>
+<div id="stage">
+  <div class="abs kick">EBOOKS Y RECURSOS</div>
+  <div class="abs t1" id="t1">Material para</div>
+  <div class="abs t2" id="t2">acompañar</div>
+  <div class="abs sello" id="sello">diseñado<br>y entregado ✓</div>
+
+  <div class="abs" id="libro" style="left:100px;top:450px;width:250px;height:399px">
+    <div class="pg" id="p3" style="background-image:url(assets/ebook_22.jpg)"></div>
+    <div class="pg" id="p2" style="background-image:url(assets/ebook_14.jpg)"></div>
+    <div class="pg" id="p1" style="background-image:url(assets/ebook_03.jpg)"></div>
+    <div class="pg" id="p0" style="background-image:url(assets/ebook_01.jpg)"></div>
+  </div>
+  <div class="abs lbl" id="l1" style="left:660px;top:600px;width:340px"><div class="a">Ebook «La autoestima»</div><div class="b">22 páginas de teoría y ejercicios, con su identidad de principio a fin.</div></div>
+
+  <div class="abs lbl" id="l2" style="left:96px;top:930px;width:900px"><div class="a">Tarjetas de distorsiones cognitivas</div><div class="b">Una figura de un lado, el pensamiento del otro.</div></div>
+  <div id="cartas"></div>
+</div>
+<script src="lib.js"></script>
+<script>
+window.DUR = 7.0;
+firma(7, 10, true);
+const CX = [86, 395, 704], CY = 1030, CA = $('#cartas'), PAIR = [[1, 0], [2, 4], [5, 7]];
+PAIR.forEach(([f, b], i) => CA.insertAdjacentHTML('beforeend',
+  `<div class="card" id="c${i}"><div class="in"><div class="f" style="background-image:url(assets/carta_02_${b}.jpg)"></div><div class="f bk" style="background-image:url(assets/carta_01_${f}.jpg)"></div></div></div>`));
+window.scene = t => {
+  css('.kick', { opacity: prog(t, .1, .4) });
+  css('#t1', { opacity: prog(t, .1, .3), transform: `translateY(${lerp(40, 0, E.out5(prog(t, .1, .7)))}px)` });
+  css('#t2', { clipPath: `inset(-20% ${100 - E.io(prog(t, .5, 1.2)) * 100}% -20% 0)` });
+  // el ebook cae como pila y se abre en abanico, página por página
+  const kl = E.out5(prog(t, .4, 1.1));
+  css('#libro', { opacity: prog(t, .4, .55), transform: `translateY(${lerp(-120, 0, kl)}px)` });
+  ['#p0', '#p1', '#p2', '#p3'].forEach((id, i) => {
+    const k = E.backS(prog(t, 1.0 + i * .18, 1.6 + i * .18));
+    const ang = [-3, 6, 14, 22][i], dx = [0, 34, 68, 100][i];
+    css(id, { transform: `translateX(${dx * k}px) rotate(${ang * k}deg)` });
+  });
+  css('#l1', { opacity: prog(t, 1.8, 2.1), transform: `translateX(${lerp(40, 0, E.out3(prog(t, 1.8, 2.3)))}px)` });
+  css('#l2', { opacity: prog(t, 2.5, 2.8) });
+  // las tarjetas se reparten desde el mazo y se voltean: figura → frase
+  PAIR.forEach((_, i) => {
+    const a = 2.7 + i * .25, k = E.out5(prog(t, a, a + .6));
+    const x = lerp(-320, CX[i], k), y = lerp(CY + 160, CY, k), r = lerp(-25, (i - 1) * 2, k);
+    css('#c' + i, { left: x + 'px', top: y + 'px', transform: `rotate(${r}deg)` });
+    const kf = E.backS(prog(t, 3.9 + i * .3, 4.6 + i * .3));
+    css(`#c${i} .in`, { transform: `rotateY(${180 * kf}deg)` });
+  });
+  css('#sello', { opacity: prog(t, 5.3, 5.5), transform: `rotate(7deg) scale(${E.backS(prog(t, 5.3, 5.8))})` });
+};
+seek(window.DUR);
+</script>
+</body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+#stage{background:var(--teal)}
+.kick{left:96px;top:170px;font-weight:700;font-size:24px;letter-spacing:.28em;color:var(--marino);opacity:.75}
+.t1{left:92px;top:210px;font-weight:900;font-size:80px;letter-spacing:-.02em;color:var(--marino);line-height:1}
+.t2{left:96px;top:288px;font-family:Kaushan;font-size:92px;color:#fff;line-height:1.3;transform:rotate(-4deg);padding:0 16px}
+.el{position:absolute;left:0;top:0;z-index:5}
+.el .vis{position:absolute;transform:translate(-50%,-50%)}
+.lab{position:absolute;white-space:nowrap;font-weight:800;font-size:27px;color:var(--marino);background:#fff;border-radius:99px;padding:9px 20px;box-shadow:0 10px 24px rgba(0,45,82,.18)}
+.papel{width:200px;height:150px;background:var(--crema);border-radius:6px;box-shadow:0 14px 30px rgba(0,45,82,.25);display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(-6deg)}
+.papel .cin{position:absolute;top:-14px;left:70px;width:70px;height:26px;background:rgba(255,255,255,.65);transform:rotate(4deg)}
+.papel .a{font-weight:900;font-size:30px;color:var(--marino);letter-spacing:.06em}
+.papel .b{font-family:Kaushan;font-size:30px;color:var(--teal2)}
+.hl{width:118px;height:118px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:5px solid #fff;margin:0 6px;box-shadow:0 12px 26px rgba(0,45,82,.25)}
+.pat{width:190px;height:190px;border-radius:50%;background:var(--salvia) url(assets/patron_globo.png) 0 0/76px auto;border:5px solid #fff;box-shadow:0 14px 30px rgba(0,45,82,.25)}
+</style></head><body>
+<div id="stage">
+  <div class="abs kick">RECURSOS GRÁFICOS</div>
+  <div class="abs t1" id="t1">Un universo</div>
+  <div class="abs t2" id="t2">propio</div>
+
+  <svg class="abs" style="left:0;top:0;z-index:2" width="1080" height="1350">
+    <path id="cinta" d="M-60,660 C200,520 380,780 560,700 C760,620 900,560 1000,700 C1090,830 880,990 640,965 C420,940 260,1000 180,1100 C120,1180 320,1250 1140,1190" fill="none" stroke="#002D52" stroke-width="62" stroke-linecap="round"/>
+    <path id="cinta2" d="M-60,618 C200,478 380,738 560,658 C760,578 900,518 1000,658" fill="none" stroke="#002D52" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+
+  <div class="el" id="e0"><div class="vis"><div class="pat"></div></div><div class="lab" style="left:-100px;top:112px">Patrón del logo</div></div>
+  <div class="el" id="e1"><div class="vis"><svg width="210" height="170" viewBox="0 0 210 170"><path d="M30,40 C80,-5 170,5 195,60 C220,115 170,165 105,160 C40,155 -5,120 5,85 C10,65 15,55 30,40Z" fill="#597054" stroke="#fff" stroke-width="5"/></svg></div><div class="lab" style="left:-110px;top:96px">Manchas orgánicas</div></div>
+  <div class="el" id="e2"><div class="vis"><div class="papel"><div class="cin"></div><div class="a">LUNES</div><div class="b">para ti</div></div></div><div class="lab" style="left:-130px;top:100px">Papel, notas y series</div></div>
+  <div class="el" id="e3"><div class="vis" style="white-space:nowrap"><span class="hl" style="background:#002D52"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><circle cx="22" cy="22" r="8"/><circle cx="42" cy="22" r="8"/><path d="M8,50 C8,38 36,38 36,50 M28,50 C28,38 56,38 56,50"/></svg></span><span class="hl" style="background:#597054"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><path d="M10,14 h28 a6,6 0 0 1 6,6 v12 a6,6 0 0 1 -6,6 h-16 l-8,7 v-7 h-4 a6,6 0 0 1 -6,-6 v-12 a6,6 0 0 1 6,-6z"/><path d="M50,26 h4 a6,6 0 0 1 6,6 v10 a6,6 0 0 1 -6,6 h-2 v6 l-7,-6 h-10"/></svg></span></div><div class="lab" style="left:-150px;top:84px">Portadas de destacadas</div></div>
+  <div class="el" id="e4"><div class="vis"><img src="assets/greta_sticker.png" style="height:230px;transform:rotate(5deg)"></div><div class="lab" style="left:110px;top:-10px">Fotos en sticker</div></div>
+</div>
+<script src="lib.js"></script>
+<script>
+window.DUR = 7.0;
+firma(6, 10, false);
+const cinta = $('#cinta'), c2 = $('#cinta2'), L = cinta.getTotalLength(), L2 = c2.getTotalLength();
+cinta.style.strokeDasharray = L; c2.style.strokeDasharray = L2;
+const ST = [.2, .37, .55, .7, .86];               // estaciones a lo largo de la cinta
+const TG = [[270, 530], [800, 540], [280, 860], [790, 870], [520, 1105]];
+window.scene = t => {
+  css('.kick', { opacity: .75 * prog(t, .1, .4) });
+  css('#t1', { opacity: prog(t, .1, .3), transform: `translateY(${lerp(40, 0, E.out5(prog(t, .1, .7)))}px)` });
+  css('#t2', { clipPath: `inset(-20% ${100 - E.io(prog(t, .5, 1.2)) * 100}% -20% 0)` });
+  const kc = E.io(prog(t, .3, 2.0));
+  cinta.style.strokeDashoffset = L * (1 - kc);
+  c2.style.strokeDashoffset = L2 * (1 - E.io(prog(t, .45, 1.6)));
+  ST.forEach((s, i) => {
+    // cada recurso viaja montado en la cinta y luego se despega hacia su sitio
+    const a = 1.0 + i * .5, kr = E.io(prog(t, a, a + 1.3));
+    const pos = cinta.getPointAtLength(L * lerp(0, s, kr));
+    const kd = E.backS(prog(t, a + 1.2, a + 1.7));
+    const x = lerp(pos.x, TG[i][0], kd), y = lerp(pos.y, TG[i][1], kd);
+    const el = $('#e' + i);
+    const bob = Math.sin(t * 1.6 + i) * 4 * (t > a + 1.7);
+    el.style.transform = `translate(${x}px,${y + bob}px)`;
+    el.style.opacity = prog(t, a, a + .15) * (kc > s * .9 || kr > 0 ? 1 : 0);
+    const vis = el.querySelector('.vis');
+    vis.style.transform = `translate(-50%,-50%) scale(${lerp(.45, 1, E.out3(kr))}) rotate(${(1 - kr) * 20}deg)`;
+    const lab = el.querySelector('.lab'), kl = prog(t, a + 1.5, a + 1.9);
+    lab.style.opacity = kl; lab.style.transform = `scale(${E.backS(kl)})`;
+  });
+};
+seek(window.DUR);
+</script>
+</body></html>
