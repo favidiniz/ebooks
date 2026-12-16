@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+#stage{background:var(--marino)}
+#muro{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:50% 45%}
+#muro img{position:absolute;width:144px;height:180px;border-radius:10px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+#velo{position:absolute;inset:0;background:var(--marino)}
+.kick{left:96px;top:170px;font-weight:700;font-size:24px;letter-spacing:.28em;color:var(--teal)}
+.t1{left:92px;top:208px;font-weight:900;font-size:74px;letter-spacing:-.02em;color:#fff;line-height:1}
+.t2{left:96px;top:280px;font-family:Kaushan;font-size:70px;color:var(--teal);line-height:1.3;transform:rotate(-3deg);padding:0 16px}
+.lista{left:96px;top:400px;width:888px;background:rgba(255,255,255,.06);border:2px solid rgba(122,178,177,.45);border-radius:28px;padding:26px 34px}
+.lista .h{display:inline-block;font-family:Outfit;font-weight:600;font-size:21px;color:var(--marino);background:var(--teal);border-radius:99px;padding:8px 18px;margin-bottom:14px}
+.it{display:flex;gap:16px;align-items:flex-start;font-weight:600;font-size:25px;line-height:1.3;color:#fff;margin:9px 0}
+.it svg{flex:0 0 auto;margin-top:3px}
+.it b{font-weight:800}
+.cta{left:96px;top:930px;width:888px;color:#fff}
+.cta .q{font-family:Outfit;font-weight:800;font-size:60px;line-height:1.05;letter-spacing:-.01em}
+.cta .q em{font-family:Kaushan;font-style:normal;font-weight:400;color:var(--teal)}
+.cta .b{display:inline-block;margin-top:22px;font-family:Outfit;font-weight:600;font-size:28px;color:var(--marino);background:#fff;border-radius:99px;padding:14px 28px}
+.claim{right:70px;top:1090px;width:330px}
+</style></head><body>
+<div id="stage">
+  <div id="muro"></div>
+  <div id="velo"></div>
+  <svg class="abs" style="left:0;top:0" width="1080" height="1350"><path id="cinta" d="M-40,1250 C180,1180 300,1300 520,1240 C720,1186 860,1120 1120,1180" fill="none" stroke="#7AB2B1" stroke-width="22" stroke-linecap="round" opacity=".5"/></svg>
+
+  <div class="abs kick">LO QUE ENTREGAMOS</div>
+  <div class="abs t1" id="t1">26 meses y contando</div>
+  <div class="abs t2" id="t2">todo, con su sello</div>
+
+  <div class="abs lista" id="lista">
+    <div class="h">Entregado</div>
+    <div id="items"></div>
+  </div>
+
+  <div class="abs cta" id="cta"><div class="q">¿La próxima marca…<br><em>es la tuya?</em></div><div class="b" id="btn">Cotiza en el enlace de la bio ↗</div></div>
+  <img class="abs claim" id="claim" src="assets/tryangle_negativo_transparente_con-claim.svg">
+</div>
+<script src="lib.js"></script>
+<script>
+window.DUR = 7.5;
+firma(10, 10, true);
+// muro: piezas reales que caen y llenan la pantalla
+const M = $('#muro'), tiles = [];
+for (let i = 0; i < 80; i++) {
+  const c = i % 8, r = Math.floor(i / 8);
+  const x = -40 + c * 146 + (r % 2 ? 40 : 0), y = -60 + r * 150;
+  const im = document.createElement('img'); im.src = `assets/muro/${String(i).padStart(2, '0')}.jpg`;
+  im.style.left = x + 'px'; im.style.top = y + 'px'; M.appendChild(im);
+  tiles.push({ im, a: .05 + rnd(i) * 1.1 + r * .04, rot: (rnd(i + 7) - .5) * 14 });
+}
+const IT = [
+  ['<b>Identidad completa:</b> logo, paleta, tipografías y patrón'],
+  ['<b>Manual de marca</b>'],
+  ['<b>Papelería:</b> tarjeta de presentación y etiquetas'],
+  ['<b>Instagram:</b> plantillas, historias y portadas de destacadas'],
+  ['<b>Ebook</b> «La autoestima» y <b>tarjetas</b> para consulta'],
+  ['<b>Contenido mensual</b> en Instagram, TikTok y LinkedIn'],
+  ['<b>Guiones, edición e informes</b> cada mes, desde oct. 2024'],
+];
+$('#items').innerHTML = IT.map(([h], i) => `<div class="it" id="i${i}"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#7AB2B1"/><path class="ck" d="M8,14.5 L12.5,19 L20.5,9.5" fill="none" stroke="#002D52" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="20" stroke-dashoffset="20"/></svg><span>${h}</span></div>`).join('');
+const cinta = $('#cinta'), cl = cinta.getTotalLength(); cinta.style.strokeDasharray = cl;
+window.FIRMA_IN = 2.4;
+window.scene = t => {
+  tiles.forEach(o => {
+    const k = prog(t, o.a, o.a + .55);
+    const y = lerp(-1500, 0, E.out3(k)), sq = k >= 1 ? 1 - .06 * Math.sin(Math.PI * prog(t, o.a + .55, o.a + .75)) : 1;
+    o.im.style.transform = `translateY(${y}px) rotate(${o.rot * (1 - E.out3(k)) + o.rot * .15}deg) scaleY(${sq})`;
+    o.im.style.opacity = k > 0 ? 1 : 0;
+  });
+  // el muro se aleja y queda de fondo
+  const kz = E.io(prog(t, 1.9, 2.8));
+  css('#muro', { transform: `scale(${lerp(1, .62, kz)}) rotate(${lerp(0, -6, kz)}deg)` });
+  css('#velo', { opacity: lerp(0, .86, kz) });
+  css('.kick', { opacity: prog(t, 2.5, 2.8) });
+  css('#t1', { opacity: prog(t, 2.5, 2.7), transform: `translateY(${lerp(40, 0, E.out5(prog(t, 2.5, 3.1)))}px)` });
+  css('#t2', { clipPath: `inset(-20% ${100 - E.io(prog(t, 2.9, 3.6)) * 100}% -20% 0)` });
+  css('#lista', { opacity: prog(t, 3.0, 3.3), transform: `translateY(${lerp(40, 0, E.out5(prog(t, 3.0, 3.6)))}px)` });
+  IT.forEach((_, i) => {
+    const a = 3.3 + i * .17;
+    css('#i' + i, { opacity: prog(t, a, a + .2), transform: `translateX(${lerp(-24, 0, E.out3(prog(t, a, a + .4)))}px)` });
+    $(`#i${i} .ck`).style.strokeDashoffset = 20 * (1 - E.out3(prog(t, a + .15, a + .45)));
+  });
+  css('#cta', { opacity: prog(t, 4.9, 5.2), transform: `translateY(${lerp(40, 0, E.out5(prog(t, 4.9, 5.5)))}px)` });
+  css('#btn', { transform: `scale(${E.backS(prog(t, 5.4, 5.9))})` });
+  css('#claim', { opacity: prog(t, 5.6, 6.0), transform: `translateY(${lerp(20, 0, E.out3(prog(t, 5.6, 6.1)))}px)` });
+  cinta.style.strokeDashoffset = cl * (1 - E.io(prog(t, 5.2, 6.4)));
+};
+seek(window.DUR);
+</script>
+</body></html>
