@@ -47,10 +47,12 @@ function mkObj(c){
     const endt=(T.pop||T.ph)[1],idle=P(t,endt,endt+.6),fl=c.float===false?0:Math.sin((t-endt)*1.5+c.x)*3.5*idle;
     w.style.transform=`translate(${L(f.x,to.x,mv)}px,${L(f.y,to.y,mv)+fl}px) rotate(${L(f.r,to.r,mv)}deg) scale(${L(f.s,to.s,mv)})`;
     w.style.opacity=t<T.sk[0]?0:1;
-    S.draw(P(t,T.sk[0],T.sk[1],'o3'));
+    if(!c.nosk)S.draw(P(t,T.sk[0],T.sk[1],'o3'));
     const pp=P(t,T.ph[0],T.ph[1],'io');
-    card.style.clipPath=`circle(${pp*76}% at ${c.cx??55}% ${c.cy??55}%)`;
-    w.querySelector('.sk').style.opacity=1-P(t,T.ph[0]+.3,T.ph[1]+.25);
+    if(c.reveal==='wipe')card.style.clipPath=`inset(${(1-pp)*100}% 0 0 0 round ${c.radius??24}px)`;
+    else if(c.reveal==='fade'){card.style.clipPath='none';card.style.opacity=pp;}
+    else card.style.clipPath=`circle(${pp*76}% at ${c.cx??55}% ${c.cy??55}%)`;
+    w.querySelector('.sk').style.opacity=c.nosk?0:1-P(t,T.ph[0]+.3,T.ph[1]+.25);
     const ring=c.ring??0;
     fr.style.boxShadow=pp>0?`0 ${40*pp}px ${80*pp}px rgba(0,0,0,${.6*pp})${ring?`, 0 0 0 ${ring*pp}px rgba(244,237,227,${pp})`:`, 0 0 0 1.5px rgba(244,237,227,${.16*pp})`}`:'none';
     if(cut){const q=T.pop?P(t,T.pop[0],T.pop[1],'back'):0;cut.style.opacity=pp>=1?1:0;

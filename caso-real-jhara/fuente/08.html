@@ -1,20 +1,21 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
 <style>.hn{left:90px;top:1160px;font-size:52px;transform:rotate(-4deg)}</style></head><body><div class="s"><div class="bgl" id="bg"></div>
-<div class="kick" data-a="fade,.1,.5">Pre-apertura</div>
+<div class="kick" data-a="fade,.1,.5">Propuesta de pre-apertura</div>
+<div class="tag" style="right:72px;top:168px;font-size:18px;padding:10px 20px;background:rgba(244,237,227,.1);color:var(--crema);border:1.5px solid rgba(244,237,227,.3);box-shadow:none" data-a="pop,.5,.5">Propuesta presentada</div>
 <h2 class="T"><span class="ln"><span data-a="rise,.2,.7">La previa</span></span><span class="ln"><em data-a="riseR,.4,.8">también se diseña.</em></span></h2>
-<p class="body" style="top:450px;width:920px" data-a="fade,.8,.6">PR kit para embajadores, invitación impresa y digital con QR, y hasta el WhatsApp de reservas.</p>
-<div class="hand hn" data-a="write,5.0,.8">una invitación que anticipa lo que viene.</div>
+<p class="body" style="top:450px;width:920px" data-a="fade,.8,.6">Propusimos PR kits para embajadores, invitación con QR y WhatsApp de reservas. Quedó en propuesta, pero así se iba a vivir la apertura.</p>
+<div class="hand hn" data-a="write,3.9,.8">una invitación que anticipa lo que viene.</div>
 </div>
 <script src="data.js"></script><script src="lib.js"></script>
 <script>
 chrome(8,10);
 const O=[
- mkObj({id:'k',img:'a/prkit.jpg',cut:'a/kit_cut.png',sk:'kit',x:56,y:590,w:580,h:540,r:-2,radius:30,label:'PR kit',z:4,
-   t:{sk:[1.0,2.6],ph:[2.4,3.3],mv:[1.6,3.4],pop:[3.5,4.2],from:{x:120,y:40,r:2,s:.82}},sw:2}),
- mkObj({id:'i',img:'a/m_invitacion.jpg',cut:'a/cut_invitacion.png',sk:'c_invitacion',x:640,y:580,w:236,h:382,r:-5,radius:24,label:'Invitación',z:5,
-   t:{sk:[1.6,2.9],ph:[2.8,3.6],mv:[2.2,3.8],pop:[3.9,4.5],from:{x:-60,y:80,r:14,s:.8}}}),
- mkObj({id:'w',img:'a/m_whatsapp.jpg',cut:'a/cut_whatsapp.png',sk:'c_whatsapp',x:800,y:745,w:224,h:411,r:5,radius:28,label:'Reservas',z:6,
-   t:{sk:[2.1,3.4],ph:[3.3,4.0],mv:[2.7,4.2],pop:[4.3,4.9],from:{x:40,y:120,r:-12,s:.8}}}),
+ mkObj({id:'k',img:'a/prkit.jpg',cut:'a/kit_cut.png',sk:'kit',x:56,y:590,w:580,h:540,r:-2,radius:30,label:'PR kit',z:4,nosk:true,reveal:'wipe',
+   t:{sk:[1.0,1.1],ph:[1.0,1.8],mv:[1.0,2.2],pop:[2.4,3.1],from:{x:120,y:40,r:2,s:.82}},sw:2}),
+ mkObj({id:'i',img:'a/m_invitacion.jpg',cut:'a/cut_invitacion.png',sk:'c_invitacion',x:640,y:580,w:236,h:382,r:-5,radius:24,label:'Invitación',z:5,nosk:true,reveal:'wipe',
+   t:{sk:[1.4,1.5],ph:[1.4,2.2],mv:[1.4,2.6],pop:[2.8,3.4],from:{x:-60,y:80,r:14,s:.8}}}),
+ mkObj({id:'w',img:'a/m_whatsapp.jpg',cut:'a/cut_whatsapp.png',sk:'c_whatsapp',x:800,y:745,w:224,h:411,r:5,radius:28,label:'Reservas',z:6,nosk:true,reveal:'wipe',
+   t:{sk:[1.8,1.9],ph:[1.8,2.6],mv:[1.8,3.0],pop:[3.2,3.8],from:{x:40,y:120,r:-12,s:.8}}}),
 ];
 window.scene=t=>{liveBg(t,$('bg'));O.forEach(o=>o.update(t))};
 </script></body></html>

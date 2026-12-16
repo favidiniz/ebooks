@@ -5,12 +5,20 @@
 .it svg{width:30px;height:30px;flex:none}
 .it svg circle{fill:none;stroke:rgba(182,163,139,.5);stroke-width:2}
 .it svg path{fill:none;stroke:var(--crema);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.cta{position:absolute;left:0;right:0;top:880px;text-align:center;font-family:Migra;font-weight:800;font-size:82px;line-height:1;letter-spacing:-1.5px;z-index:4}
+.cta{position:absolute;left:0;right:0;top:912px;text-align:center;font-family:Migra;font-weight:800;font-size:82px;line-height:1;letter-spacing:-1.5px;z-index:4}
 .cta .ln{display:block;overflow:hidden;padding-bottom:16px;margin-bottom:-16px}
 .cta em{font-style:italic;color:var(--arena)}
-.btn{position:absolute;left:50%;top:1074px;transform-origin:50% 50%;margin-left:-230px;width:460px;text-align:center;z-index:5;font-family:Outfit;font-weight:600;font-size:26px;padding:20px 0;border-radius:99px;background:var(--crema);color:var(--esp);box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.sig{position:absolute;left:50%;top:1172px;width:250px;margin-left:-125px;z-index:5}
+.btn{position:absolute;left:50%;top:1094px;transform-origin:50% 50%;margin-left:-230px;width:460px;text-align:center;z-index:5;font-family:Outfit;font-weight:600;font-size:26px;padding:20px 0;border-radius:99px;background:var(--crema);color:var(--esp);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.sig{position:absolute;left:50%;top:1188px;width:250px;margin-left:-125px;z-index:5}
 .top img{opacity:0}
+.col h4{font-family:DM;font-weight:600;font-size:15px;letter-spacing:.28em;color:var(--arena);margin:0 0 12px 4px}
+.col{display:flex;flex-direction:column;gap:10px}
+.list{display:grid;grid-template-columns:1.1fr 1fr;column-gap:20px;row-gap:0}
+.it{height:54px;font-size:21px}
+.it.pr{background:transparent;border:1.5px dashed rgba(244,237,227,.22);color:rgba(244,237,227,.8)}
+.it.pr svg circle{stroke-dasharray:3 4}
+.note2{font-family:Exmouth;font-size:40px;color:var(--arena);margin:6px 0 0 6px;transform:rotate(-3deg)}
+
 </style></head><body><div class="s"><div class="bgl" id="bg"></div>
 <div class="kick" data-a="fade,.1,.5">Lo que entregamos</div>
 <h2 class="T"><span class="ln"><span data-a="rise,.2,.7">De cero</span></span><span class="ln"><em data-a="riseR,.4,.8">a marca.</em></span></h2>
@@ -21,8 +29,13 @@
 </div>
 <script src="data.js"></script><script src="lib.js"></script>
 <script>
-const items=['Nombre y concepto','Logo y versiones','Valores y tono de voz','Paleta y tipografías','Patrones propios','Brandbook completo','Uniformes y mesa','PR kit e invitaciones','Menú y papelería','Estrategia de lanzamiento'];
-$('list').innerHTML=items.map((s,i)=>{const a=(1.0+i*.17).toFixed(2);return `<div class="it" data-a="slideL,${a},.5"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13"/><path data-a="draw,${(+a+.25).toFixed(2)},.35" d="M8.5 15.5l4.2 4.2 8.8-9.4"/></svg>${s}</div>`}).join('');
+const done=['Nombre y concepto','Logo y versiones','Valores y tono de voz','Paleta y tipografías','Patrones propios','Brandbook completo'];
+const prop=['Experiencia de mesa','Uniformes','PR kit e invitaciones','Estrategia de lanzamiento'];
+const it=(s,a,cls,icon)=>`<div class="it ${cls}" data-a="slideL,${a.toFixed(2)},.5"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13"/>${icon(a)}</svg>${s}</div>`;
+const chk=a=>`<path data-a="draw,${(a+.25).toFixed(2)},.35" d="M8.5 15.5l4.2 4.2 8.8-9.4"/>`;
+const dot=a=>`<circle data-a="pop,${(a+.25).toFixed(2)},.35" cx="15" cy="15" r="4" style="fill:var(--arena);stroke:none"/>`;
+$('list').innerHTML=`<div class="col"><h4 data-a="fadeo,.9,.4">BRANDING · ENTREGADO</h4>${done.map((s,i)=>it(s,1.0+i*.16,'',chk)).join('')}</div>
+ <div class="col"><h4 data-a="fadeo,1.9,.4">PROPUESTA · PRESENTADA</h4>${prop.map((s,i)=>it(s,2.0+i*.16,'pr',dot)).join('')}<div class="note2" data-a="write,2.8,.8">tomada como inspiración</div></div>`;
 chrome(10,10);
 window.scene=t=>{liveBg(t,$('bg'))};
 </script></body></html>
