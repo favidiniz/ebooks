@@ -1,0 +1,122 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+body{padding:0;background:#45413E;display:block}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Jost;color:#fff;background:#45413E}
+.layer{position:absolute;inset:0;opacity:0}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.t{position:absolute;left:60px;right:60px;text-align:center;text-shadow:0 6px 30px rgba(40,25,15,.55)}
+#fx{position:absolute;inset:0;pointer-events:none}
+#flash{position:absolute;inset:0;background:#FFE3CC;opacity:0;mix-blend-mode:screen}
+.rif{position:absolute;left:0;right:0;bottom:300px;text-align:center;font-size:24px;letter-spacing:.04em}
+.notif{position:absolute;left:70px;right:70px;top:300px;background:rgba(250,248,245,.94);border-radius:44px;padding:30px 36px;color:#45413E;
+  box-shadow:0 20px 60px rgba(40,25,15,.35);font-size:38px;line-height:1.2}
+.notif .h{display:flex;align-items:center;gap:16px;font-size:26px;color:#8E8882;margin-bottom:10px;letter-spacing:.04em}
+.notif .h i{width:46px;height:46px;border-radius:12px;background:#5BCB6A;display:inline-block}
+.stamp{position:absolute;left:150px;right:150px;top:330px;border:12px solid #EC6C2D;color:#EC6C2D;background:rgba(250,248,245,.9);border-radius:22px;
+  text-align:center;font-weight:900;font-size:110px;letter-spacing:.02em;line-height:1;padding:24px 0 30px;transform:rotate(-8deg)}
+</style></head><body>
+<div id="v">
+  <!-- 1 ciudad -->
+  <div id="s1" class="layer"><img id="win" class="bg" style="width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(.5) contrast(1.25)">
+    <div class="bg" style="background:linear-gradient(180deg,rgba(69,65,62,.85) 0%,rgba(69,65,62,.35) 45%,rgba(69,65,62,.15) 100%)"></div>
+    <div id="s1t" class="t" style="top:800px;font-size:44px;font-weight:700;letter-spacing:.24em;line-height:1.5">BARQUISIMETO<br><span style="font-weight:500;color:#F7A36C">DÍA DE ESTRENO</span></div></div>
+  <!-- 2 recepción -->
+  <div id="s2" class="layer"><div id="rec" class="bg" style="background-image:url(img/reception.jpg);filter:brightness(.72) contrast(1.1) saturate(.85)"></div>
+    <div id="s2a" class="t" style="top:300px;font-size:64px;font-weight:800">Hoy es el estreno…</div>
+    <div id="s2b" class="t" style="top:300px;font-size:58px;font-weight:500;line-height:1.15">…y en LC&amp;A hay<br><b style="font-weight:900">una sola regla:</b></div></div>
+  <!-- 3 teléfono -->
+  <div id="s3" class="layer"><div id="ph" class="bg" style="background-image:url(img/phone.jpg);filter:brightness(.8) saturate(.9)"></div>
+    <div id="notif" class="notif"><div class="h"><i></i>MENSAJES <span style="margin-left:auto">ahora</span></div><b>Pana del trabajo</b><br>Mano, el final de la peli es que…</div>
+    <div id="notifR" class="notif" style="mix-blend-mode:screen;background:rgba(236,108,45,.55);color:transparent;opacity:0"><div class="h"><i></i>MENSAJES</div><b>Pana</b><br>Mano, el final…</div>
+    <div id="stamp" class="stamp">SIN<br>SPOILERS</div></div>
+  <!-- 4 regla -->
+  <div id="s4" class="layer" style="background:radial-gradient(ellipse at 50% 45%,#F7955A 0%,#EC6C2D 55%,#C9541C 100%)">
+    <div id="s4a" class="t" style="top:610px;font-size:170px;font-weight:900;line-height:.95;letter-spacing:-.03em">NO SEAS</div>
+    <div id="s4b" class="t" style="top:770px;font-size:300px;font-weight:900;line-height:.95;letter-spacing:-.04em">SAPO.</div>
+    <div id="s4c" class="t" style="top:1110px;font-size:52px;font-weight:500">El que haga spoiler…</div></div>
+  <!-- 5 café -->
+  <div id="s5" class="layer"><img id="cup" class="bg" style="width:100%;height:100%;object-fit:cover">
+    <div class="bg" style="background:linear-gradient(180deg,rgba(69,65,62,.55) 0%,rgba(69,65,62,0) 40%)"></div>
+    <div id="s5a" class="t" style="top:300px;font-size:120px;font-weight:900;line-height:1;letter-spacing:-.02em">…paga<br>el café.</div>
+    <div id="s5b" class="t" style="top:560px;font-size:36px;font-weight:700;letter-spacing:.28em">REGLA DE LA CASA</div></div>
+  <!-- 6 cierre -->
+  <div id="s6" class="layer" style="background:radial-gradient(ellipse at 50% 40%,#FFFCF7 0%,#F4F0EA 65%,#E9E2D9 100%);color:#45413E">
+    <div id="s6a" class="t" style="top:470px;font-size:50px;font-weight:500;text-shadow:none">Bueno… solo te damos <b>un</b> spoiler:</div>
+    <div id="s6b" class="t" style="top:600px;font-size:118px;font-weight:900;line-height:.98;letter-spacing:-.03em;color:#EC6C2D;text-shadow:none">LOS IMPREVISTOS<br>NO AVISAN.</div>
+    <img id="s6logo" src="../img/LCA_logo_color.svg" style="position:absolute;left:390px;top:1010px;width:300px;opacity:0">
+    <div id="s6c" class="t" style="top:1210px;font-size:44px;font-weight:500;text-shadow:none">Disfruta la peli.<br><b>Del resto nos encargamos.</b></div></div>
+
+  <svg id="fx" viewBox="0 0 1080 1920" width="1080" height="1920">
+    <defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g id="bolts" filter="url(#glow)"></g>
+  </svg>
+  <div id="flash"></div>
+  <div id="rif" class="rif">J-30215603-3</div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lin=(t,a,b)=>cl((t-a)/(b-a)), eo=x=>1-Math.pow(1-x,3);
+const $=id=>document.getElementById(id);
+function rng(s){return()=>{s=(s*16807)%2147483647;return s/2147483647;}}
+// rayo por desplazamiento de punto medio
+function bolt(x1,y1,x2,y2,disp,r,depth=6){let pts=[[x1,y1],[x2,y2]];for(let d=0;d<depth;d++){const n=[];for(let i=0;i<pts.length-1;i++){const [a,b]=[pts[i],pts[i+1]];const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;const o=(r()-.5)*disp;n.push(a,[mx-dy/L*o,my+dx/L*o]);}n.push(pts[pts.length-1]);pts=n;disp*=.55;}return pts;}
+const G=$('bolts');
+function draw(list){G.innerHTML='';list.forEach(([pts,w,col,op])=>{const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  const e=document.createElementNS(NS,'path');e.setAttribute('d',d);e.setAttribute('fill','none');e.setAttribute('stroke',col);e.setAttribute('stroke-width',w);e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-linejoin','round');e.setAttribute('opacity',op);G.appendChild(e);
+  const c=document.createElementNS(NS,'path');c.setAttribute('d',d);c.setAttribute('fill','none');c.setAttribute('stroke','#FFF4E8');c.setAttribute('stroke-width',Math.max(1.5,w*.35));c.setAttribute('opacity',op);G.appendChild(c);});}
+function perim(r,x,y,w,h){const u=r()*2*(w+h);if(u<w)return[x+u,y];if(u<w+h)return[x+w,y+u-w];if(u<2*w+h)return[x+w-(u-w-h),y+h];return[x,y+h-(u-2*w-h)];}
+function arcsAround(seed,box,n,disp,w,op){const r=rng(seed);const out=[];for(let i=0;i<n;i++){const a=perim(r,...box),b=perim(r,...box);out.push([bolt(a[0],a[1],b[0],b[1],disp,r,5),w,'#EC6C2D',op]);}return out;}
+const SC=[['s1',0,3.6],['s2',3.6,7.6],['s3',7.6,11.6],['s4',11.6,14.6],['s5',14.6,18.8],['s6',18.8,24.2]];
+window.render=function(t){
+  SC.forEach(([id,a,b])=>$(id).style.opacity=(t>=a&&t<b)?1:0);
+  const f=Math.floor(t*30), seed=1+Math.floor(t*12);
+  let bolts=[], flash=0;
+  // destello en cada corte
+  SC.slice(1).forEach(([,a])=>{flash=Math.max(flash,.75*(1-cl(Math.abs(t-a)/.1)));});
+  // 1 ciudad
+  if(t<3.6){ $('win').src='frames/win/'+String(Math.min(108,f+1)).padStart(4,'0')+'.jpg';
+    $('s1t').style.opacity=eo(lin(t,.5,1.1)); $('s1t').style.letterSpacing=(.32-.08*eo(lin(t,.5,2.5))).toFixed(3)+'em';
+    [[.85,.32,260],[2.35,.25,760],[3.1,.2,520]].forEach(([tt,dur,x])=>{ if(t>=tt&&t<tt+dur){const r=rng(seed*7+x);bolts.push([bolt(x,0,x+(r()-.5)*240,620+r()*160,240,r),14,'#F58A4B',1]);
+      const r2=rng(seed*13+x);bolts.push([bolt(x+(r2()-.5)*60,180,x+(r2()-.5)*400,420,140,r2,5),4,'#F58A4B',.8]); flash=Math.max(flash,.45*(1-(t-tt)/dur));}});
+  }
+  // 2 recepción con el logo electrificado
+  if(t>=3.6&&t<7.6){ const u=t-3.6; $('rec').style.transform=`scale(${(1+.16*eo(cl(u/4))).toFixed(4)})`; $('rec').style.transformOrigin='506px 1076px';
+    const k=1+.16*eo(cl(u/4)); const bx=506-(506-262)*k, by=1076-(1076-940)*k, bw=(752-262)*k, bh=(1215-940)*k;
+    const inten=.3+.7*eo(lin(t,4.0,5.3)); bolts.push(...arcsAround(seed,[bx,by,bw,bh],Math.round(2+4*inten),90,6+4*inten,inten));
+    if(t>5.25&&t<5.5) flash=Math.max(flash,.4);
+    $('s2a').style.opacity=eo(lin(t,4.0,4.4))*(1-lin(t,5.5,5.75)); $('s2a').style.transform=`translateY(${(30*(1-eo(lin(t,4.0,4.4)))).toFixed(1)}px)`;
+    $('s2b').style.opacity=eo(lin(t,5.8,6.2)); $('s2b').style.transform=`translateY(${(30*(1-eo(lin(t,5.8,6.2)))).toFixed(1)}px)`;
+  }
+  // 3 teléfono + spoiler + sello
+  if(t>=7.6&&t<11.6){ const u=t-7.6; $('ph').style.transform=`scale(${(1+.12*eo(cl(u/4))).toFixed(4)})`; $('ph').style.transformOrigin='480px 1540px';
+    const n=eo(lin(t,8.1,8.5)); let jx=0,jy=0; const g=(t>9.5&&t<10.1); if(g){const r=rng(f*3);jx=(r()-.5)*40;jy=(r()-.5)*16;}
+    $('notif').style.opacity=n; $('notif').style.transform=`translate(${jx}px,${(-260*(1-n)+jy).toFixed(1)}px)`;
+    $('notifR').style.opacity=g?.8:0; $('notifR').style.transform=`translate(${(-jx*1.6+14).toFixed(1)}px,${jy}px)`;
+    if(g) $('ph').style.filter=`brightness(.8) saturate(.9) hue-rotate(${((f%3)-1)*12}deg)`; else $('ph').style.filter='brightness(.8) saturate(.9)';
+    const s=lin(t,10.05,10.35); $('stamp').style.opacity=s>0?1:0; $('stamp').style.transform=`rotate(-8deg) scale(${(2.2-1.2*eo(s)).toFixed(3)})`;
+    if(t>10.05&&t<10.6){bolts.push(...arcsAround(seed,[150,330,780,300],5,70,7,1-lin(t,10.3,10.6)));} if(t>10.25&&t<10.4)flash=Math.max(flash,.35);
+  }
+  // 4 NO SEAS SAPO
+  if(t>=11.6&&t<14.6){ const a=eo(lin(t,11.62,11.85)), b=eo(lin(t,11.85,12.1));
+    $('s4a').style.opacity=a; $('s4a').style.transform=`scale(${(1.4-.4*a).toFixed(3)})`;
+    $('s4b').style.opacity=b; $('s4b').style.transform=`scale(${(1.6-.6*b+.02*Math.sin(t*20)*(t>12.1?1:0)).toFixed(3)})`;
+    $('s4c').style.opacity=eo(lin(t,12.9,13.3));
+    if(t>11.85) bolts.push(...arcsAround(seed,[90,600,900,520],4,110,7,.95).map(x=>[x[0],x[1],'#FFFFFF',x[3]]));
+  }
+  // 5 café
+  if(t>=14.6&&t<18.8){ $('cup').src='frames/cup/'+String(Math.min(126,f-438+1)).padStart(4,'0')+'.jpg';
+    const a=eo(lin(t,15.0,15.35)); $('s5a').style.opacity=a; $('s5a').style.transform=`scale(${(1.3-.3*a).toFixed(3)})`;
+    $('s5b').style.opacity=eo(lin(t,15.6,16.0));
+    if(t>15.0&&t<15.45) bolts.push(...arcsAround(seed,[150,290,780,260],4,70,6,1-lin(t,15.2,15.45)));
+  }
+  // 6 cierre
+  if(t>=18.8){ $('s6a').style.opacity=eo(lin(t,19.0,19.4));
+    const b=eo(lin(t,20.0,20.3)); $('s6b').style.opacity=b; $('s6b').style.transform=`scale(${(1.25-.25*b).toFixed(3)})`;
+    if(t>20.0&&t<20.5){bolts.push(...arcsAround(seed,[80,590,920,250],5,80,6,1-lin(t,20.25,20.5)));} if(t>20.0&&t<20.15)flash=Math.max(flash,.35);
+    $('s6logo').style.opacity=eo(lin(t,21.4,21.9)); $('s6c').style.opacity=eo(lin(t,21.9,22.4));
+  }
+  draw(bolts); $('flash').style.opacity=flash.toFixed(3);
+  $('rif').style.color=t>=18.8?'#8E8882':'rgba(255,255,255,.75)';
+};
+render(0);
+</script></body></html>
