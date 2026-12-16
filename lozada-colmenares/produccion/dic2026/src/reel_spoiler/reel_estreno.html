@@ -1,22 +1,27 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
 <style>
-body{padding:0;background:#45413E;display:block}
-#v{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Jost;color:#fff;background:#3E3A37}
+body{padding:0;background:#F4F0EA;display:block}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Jost;color:#fff;background:#F4F0EA}
 .layer{position:absolute;inset:0;opacity:0}
 .bg{position:absolute;inset:0;background-size:cover;background-position:center}
-.t{position:absolute;left:60px;right:60px;text-align:center;text-shadow:0 6px 30px rgba(30,20,12,.6)}
+.t{position:absolute;left:60px;right:60px;text-align:center}
+.card{position:absolute;left:80px;right:80px;background:rgba(250,248,245,.94);border-radius:36px;padding:26px 34px 30px;color:#45413E;text-align:center;box-shadow:0 18px 50px rgba(60,40,25,.18)}
+.giro{position:absolute;left:80px;right:80px;height:250px;background:#fff;border-radius:40px;box-shadow:0 18px 50px rgba(60,40,25,.14);display:flex;align-items:center;gap:36px;padding:0 44px;color:#45413E}
+.giro .ic{flex:none;width:150px;height:150px;border-radius:50%;background:#EC6C2D;display:flex;align-items:center;justify-content:center}
+.giro .tt{font-size:46px;font-weight:800;line-height:1.08}
+.giro .ss{font-size:32px;font-weight:600;color:#EC6C2D;margin-top:10px;letter-spacing:.02em}
 .o{color:#F27A35}
 #fx{position:absolute;inset:0;pointer-events:none}
-#flash{position:absolute;inset:0;background:#E8FFE9;opacity:0;mix-blend-mode:screen}
-.rif{position:absolute;left:0;right:0;bottom:300px;text-align:center;font-size:24px;letter-spacing:.04em}
+#flash{position:absolute;inset:0;background:#FFF6EC;opacity:0}
+.rif{position:absolute;left:50%;transform:translateX(-50%);bottom:296px;font-size:24px;letter-spacing:.04em;background:rgba(250,248,245,.88);color:#8E8882;border-radius:30px;padding:4px 20px 6px}
 /* collage */
 .cell{position:absolute;width:537px;height:637px;overflow:hidden}
-.cell img{width:100%;height:100%;object-fit:cover;filter:brightness(.68) saturate(.55) contrast(1.15)}
-.cell .sky{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,200,110,.7) 0%,rgba(40,200,110,.3) 35%,rgba(40,200,110,0) 58%);mix-blend-mode:color}
+.cell img{width:100%;height:100%;object-fit:cover;filter:brightness(.95) saturate(.75) contrast(1.05)}
+.cell .sky{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,200,110,.6) 0%,rgba(40,200,110,.25) 32%,rgba(40,200,110,0) 52%);mix-blend-mode:color}
 .cell .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(80,255,150,.45),rgba(80,255,150,0) 60%);mix-blend-mode:screen}
 .cell .hit{position:absolute;inset:0;background:#DFFFE8;opacity:0;mix-blend-mode:screen}
 .cell .lab{position:absolute;left:22px;bottom:18px;font-size:22px;font-weight:700;letter-spacing:.14em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
-.band{position:absolute;left:0;right:0;top:800px;height:320px;background:rgba(62,58,55,.82);backdrop-filter:blur(2px)}
+.band{position:absolute;left:0;right:0;top:800px;height:320px;background:rgba(250,248,245,.93)}
 .notif{position:absolute;left:70px;right:70px;top:300px;background:rgba(250,248,245,.94);border-radius:44px;padding:30px 36px;color:#45413E;box-shadow:0 20px 60px rgba(40,25,15,.35);font-size:38px;line-height:1.2}
 .notif .h{display:flex;align-items:center;gap:16px;font-size:26px;color:#8E8882;margin-bottom:10px;letter-spacing:.04em}
 .notif .h i{width:46px;height:46px;border-radius:12px;background:#5BCB6A;display:inline-block}
@@ -28,28 +33,34 @@ body{padding:0;background:#45413E;display:block}
     <div id="cells"></div>
     <div id="band" class="band"></div>
     <div id="s1a" class="t o" style="top:838px;font-size:112px;font-weight:900;letter-spacing:-.01em;line-height:1">BARQUISIMETO</div>
-    <div id="s1b" class="t" style="top:985px;font-size:42px;font-weight:600;letter-spacing:.34em;color:#F9B98E">DÍA DE ESTRENO</div>
+    <div id="s1b" class="t" style="top:985px;font-size:42px;font-weight:600;letter-spacing:.34em;color:#EC6C2D">DÍA DE ESTRENO</div>
   </div>
   <!-- 2 recepción -->
-  <div id="s2" class="layer"><div id="rec" class="bg" style="background-image:url(img/reception.jpg);filter:brightness(.62) contrast(1.1) saturate(.8)"></div>
-    <div class="bg" style="background:linear-gradient(180deg,rgba(40,180,100,.35),rgba(40,180,100,0) 45%);mix-blend-mode:color"></div>
-    <div id="s2a" class="t" style="top:250px;font-size:60px;font-weight:500;line-height:1.12">Hoy llega a los cines<br><b class="o" style="font-weight:900;font-size:76px">el día del juicio final.</b></div>
-    <div id="s2b" class="t" style="top:1340px;font-size:46px;font-weight:500;line-height:1.2">Máscara de hierro, capa verde…<br><b class="o" style="font-weight:800">y mil ganas de contar el final.</b></div></div>
+  <div id="s2" class="layer"><div id="rec" class="bg" style="background-image:url(img/reception.jpg);filter:brightness(.95) contrast(1.05) saturate(.9)"></div>
+    <div class="bg" style="background:linear-gradient(180deg,rgba(40,180,100,.22),rgba(40,180,100,0) 40%);mix-blend-mode:color"></div>
+    <div id="s2a" class="card" style="top:230px;font-size:54px;font-weight:500;line-height:1.12">Hoy llega a los cines<br><b class="o" style="font-weight:900;font-size:76px">el día del juicio final.</b></div>
+    <div id="s2b" class="card" style="top:1320px;font-size:42px;font-weight:500;line-height:1.2">Máscara de hierro, capa verde…<br><b class="o" style="font-weight:800">y mil ganas de contar el final.</b></div></div>
   <!-- 3 teléfono -->
-  <div id="s3" class="layer"><div id="ph" class="bg" style="background-image:url(img/phone.jpg);filter:brightness(.8) saturate(.9)"></div>
+  <div id="s3" class="layer"><div id="ph" class="bg" style="background-image:url(img/phone.jpg);filter:brightness(1) saturate(.95)"></div>
     <div id="notif" class="notif"><div class="h"><i></i>MENSAJES <span style="margin-left:auto">ahora</span></div><b>Grupo de la oficina</b><br>¿Ya vieron el final? No van a creer lo que le pasa al…</div>
     <div id="notifR" class="notif" style="mix-blend-mode:screen;background:rgba(60,220,130,.55);color:transparent;opacity:0"><div class="h"><i></i>MENSAJES</div><b>Grupo</b><br>¿Ya vieron el final?</div>
     <div id="stamp" class="stamp">SIN<br>SPOILERS</div></div>
-  <!-- 4 regla -->
-  <div id="s4" class="layer" style="background:radial-gradient(ellipse at 50% 45%,#5E5955 0%,#4A4643 60%,#3E3A37 100%)">
-    <div id="s4a" class="t" style="top:640px;font-size:74px;font-weight:500">En LC&amp;A</div>
-    <div id="s4b" class="t o" style="top:740px;font-size:150px;font-weight:900;line-height:.95;letter-spacing:-.03em">respetamos<br>los finales.</div></div>
-  <!-- 5 cierre -->
-  <div id="s5" class="layer" style="background:radial-gradient(ellipse at 50% 40%,#FFFCF7 0%,#F4F0EA 65%,#E9E2D9 100%);color:#45413E">
-    <div id="s5a" class="t" style="top:430px;font-size:52px;font-weight:500;text-shadow:none">La vida tampoco avisa…</div>
-    <div id="s5b" class="t o" style="top:540px;font-size:112px;font-weight:900;line-height:.98;letter-spacing:-.03em;text-shadow:none">LOS IMPREVISTOS<br>NO HACEN<br>SPOILER.</div>
-    <img id="s5logo" src="../img/LCA_logo_color.svg" style="position:absolute;left:390px;top:1060px;width:300px;opacity:0">
-    <div id="s5c" class="t" style="top:1250px;font-size:44px;font-weight:500;text-shadow:none">Disfruta el estreno.<br><b>Del resto nos encargamos.</b></div></div>
+  <!-- 4 giro -->
+  <div id="s4" class="layer" style="background:radial-gradient(ellipse at 50% 40%,#FFFFFF 0%,#F7F3EE 65%,#EEE8E1 100%);color:#45413E">
+    <div id="s4a" class="t" style="top:560px;font-size:60px;font-weight:500">En LC&amp;A respetamos los finales…</div>
+    <div id="s4b" class="t o" style="top:690px;font-size:118px;font-weight:900;line-height:.98;letter-spacing:-.03em">…pero la vida<br>sí trae giros<br>inesperados.</div></div>
+  <!-- 5 tres giros -->
+  <div id="s5" class="layer" style="background:radial-gradient(ellipse at 50% 40%,#FFFFFF 0%,#F7F3EE 65%,#EEE8E1 100%);color:#45413E">
+    <div id="s5h" class="t" style="top:230px;font-size:54px;font-weight:500;line-height:1.15">3 giros que nadie quiere<br><b class="o" style="font-weight:900">en su día de estreno:</b></div>
+    <div id="g1" class="giro" style="top:470px"><div class="ic"><svg width="90" height="90" viewBox="-50 -50 100 100"><path d="M-36 6 L-28 -14 H28 L36 6 V22 H-36Z" fill="#fff"/><circle cx="-20" cy="22" r="9" fill="#EC6C2D" stroke="#fff" stroke-width="5"/><circle cx="20" cy="22" r="9" fill="#EC6C2D" stroke="#fff" stroke-width="5"/></svg></div><div><div class="tt">Un choque en el estacionamiento del cine</div><div class="ss">Seguro de auto y RCV</div></div></div>
+    <div id="g2" class="giro" style="top:770px"><div class="ic"><svg width="90" height="90" viewBox="-50 -50 100 100"><path d="M-12 -34 H12 V-12 H34 V12 H12 V34 H-12 V12 H-34 V-12 H-12Z" fill="#fff"/></svg></div><div><div class="tt">Una emergencia a mitad de la película</div><div class="ss">Seguro de salud</div></div></div>
+    <div id="g3" class="giro" style="top:1070px"><div class="ic"><svg width="90" height="90" viewBox="-50 -50 100 100"><path d="M-36 2 L0 -32 L36 2" stroke="#fff" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M-26 -2 V32 H26 V-2 L0 -24Z" fill="#fff"/><rect x="-8" y="12" width="16" height="20" fill="#EC6C2D"/></svg></div><div><div class="tt">La casa sola mientras estás en el cine</div><div class="ss">Seguro de hogar</div></div></div></div>
+  <!-- 6 cierre -->
+  <div id="s6" class="layer" style="background:radial-gradient(ellipse at 50% 40%,#FFFFFF 0%,#F7F3EE 65%,#EEE8E1 100%);color:#45413E">
+    <div id="s6a" class="t" style="top:430px;font-size:58px;font-weight:500">No te contamos el final…</div>
+    <div id="s6b" class="t o" style="top:540px;font-size:120px;font-weight:900;line-height:.98;letter-spacing:-.03em">PERO TE<br>CUBRIMOS<br>LOS GIROS.</div>
+    <img id="s6logo" src="../img/LCA_logo_color.svg" style="position:absolute;left:390px;top:1000px;width:300px;opacity:0">
+    <div id="s6c" class="t" style="top:1190px;font-size:44px;font-weight:500">Disfruta el estreno.<br><b>Del resto nos encargamos.</b></div></div>
 
   <svg id="fx" viewBox="0 0 1080 1920" width="1080" height="1920">
     <defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -75,7 +86,7 @@ const CELLS=[];
 LAB.forEach((l,i)=>{const c=document.createElement('div');c.className='cell';const x=(i%2)*543, y=Math.floor(i/2)*643;c.style.left=x+'px';c.style.top=y+'px';
   c.innerHTML=`<img src="img/bq${i+1}.jpg"><div class="sky"></div><div class="glow"></div><div class="hit"></div><div class="lab">${l}</div>`;$('cells').appendChild(c);CELLS.push({c,x,y});});
 const STRIKE=[.55,1.25,1.95,2.65,3.35,4.05];
-const SC=[['s1',0,6.0],['s2',6.0,10.6],['s3',10.6,14.6],['s4',14.6,17.4],['s5',17.4,22.6]];
+const SC=[['s1',0,6.0],['s2',6.0,10.6],['s3',10.6,14.6],['s4',14.6,17.4],['s5',17.4,23.0],['s6',23.0,28.2]];
 window.render=function(t){
   SC.forEach(([id,a,b])=>$(id).style.opacity=(t>=a&&t<b)?1:0);
   const f=Math.floor(t*30), seed=1+Math.floor(t*12);
@@ -104,21 +115,24 @@ window.render=function(t){
     const n=eo(lin(t,11.1,11.5)); let jx=0,jy=0; const g=(t>12.5&&t<13.1); if(g){const r=rng(f*3);jx=(r()-.5)*40;jy=(r()-.5)*16;}
     $('notif').style.opacity=n; $('notif').style.transform=`translate(${jx}px,${(-260*(1-n)+jy).toFixed(1)}px)`;
     $('notifR').style.opacity=g?.8:0; $('notifR').style.transform=`translate(${(-jx*1.6+14).toFixed(1)}px,${jy}px)`;
-    $('ph').style.filter=g?`brightness(.8) saturate(.9) hue-rotate(${((f%3)-1)*14}deg)`:'brightness(.8) saturate(.9)';
+    $('ph').style.filter=g?`brightness(1) saturate(.95) hue-rotate(${((f%3)-1)*14}deg)`:'brightness(1) saturate(.95)';
     const s=lin(t,13.05,13.35); $('stamp').style.opacity=s>0?1:0; $('stamp').style.transform=`rotate(-8deg) scale(${(2.2-1.2*eo(s)).toFixed(3)})`;
     if(t>13.05&&t<13.6){bolts.push(...arcsAround(seed,[150,330,780,300],6,70,7,1-lin(t,13.3,13.6)));} if(t>13.25&&t<13.4)flash=Math.max(flash,.35);
   }
-  if(t>=14.6&&t<17.4){ const a=eo(lin(t,14.65,14.9)), b=eo(lin(t,15.0,15.3));
-    $('s4a').style.opacity=a; $('s4b').style.opacity=b; $('s4b').style.transform=`scale(${(1.35-.35*b).toFixed(3)})`;
-    if(t>15.0) bolts.push(...arcsAround(seed,[90,620,900,560],4,110,6,.9));
+  if(t>=14.6&&t<17.4){ const a=eo(lin(t,14.7,15.1)), b=eo(lin(t,15.6,15.9));
+    $('s4a').style.opacity=a; $('s4b').style.opacity=b; $('s4b').style.transform=`scale(${(1.3-.3*b).toFixed(3)})`;
+    if(t>15.6&&t<16.2) bolts.push(...arcsAround(seed,[90,680,900,370],5,100,6,1-lin(t,15.9,16.2))); if(t>15.6&&t<15.75)flash=Math.max(flash,.25);
   }
-  if(t>=17.4){ $('s5a').style.opacity=eo(lin(t,17.6,18.0));
-    const b=eo(lin(t,18.4,18.7)); $('s5b').style.opacity=b; $('s5b').style.transform=`scale(${(1.25-.25*b).toFixed(3)})`;
-    if(t>18.4&&t<18.9){bolts.push(...arcsAround(seed,[90,530,900,360],6,80,6,1-lin(t,18.65,18.9)));} if(t>18.4&&t<18.55)flash=Math.max(flash,.3);
-    $('s5logo').style.opacity=eo(lin(t,19.8,20.3)); $('s5c').style.opacity=eo(lin(t,20.3,20.8));
+  if(t>=17.4&&t<23.0){ $('s5h').style.opacity=eo(lin(t,17.5,17.9));
+    [['g1',18.1],['g2',19.7],['g3',21.3]].forEach(([id,ta],k)=>{const p=eo(lin(t,ta,ta+.35)); $(id).style.opacity=p; $(id).style.transform=`translateX(${((1-p)*(k%2?120:-120)).toFixed(1)}px)`;
+      if(t>ta&&t<ta+.45){const y=470+k*300; bolts.push(...arcsAround(seed+k*99,[80,y,920,250],5,70,6,1-lin(t,ta+.2,ta+.45))); if(t<ta+.12)flash=Math.max(flash,.2);} });
+  }
+  if(t>=23.0){ $('s6a').style.opacity=eo(lin(t,23.2,23.6));
+    const b=eo(lin(t,24.0,24.3)); $('s6b').style.opacity=b; $('s6b').style.transform=`scale(${(1.25-.25*b).toFixed(3)})`;
+    if(t>24.0&&t<24.5){bolts.push(...arcsAround(seed,[90,530,900,370],6,80,6,1-lin(t,24.25,24.5)));} if(t>24.0&&t<24.15)flash=Math.max(flash,.25);
+    $('s6logo').style.opacity=eo(lin(t,25.3,25.8)); $('s6c').style.opacity=eo(lin(t,25.8,26.3));
   }
   draw(bolts); $('flash').style.opacity=flash.toFixed(3);
-  $('rif').style.color=t>=17.4?'#8E8882':'rgba(255,255,255,.75)';
 };
 render(0);
 </script></body></html>
