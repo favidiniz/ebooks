@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.panel{position:absolute;left:72px;top:548px;width:936px;height:520px;border-radius:30px;z-index:3;overflow:hidden;
+ background:radial-gradient(70% 70% at 50% 40%,rgba(77,39,14,.55),rgba(26,13,6,.4));border:1.5px solid rgba(244,237,227,.14);backdrop-filter:blur(10px)}
+.guides{position:absolute;inset:0;width:100%;height:100%}
+.guides line,.guides circle,.guides rect{fill:none;stroke:rgba(182,163,139,.45);stroke-width:1.5}
+.guides .dash{stroke-dasharray:6 8}
+.iso{position:absolute;left:335px;top:62px;width:266px;height:231.2px}
+.iso div{position:absolute;background:url(a/c_iso_beige.png) no-repeat}
+.wm{position:absolute;left:208px;top:328px;width:520px;overflow:hidden;height:160px}
+.wm img{width:520px;display:block}
+.chips{position:absolute;left:72px;top:1088px;width:936px;display:flex;gap:16px;z-index:4;perspective:900px}
+.chip{flex:1;height:128px;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 22px 40px rgba(0,0,0,.45);border:1px solid rgba(244,237,227,.12)}
+.chip img{width:104px}
+.hl1{left:110px;top:668px;font-size:54px;transform:rotate(-8deg)}
+.hl2{left:770px;top:660px;font-size:54px;transform:rotate(-6deg)}
+.ar{position:absolute;z-index:7}
+.ar path{fill:none;stroke:var(--arena);stroke-width:4;stroke-linecap:round}
+.vlab{position:absolute;left:72px;top:1228px;width:936px;display:flex;gap:16px;z-index:4}
+.vlab span{flex:1;text-align:center;font-family:DM;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,237,227,.55)}
+</style></head><body><div class="s"><div class="bgl" id="bg"></div>
+<div class="kick" data-a="fade,.1,.5">Identidad</div>
+<h2 class="T"><span class="ln"><span data-a="rise,.2,.7">Un logo con</span></span><span class="ln"><em data-a="riseR,.4,.8">ritmo propio.</em></span></h2>
+<p class="body" style="top:450px;width:900px" data-a="fade,.8,.6">Isotipo, logotipo y versiones para cada superficie: tela, piedra, papel o pantalla.</p>
+<div class="panel" data-a="fadeo,.9,.5">
+ <svg class="guides" viewBox="0 0 936 520">
+  <line class="dash" data-a="draw,1.0,.8" x1="0" y1="62" x2="936" y2="62"/>
+  <line class="dash" data-a="draw,1.1,.8" x1="0" y1="293" x2="936" y2="293"/>
+  <line class="dash" data-a="draw,1.2,.8" x1="0" y1="340" x2="936" y2="340"/>
+  <line class="dash" data-a="draw,1.3,.8" x1="0" y1="480" x2="936" y2="480"/>
+  <line class="dash" data-a="draw,1.0,.9" x1="468" y1="0" x2="468" y2="520"/>
+  <circle data-a="draw,1.3,1.2" cx="468" cy="178" r="150"/>
+  <circle data-a="draw,1.5,1.0" cx="468" cy="178" r="58"/>
+  <rect data-a="draw,1.6,1.1" x="208" y="330" width="520" height="152" rx="2"/>
+ </svg>
+ <div class="iso" id="iso"></div>
+ <div class="wm" id="wm"><img id="wmi" src="a/wordmark_beige.png"></div>
+</div>
+<div class="hand hl1" data-a="write,3.5,.6">isotipo</div>
+<svg class="ar" style="left:255px;top:718px;width:120px" viewBox="0 0 120 80"><path data-a="draw,3.9,.4" d="M6 10 C 40 20, 80 40, 110 66"/><path data-a="draw,4.2,.2" d="M92 64 L111 67 L106 48"/></svg>
+<div class="hand hl2" data-a="write,3.8,.6">logotipo</div>
+<svg class="ar" style="left:800px;top:740px;width:110px" viewBox="0 0 110 150"><path data-a="draw,4.2,.45" d="M60 6 C 80 50, 70 100, 20 140"/><path data-a="draw,4.6,.2" d="M14 118 L19 142 L42 136"/></svg>
+<div class="chips">
+ <div class="chip" style="background:#231208" data-a="flip,4.3,.6"><img src="a/logo_beige.png"></div>
+ <div class="chip" style="background:#16302B" data-a="flip,4.42,.6"><img src="a/logo_blanco.png"></div>
+ <div class="chip" style="background:#F4EDE3" data-a="flip,4.54,.6"><img src="a/logo_marron_oscuro.png"></div>
+ <div class="chip" style="background:#B6A38B" data-a="flip,4.66,.6"><img src="a/logo_negro.png"></div>
+ <div class="chip" style="background:#863C0D" data-a="flip,4.78,.6"><img src="a/logo_beige.png"></div>
+</div>
+<div class="vlab" data-a="fadeo,5.0,.5"><span>Beige</span><span>Blanco</span><span>Marrón</span><span>Negro</span><span>Sobre cobre</span></div>
+</div>
+<script src="data.js"></script><script src="lib.js"></script>
+<script>
+chrome(3,10);
+const S=266/D.iso.w;const bars=D.iso.bars.map((b,i)=>{const d=document.createElement('div');const[x0,x1,y0,y1]=b;
+ Object.assign(d.style,{left:x0*S+'px',top:y0*S+'px',width:(x1-x0)*S+'px',height:(y1-y0)*S+'px',backgroundSize:D.iso.w*S+'px '+D.iso.h*S+'px',backgroundPosition:(-x0*S)+'px '+(-y0*S)+'px'});
+ $('iso').appendChild(d);return {d,i}});
+const _run=runAnims;
+window.scene=t=>{
+ liveBg(t,$('bg'));
+ bars.forEach(({d,i})=>{const p=P(t,1.8+Math.abs(i-6)*.08,2.4+Math.abs(i-6)*.08,'back');d.style.transform=`scaleY(${Math.max(.001,p)})`;d.style.opacity=cl(p*3);});
+ const w=P(t,2.6,3.4,'o5');$('wmi').style.transform=`translateY(${(1-w)*105}%)`;
+ document.querySelectorAll('[data-a^="flip"]').forEach(el=>{const [,a,d]=el.dataset.a.split(',');const p=P(t,+a,+a+ +d,'back');
+  el.style.opacity=cl(p*3);el.style.transform=`rotateY(${(1-p)*90}deg) translateY(${(1-p)*30}px)`;});
+ const g=P(t,4.6,5.6);document.querySelector('.guides').style.opacity=1-.6*g;
+};
+</script></body></html>

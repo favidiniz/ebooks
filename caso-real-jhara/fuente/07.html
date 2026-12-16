@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>.hn{left:650px;top:372px;font-size:42px;transform:rotate(-5deg)}</style></head><body><div class="s"><div class="bgl" id="bg"></div>
+<div class="kick" data-a="fade,.1,.5">La experiencia</div>
+<h2 class="T"><span class="ln"><span data-a="rise,.2,.7">Pensamos</span></span><span class="ln"><em data-a="riseR,.4,.8">cada detalle.</em></span></h2>
+<p class="body" style="top:450px;width:900px" data-a="fade,.8,.6">Uniformes, mesa, coctelería y papelería. Todo habla con la misma voz.</p>
+<div class="hand hn" data-a="write,5.4,.8">sí, hasta el número de mesa.</div>
+</div>
+<script src="data.js"></script><script src="lib.js"></script>
+<script>
+chrome(7,10);
+const O=[
+ mkObj({id:'o1',img:'a/m_uniformes.jpg',sk:'m_uniformes',x:72,y:548,w:460,h:325,r:-1,radius:24,label:'Uniformes',
+   t:{sk:[1.0,2.4],ph:[2.2,3.0],mv:[1.6,3.2],from:{x:-80,y:60,r:-8,s:.85}}}),
+ mkObj({id:'o2',img:'a/m_posavasos.jpg',sk:'m_posavasos',x:548,y:548,w:460,h:325,r:1,radius:24,label:'Posavasos',
+   t:{sk:[1.3,2.7],ph:[2.5,3.3],mv:[1.9,3.5],from:{x:80,y:60,r:8,s:.85}}}),
+ mkObj({id:'o3',img:'a/m_servilletas.jpg',sk:'m_servilletas',x:72,y:889,w:301,h:330,r:1,radius:24,label:'Servilletas',
+   t:{sk:[1.7,3.0],ph:[2.9,3.6],mv:[2.3,3.8],from:{x:-60,y:90,r:-10,s:.8}}}),
+ mkObj({id:'o4',img:'a/m_num_mesa.jpg',sk:'m_num_mesa',x:389,y:889,w:301,h:330,r:-1,radius:24,label:'Mesa',ox:.3,
+   t:{sk:[2.0,3.3],ph:[3.2,3.9],mv:[2.6,4.1],from:{x:0,y:110,r:6,s:.8}},popS:.1}),
+ mkObj({id:'o5',img:'a/m_mesa_menu.jpg',sk:'m_mesa_menu',x:706,y:889,w:302,h:330,r:1.5,radius:24,label:'Menú',ox:.75,
+   t:{sk:[2.3,3.6],ph:[3.5,4.2],mv:[2.9,4.4],from:{x:60,y:90,r:10,s:.8}}}),
+];
+window.scene=t=>{liveBg(t,$('bg'));O.forEach(o=>o.update(t))};
+</script></body></html>
