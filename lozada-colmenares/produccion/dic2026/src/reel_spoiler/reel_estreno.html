@@ -1,0 +1,124 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+body{padding:0;background:#45413E;display:block}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Jost;color:#fff;background:#3E3A37}
+.layer{position:absolute;inset:0;opacity:0}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.t{position:absolute;left:60px;right:60px;text-align:center;text-shadow:0 6px 30px rgba(30,20,12,.6)}
+.o{color:#F27A35}
+#fx{position:absolute;inset:0;pointer-events:none}
+#flash{position:absolute;inset:0;background:#E8FFE9;opacity:0;mix-blend-mode:screen}
+.rif{position:absolute;left:0;right:0;bottom:300px;text-align:center;font-size:24px;letter-spacing:.04em}
+/* collage */
+.cell{position:absolute;width:537px;height:637px;overflow:hidden}
+.cell img{width:100%;height:100%;object-fit:cover;filter:brightness(.68) saturate(.55) contrast(1.15)}
+.cell .sky{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,200,110,.7) 0%,rgba(40,200,110,.3) 35%,rgba(40,200,110,0) 58%);mix-blend-mode:color}
+.cell .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(80,255,150,.45),rgba(80,255,150,0) 60%);mix-blend-mode:screen}
+.cell .hit{position:absolute;inset:0;background:#DFFFE8;opacity:0;mix-blend-mode:screen}
+.cell .lab{position:absolute;left:22px;bottom:18px;font-size:22px;font-weight:700;letter-spacing:.14em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.band{position:absolute;left:0;right:0;top:800px;height:320px;background:rgba(62,58,55,.82);backdrop-filter:blur(2px)}
+.notif{position:absolute;left:70px;right:70px;top:300px;background:rgba(250,248,245,.94);border-radius:44px;padding:30px 36px;color:#45413E;box-shadow:0 20px 60px rgba(40,25,15,.35);font-size:38px;line-height:1.2}
+.notif .h{display:flex;align-items:center;gap:16px;font-size:26px;color:#8E8882;margin-bottom:10px;letter-spacing:.04em}
+.notif .h i{width:46px;height:46px;border-radius:12px;background:#5BCB6A;display:inline-block}
+.stamp{position:absolute;left:150px;right:150px;top:330px;border:12px solid #EC6C2D;color:#EC6C2D;background:rgba(250,248,245,.92);border-radius:22px;text-align:center;font-weight:900;font-size:110px;line-height:1;padding:24px 0 30px;transform:rotate(-8deg)}
+</style></head><body>
+<div id="v">
+  <!-- 1 collage Barquisimeto -->
+  <div id="s1" class="layer">
+    <div id="cells"></div>
+    <div id="band" class="band"></div>
+    <div id="s1a" class="t o" style="top:838px;font-size:112px;font-weight:900;letter-spacing:-.01em;line-height:1">BARQUISIMETO</div>
+    <div id="s1b" class="t" style="top:985px;font-size:42px;font-weight:600;letter-spacing:.34em;color:#F9B98E">DÍA DE ESTRENO</div>
+  </div>
+  <!-- 2 recepción -->
+  <div id="s2" class="layer"><div id="rec" class="bg" style="background-image:url(img/reception.jpg);filter:brightness(.62) contrast(1.1) saturate(.8)"></div>
+    <div class="bg" style="background:linear-gradient(180deg,rgba(40,180,100,.35),rgba(40,180,100,0) 45%);mix-blend-mode:color"></div>
+    <div id="s2a" class="t" style="top:250px;font-size:60px;font-weight:500;line-height:1.12">Hoy llega a los cines<br><b class="o" style="font-weight:900;font-size:76px">el día del juicio final.</b></div>
+    <div id="s2b" class="t" style="top:1340px;font-size:46px;font-weight:500;line-height:1.2">Máscara de hierro, capa verde…<br><b class="o" style="font-weight:800">y mil ganas de contar el final.</b></div></div>
+  <!-- 3 teléfono -->
+  <div id="s3" class="layer"><div id="ph" class="bg" style="background-image:url(img/phone.jpg);filter:brightness(.8) saturate(.9)"></div>
+    <div id="notif" class="notif"><div class="h"><i></i>MENSAJES <span style="margin-left:auto">ahora</span></div><b>Grupo de la oficina</b><br>¿Ya vieron el final? No van a creer lo que le pasa al…</div>
+    <div id="notifR" class="notif" style="mix-blend-mode:screen;background:rgba(60,220,130,.55);color:transparent;opacity:0"><div class="h"><i></i>MENSAJES</div><b>Grupo</b><br>¿Ya vieron el final?</div>
+    <div id="stamp" class="stamp">SIN<br>SPOILERS</div></div>
+  <!-- 4 regla -->
+  <div id="s4" class="layer" style="background:radial-gradient(ellipse at 50% 45%,#5E5955 0%,#4A4643 60%,#3E3A37 100%)">
+    <div id="s4a" class="t" style="top:640px;font-size:74px;font-weight:500">En LC&amp;A</div>
+    <div id="s4b" class="t o" style="top:740px;font-size:150px;font-weight:900;line-height:.95;letter-spacing:-.03em">respetamos<br>los finales.</div></div>
+  <!-- 5 cierre -->
+  <div id="s5" class="layer" style="background:radial-gradient(ellipse at 50% 40%,#FFFCF7 0%,#F4F0EA 65%,#E9E2D9 100%);color:#45413E">
+    <div id="s5a" class="t" style="top:430px;font-size:52px;font-weight:500;text-shadow:none">La vida tampoco avisa…</div>
+    <div id="s5b" class="t o" style="top:540px;font-size:112px;font-weight:900;line-height:.98;letter-spacing:-.03em;text-shadow:none">LOS IMPREVISTOS<br>NO HACEN<br>SPOILER.</div>
+    <img id="s5logo" src="../img/LCA_logo_color.svg" style="position:absolute;left:390px;top:1060px;width:300px;opacity:0">
+    <div id="s5c" class="t" style="top:1250px;font-size:44px;font-weight:500;text-shadow:none">Disfruta el estreno.<br><b>Del resto nos encargamos.</b></div></div>
+
+  <svg id="fx" viewBox="0 0 1080 1920" width="1080" height="1920">
+    <defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g id="bolts" filter="url(#glow)"></g>
+  </svg>
+  <div id="flash"></div>
+  <div id="rif" class="rif">J-30215603-3</div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg', OR='#F27A35', GR='#3DE08A';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lin=(t,a,b)=>cl((t-a)/(b-a)), eo=x=>1-Math.pow(1-x,3);
+const $=id=>document.getElementById(id);
+function rng(s){return()=>{s=(s*16807)%2147483647;return s/2147483647;}}
+function bolt(x1,y1,x2,y2,disp,r,depth=6){let pts=[[x1,y1],[x2,y2]];for(let d=0;d<depth;d++){const n=[];for(let i=0;i<pts.length-1;i++){const [a,b]=[pts[i],pts[i+1]];const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;const o=(r()-.5)*disp;n.push(a,[mx-dy/L*o,my+dx/L*o]);}n.push(pts[pts.length-1]);pts=n;disp*=.55;}return pts;}
+const G=$('bolts');
+function draw(list){G.innerHTML='';list.forEach(([pts,w,col,op])=>{const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  for(const [c,ww] of [[col,w],['#FFFFFF',Math.max(1.5,w*.33)]]){const e=document.createElementNS(NS,'path');e.setAttribute('d',d);e.setAttribute('fill','none');e.setAttribute('stroke',c);e.setAttribute('stroke-width',ww);e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-linejoin','round');e.setAttribute('opacity',op);G.appendChild(e);}});}
+function perim(r,x,y,w,h){const u=r()*2*(w+h);if(u<w)return[x+u,y];if(u<w+h)return[x+w,y+u-w];if(u<2*w+h)return[x+w-(u-w-h),y+h];return[x,y+h-(u-2*w-h)];}
+function arcsAround(seed,box,n,disp,w,op){const r=rng(seed);const out=[];for(let i=0;i<n;i++){const a=perim(r,...box),b=perim(r,...box);out.push([bolt(a[0],a[1],b[0],b[1],disp,r,5),w,i%2?GR:OR,op]);}return out;}
+// collage: 6 celdas
+const LAB=['CATEDRAL','SOL NACIENTE','FLOR DE VENEZUELA','SANTA ROSA','TEATRO JUARES','EL CARDENALITO'];
+const CELLS=[];
+LAB.forEach((l,i)=>{const c=document.createElement('div');c.className='cell';const x=(i%2)*543, y=Math.floor(i/2)*643;c.style.left=x+'px';c.style.top=y+'px';
+  c.innerHTML=`<img src="img/bq${i+1}.jpg"><div class="sky"></div><div class="glow"></div><div class="hit"></div><div class="lab">${l}</div>`;$('cells').appendChild(c);CELLS.push({c,x,y});});
+const STRIKE=[.55,1.25,1.95,2.65,3.35,4.05];
+const SC=[['s1',0,6.0],['s2',6.0,10.6],['s3',10.6,14.6],['s4',14.6,17.4],['s5',17.4,22.6]];
+window.render=function(t){
+  SC.forEach(([id,a,b])=>$(id).style.opacity=(t>=a&&t<b)?1:0);
+  const f=Math.floor(t*30), seed=1+Math.floor(t*12);
+  let bolts=[], flash=0;
+  SC.slice(1).forEach(([,a])=>{flash=Math.max(flash,.7*(1-cl(Math.abs(t-a)/.1)));});
+  if(t<6.0){
+    CELLS.forEach((o,i)=>{const p=1; o.c.style.opacity=1; o.c.style.transform=`scale(${(1.08-.08*p).toFixed(3)})`;
+      const ts=STRIKE[i], hit=(t>=ts&&t<ts+.3)||(t>=5.2&&t<5.5);
+      o.c.querySelector('.hit').style.opacity=hit?(.55*(1-((t-(t>=5.2?5.2:ts))/.3))).toFixed(2):0;
+      o.c.querySelector('img').style.transform=`scale(${(1.05+.05*lin(t,0,6)).toFixed(3)})`;
+      if(hit){const r=rng(seed*31+i);const cx=o.x+120+r()*300;bolts.push([bolt(cx,o.y,o.x+80+r()*380,o.y+300+r()*260,160,r),9,i%2?GR:OR,1]);
+        const r2=rng(seed*17+i);bolts.push([bolt(cx,o.y+60,o.x+r2()*537,o.y+200+r2()*200,90,r2,5),4,i%2?OR:GR,.8]);}
+    });
+    const b=eo(lin(t,1.0,1.4)); $('band').style.opacity=b; $('s1a').style.opacity=b; $('s1a').style.transform=`scale(${(1.15-.15*b).toFixed(3)})`;
+    $('s1b').style.opacity=eo(lin(t,1.5,1.9)); $('s1b').style.letterSpacing=(.5-.16*eo(lin(t,1.5,3))).toFixed(3)+'em';
+    if(t>=5.2&&t<5.5) flash=Math.max(flash,.35);
+  }
+  if(t>=6.0&&t<10.6){ const u=t-6.0; const k=1+.16*eo(cl(u/4.6)); $('rec').style.transform=`scale(${k.toFixed(4)})`; $('rec').style.transformOrigin='506px 1076px';
+    const bx=506-(506-262)*k, by=1076-(1076-940)*k, bw=(752-262)*k, bh=(1215-940)*k;
+    const inten=.3+.7*eo(lin(t,6.3,7.8)); bolts.push(...arcsAround(seed,[bx,by,bw,bh],Math.round(2+4*inten),90,6+4*inten,inten));
+    if(t>7.75&&t<8.0) flash=Math.max(flash,.35);
+    $('s2a').style.opacity=eo(lin(t,6.3,6.7)); $('s2a').style.transform=`translateY(${(30*(1-eo(lin(t,6.3,6.7)))).toFixed(1)}px)`;
+    $('s2b').style.opacity=eo(lin(t,8.2,8.6)); $('s2b').style.transform=`translateY(${(30*(1-eo(lin(t,8.2,8.6)))).toFixed(1)}px)`;
+  }
+  if(t>=10.6&&t<14.6){ const u=t-10.6; $('ph').style.transform=`scale(${(1+.12*eo(cl(u/4))).toFixed(4)})`; $('ph').style.transformOrigin='480px 1540px';
+    const n=eo(lin(t,11.1,11.5)); let jx=0,jy=0; const g=(t>12.5&&t<13.1); if(g){const r=rng(f*3);jx=(r()-.5)*40;jy=(r()-.5)*16;}
+    $('notif').style.opacity=n; $('notif').style.transform=`translate(${jx}px,${(-260*(1-n)+jy).toFixed(1)}px)`;
+    $('notifR').style.opacity=g?.8:0; $('notifR').style.transform=`translate(${(-jx*1.6+14).toFixed(1)}px,${jy}px)`;
+    $('ph').style.filter=g?`brightness(.8) saturate(.9) hue-rotate(${((f%3)-1)*14}deg)`:'brightness(.8) saturate(.9)';
+    const s=lin(t,13.05,13.35); $('stamp').style.opacity=s>0?1:0; $('stamp').style.transform=`rotate(-8deg) scale(${(2.2-1.2*eo(s)).toFixed(3)})`;
+    if(t>13.05&&t<13.6){bolts.push(...arcsAround(seed,[150,330,780,300],6,70,7,1-lin(t,13.3,13.6)));} if(t>13.25&&t<13.4)flash=Math.max(flash,.35);
+  }
+  if(t>=14.6&&t<17.4){ const a=eo(lin(t,14.65,14.9)), b=eo(lin(t,15.0,15.3));
+    $('s4a').style.opacity=a; $('s4b').style.opacity=b; $('s4b').style.transform=`scale(${(1.35-.35*b).toFixed(3)})`;
+    if(t>15.0) bolts.push(...arcsAround(seed,[90,620,900,560],4,110,6,.9));
+  }
+  if(t>=17.4){ $('s5a').style.opacity=eo(lin(t,17.6,18.0));
+    const b=eo(lin(t,18.4,18.7)); $('s5b').style.opacity=b; $('s5b').style.transform=`scale(${(1.25-.25*b).toFixed(3)})`;
+    if(t>18.4&&t<18.9){bolts.push(...arcsAround(seed,[90,530,900,360],6,80,6,1-lin(t,18.65,18.9)));} if(t>18.4&&t<18.55)flash=Math.max(flash,.3);
+    $('s5logo').style.opacity=eo(lin(t,19.8,20.3)); $('s5c').style.opacity=eo(lin(t,20.3,20.8));
+  }
+  draw(bolts); $('flash').style.opacity=flash.toFixed(3);
+  $('rif').style.color=t>=17.4?'#8E8882':'rgba(255,255,255,.75)';
+};
+render(0);
+</script></body></html>
