@@ -3,50 +3,131 @@
 <link rel="stylesheet" href="base.css">
 <style>
 #stage{background:var(--salvia)}
-.patron{position:absolute;inset:-40px;background:url(assets/patron_globo.png) 0 0/150px auto;opacity:.55;transform:rotate(-8deg) scale(1.1)}
+.patron{position:absolute;inset:-60px;background:url(assets/patron_globo.png) 0 0/150px auto;opacity:.55}
 .tit1{left:92px;top:300px;font-weight:800;font-size:86px;letter-spacing:-.01em;color:#fff;line-height:1}
-.tit2{left:84px;top:376px;font-weight:900;font-size:236px;letter-spacing:-.04em;color:#fff;line-height:1}
-.tit3{left:120px;top:590px;font-family:Kaushan;font-size:104px;color:var(--teal);line-height:1;transform:rotate(-5deg)}
+.tit2{left:84px;top:376px;font-weight:900;font-size:236px;letter-spacing:-.04em;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.tit3{left:120px;top:590px;font-family:Kaushan;font-size:104px;color:var(--teal);line-height:1.3;transform:rotate(-5deg);padding:0 20px 0 6px}
 .sub{left:96px;top:730px;width:520px;font-weight:600;font-size:31px;line-height:1.32;color:#fff}
 .sub b{font-weight:800;color:var(--teal)}
+.sub span{display:block}
 .pills{left:56px;top:150px;z-index:20}
-.greta{right:-30px;bottom:105px;height:820px;z-index:12;filter:drop-shadow(0 26px 40px rgba(0,25,50,.35))}
+.pills .pill{position:relative}
+.pills .pill.line{border-color:rgba(255,255,255,.8);color:#fff}
+.pills .pill.fill{background:#fff;color:var(--marino)}
+.greta{right:-30px;bottom:105px;height:820px;z-index:12;filter:drop-shadow(0 26px 40px rgba(0,25,50,.35));transform-origin:60% 100%}
 .logo{left:100px;top:858px;width:170px;z-index:14}
 .nota{left:380px;top:1030px;z-index:30;font-family:Caveat;font-weight:700;font-size:44px;color:var(--marino);transform:rotate(-7deg)}
-.dato{left:640px;top:236px;z-index:20;background:#fff;border-radius:22px;padding:16px 22px 14px;box-shadow:0 18px 40px rgba(0,30,60,.28);transform:rotate(4deg)}
+.dato{left:640px;top:236px;z-index:20;background:#fff;border-radius:22px;padding:16px 22px 14px;box-shadow:0 18px 40px rgba(0,30,60,.28);transform-origin:40px 110%}
 .dato .n{font-weight:900;font-size:44px;line-height:1;color:var(--marino)}
 .dato .t{font-weight:600;font-size:19px;color:var(--pizarra);margin-top:4px}
 .dato:after{content:"";position:absolute;left:34px;bottom:-16px;border:12px solid transparent;border-top:18px solid #fff;border-bottom:0}
-.pills .pill.line{border-color:rgba(255,255,255,.8);color:#fff}
-.pills .pill.fill{background:#fff;color:var(--marino)}
+#tapa{position:absolute;inset:0;background:var(--marino);z-index:40}
+#dibujo{position:absolute;left:0;top:0;z-index:41;overflow:visible}
+.mask{overflow:hidden;position:absolute}
 </style></head><body>
 <div id="stage">
   <div class="patron"></div>
-
-  <!-- mancha marina -->
   <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350">
     <path id="blob" fill="#002D52" d="M-60,120 C120,60 360,110 520,170 C700,236 760,360 720,520 C690,640 760,720 740,830 C716,960 560,990 420,960 C300,935 220,1000 90,990 C-20,982 -70,900 -80,780 Z"/>
   </svg>
   <svg class="abs" style="left:0;top:0;z-index:13" width="1080" height="1350" viewBox="0 0 1080 1350">
-    <path d="M-40,1120 C110,1040 230,1210 390,1170 C540,1132 600,1250 760,1230 C900,1212 960,1160 1120,1190" fill="none" stroke="#002D52" stroke-width="58" stroke-linecap="round"/>
-    <path d="M-40,1074 C100,996 236,1162 384,1124 C540,1086 606,1202 766,1184 C900,1168 966,1114 1120,1142" fill="none" stroke="#002D52" stroke-width="5" stroke-linecap="round"/>
+    <path id="cinta" d="M-40,1120 C110,1040 230,1210 390,1170 C540,1132 600,1250 760,1230 C900,1212 960,1160 1120,1190" fill="none" stroke="#002D52" stroke-width="58" stroke-linecap="round"/>
+    <path id="cinta2" d="M-40,1074 C100,996 236,1162 384,1124 C540,1086 606,1202 766,1184 C900,1168 966,1114 1120,1142" fill="none" stroke="#002D52" stroke-width="5" stroke-linecap="round"/>
   </svg>
 
   <div class="abs pills"><span class="pill fill">Caso real</span><span class="pill line">Branding</span><span class="pill line">Redes sociales</span></div>
 
-  <div class="abs tit1">DE 200 A</div>
-  <div class="abs tit2">4.125</div>
-  <div class="abs tit3">seguidores</div>
-  <div class="abs sub">…con un océano de por medio. Ella en <b>Madrid</b>, nosotras en <b>Venezuela</b>.</div>
+  <div class="mask" style="left:80px;top:290px;width:600px;height:106px"><div class="abs tit1" style="left:12px;top:10px">DE 200 A</div></div>
+  <div class="abs tit2" id="num">4.125</div>
+  <div class="abs tit3" id="segu">seguidores</div>
+  <div class="abs sub"><span>…con un océano de por medio.</span><span>Ella en <b>Madrid</b>, nosotros en</span><span><b>Venezuela</b>.</span></div>
 
-  <div class="abs dato"><div class="n">597,8K</div><div class="t">vistas en un solo TikTok</div></div>
+  <div class="abs dato"><div class="n" id="vistas">597,8K</div><div class="t">vistas en un solo TikTok</div></div>
 
   <img class="abs greta" src="assets/greta_sticker.png">
   <img class="abs logo" src="assets/greta_logo_blanco.png">
-  <div class="abs nota">desliza →</div>
+  <div class="abs nota" id="nota">desliza <span id="flecha" style="display:inline-block">→</span></div>
 
-  <img class="ty-logo" src="assets/tryangle_principal_color.svg">
-  <div class="ty-num">01 / 10</div>
-  <div class="ty-foot"><span>@tryangleagency</span><span class="ty-bar"><i style="width:10%"></i></span><span>Caso real · GRETA</span></div>
+  <div id="tapa"></div>
+  <svg id="dibujo" width="1080" height="1350"><g id="trazos" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g><circle id="punta" r="7" fill="#fff"/></svg>
 </div>
+<script src="lib.js"></script>
+<script src="assets/globo_trazos.js"></script>
+<script>
+window.DUR = 6.5; window.FIRMA_IN = 2.3;
+firma(1, 10, false);
+// trazos del logo
+const G = window.GLOBO, gT = $('#trazos');
+let total = 0; const segs = [];
+G.paths.forEach((d, i) => {
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+  p.setAttribute('points', d); gT.appendChild(p);
+  const L = G.lens[i]; segs.push({ p, L, a: total }); total += L;
+  p.style.strokeDasharray = L + 1; p.style.strokeDashoffset = L + 1;
+});
+// posiciones: grande al centro → globo dentro del logo final
+const BIG = { s: 560 / G.w, x: 260, y: 330 }, END = { s: 73 / G.w, x: 145.6, y: 858 };
+const nota = $('#nota');
+const subs = $$('.sub span'), pills = $$('.pills .pill');
+const cinta = $('#cinta'), cinta2 = $('#cinta2'), cl = cinta.getTotalLength(), cl2 = cinta2.getTotalLength();
+cinta.style.strokeDasharray = cl; cinta2.style.strokeDasharray = cl2;
+
+window.scene = t => {
+  // 1. una sola línea dibuja el globo (0.15 → 1.65)
+  const kd = E.io(prog(t, .15, 1.65)), done = kd * total;
+  let tip = null;
+  segs.forEach(s => {
+    const k = clamp((done - s.a) / s.L);
+    s.p.style.strokeDashoffset = (s.L + 1) * (1 - k);
+    if (k > 0 && k < 1) { const pt = s.p.getPointAtLength ? null : null; tip = s; tip.k = k; }
+  });
+  // vuelo al logo (1.85 → 2.45)
+  const kf = E.io(prog(t, 1.85, 2.45));
+  const pulse = 1 + .08 * Math.sin(Math.PI * prog(t, 1.62, 1.9));
+  const s = lerp(BIG.s, END.s, kf) * pulse;
+  const cx = lerp(BIG.x + G.w * BIG.s / 2, END.x + G.w * END.s / 2, kf), cy = lerp(BIG.y + G.h * BIG.s / 2, END.y + G.h * END.s / 2, kf);
+  gT.setAttribute('transform', `translate(${cx - G.w * s / 2},${cy - G.h * s / 2}) scale(${s})`);
+  gT.style.strokeWidth = 4.2 / s * lerp(1, .55, kf) * (s > .3 ? 1 : 1);
+  gT.style.strokeWidth = lerp(5 / BIG.s, 9, kf);
+  // punta luminosa
+  const pt = $('#punta');
+  if (tip && t < 1.66) {
+    const poly = tip.p.points, n = poly.numberOfItems; let acc = 0, target = tip.k * tip.L, P = poly.getItem(0);
+    for (let i = 1; i < n; i++) { const A = poly.getItem(i - 1), B = poly.getItem(i), l = Math.hypot(B.x - A.x, B.y - A.y); if (acc + l >= target) { const u = (target - acc) / l; P = { x: A.x + (B.x - A.x) * u, y: A.y + (B.y - A.y) * u }; break; } acc += l; P = B; }
+    pt.setAttribute('cx', (cx - G.w * s / 2) + P.x * s); pt.setAttribute('cy', (cy - G.h * s / 2) + P.y * s); pt.style.opacity = 1;
+  } else pt.style.opacity = 0;
+  // la tapa marina se abre como una exhalación (2.0 → 2.8)
+  const ko = E.io(prog(t, 2.0, 2.8));
+  css('#tapa', { clipPath: `circle(${lerp(160, 0, ko)}% at 18% 66%)` });
+  css('#dibujo', { opacity: 1 - prog(t, 2.35, 2.55) });
+  css('.logo', { opacity: prog(t, 2.3, 2.6) });
+  // títulos
+  css('.tit1', { transform: `translateY(${lerp(110, 0, E.out5(prog(t, 2.35, 2.95)))}px)` });
+  const kn = E.out5(prog(t, 2.5, 3.6));
+  const v = Math.round(lerp(200, 4125, kn));
+  $('#num').textContent = v.toLocaleString('es-ES').replace(/\u00a0/g, '.').replace(/,/g, '.').replace(/^(\d)(\d{3})$/, '$1.$2');
+  css('#num', { opacity: prog(t, 2.45, 2.65), transform: `scale(${lerp(.9, 1, E.backS(prog(t, 2.45, 3.0)))})`, transformOrigin: '0 60%' });
+  css('#segu', { clipPath: `inset(-20% ${100 - E.io(prog(t, 3.2, 3.9)) * 100}% -20% 0)` });
+  subs.forEach((e, i) => css(e, { opacity: prog(t, 3.5 + i * .12, 3.8 + i * .12), transform: `translateY(${lerp(24, 0, E.out3(prog(t, 3.5 + i * .12, 3.95 + i * .12)))}px)` }));
+  // Greta entra y la cinta la abraza
+  const kg = prog(t, 2.7, 3.4);
+  css('.greta', { opacity: prog(t, 2.7, 2.85), transform: `translateY(${lerp(260, 0, E.out5(kg))}px) rotate(${lerp(6, 0, E.backS(kg))}deg)` });
+  const kc = E.io(prog(t, 2.9, 3.9));
+  cinta.style.strokeDashoffset = cl * (1 - kc); cinta2.style.strokeDashoffset = cl2 * (1 - E.io(prog(t, 3.05, 4.05)));
+  // el dato se infla desde su colita, como un globo de diálogo
+  const kb = prog(t, 3.75, 4.3);
+  css('.dato', { opacity: prog(t, 3.75, 3.85), transform: `rotate(${lerp(-6, 4, E.out3(kb))}deg) scale(${E.backS(kb)})` });
+  $('#vistas').textContent = (lerp(0, 597.8, E.out5(prog(t, 3.8, 4.7)))).toFixed(1).replace('.', ',') + 'K';
+  // píldoras
+  pills.forEach((e, i) => { const k = prog(t, 4.0 + i * .1, 4.4 + i * .1); css(e, { opacity: prog(t, 4.0 + i * .1, 4.1 + i * .1), transform: `scale(${E.backS(k)})`, display: 'inline-block' }); });
+  // desliza
+  css(nota, { clipPath: `inset(-30% ${100 - E.io(prog(t, 4.5, 5.1)) * 100}% -30% -5%)` });
+  css('#flecha', { transform: `translateX(${Math.max(0, Math.sin((t - 5.1) * 5)) * 10 * (t > 5.1)}px)` });
+  // respiración suave del fondo
+  const br = 1 + .012 * Math.sin(t * 1.4);
+  css('#blob', { transform: `scale(${br})`, transformOrigin: '30% 45%' });
+  css('.patron', { transform: `translate(${-t * 4}px,${-t * 2}px)` });
+};
+seek(window.DUR);
+</script>
 </body></html>
