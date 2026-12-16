@@ -58,7 +58,7 @@ window.scene=t=>{
     if(!l.classList.contains('az')){l.style.strokeDasharray=n;l.style.strokeDashoffset=n*(1-p);} else l.style.opacity=p*.8;});
   $('tw').style.opacity=P(t,2.0,2.4);
   const pn=P(t,2.3,2.75,'back');$('note').style.opacity=cl(pn*2);$('note').style.transform=`rotate(-4deg) scale(${L(.6,1,pn)})`;
-  [['t1',2.6],['t2',2.85]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*120}%)`;});
+  [['t1',2.6],['t2',2.85]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,"o5"))*180}%)`;});
   [['r1',3.4],['r2',3.75]].forEach(([id,a])=>{const p=P(t,a,a+.7,'o5');$(id).style.opacity=p;$(id).style.transform=`translateY(${(1-p)*30}px)`;});
 };
 window.READY_OK=true;seek(+(location.hash.slice(1)||7));

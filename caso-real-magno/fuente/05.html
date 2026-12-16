@@ -48,7 +48,7 @@ const S0=place(LK.iso,540,770,400),S1=place(LK.H,540,770,800),S2=place(LK.V,540,
 const tiles=[['A',2.75,[0,-60]],['B',2.85,[120,0]],['C',2.95,[-120,0]],['Dt',3.05,[0,90]]];
 window.scene=t=>{
   $('k').style.opacity=P(t,.1,.5);
-  [['t1',.25],['t2',.45]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*130}%)`;});
+  [['t1',.25],['t2',.45]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*180}%)`;});
   // reacomodo magnético: isotipo → horizontal → vertical → ficha
   const a=P(t,.9,1.5,'snap'),b=P(t,1.75,2.35,'snap'),c=P(t,2.75,3.35,'snap');
   let gi=mix(mix(mix(S0.iso,S1.iso,a),S2.iso,b),S3.iso,c);

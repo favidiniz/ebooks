@@ -132,7 +132,7 @@ window.scene=t=>{
   const moving=items.some(it=>t>it.t0&&t<it.t0+.65);
   render(sc,cam,t,moving?8:1,1/30*.7,apply);
   $('k').style.opacity=P(t,.1,.5);
-  [['t1',.2],['t2',.38]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*130}%)`;});
+  [['t1',.2],['t2',.38]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*180}%)`;});
   $('rnd').style.opacity=P(t,3.2,3.7);
   items.forEach((it,i)=>{if(!it.lbl)return;const el=$('tl'+i);v.set(it.x+it.lx,it.y+it.ly,.1).project(cam);
     const x=(v.x+1)/2*1080,y=(1-v.y)/2*1350;const a=it.t0+.6,p=P(t,a,a+.45,'back');

@@ -45,7 +45,7 @@ const render=makeAccum(r);
 window.scene=t=>{
   render(sc,cam,t,t>.5&&t<2.6?14:1,1/30*.7,apply);
   $('k').style.opacity=P(t,.1,.5);
-  [['t1',.25],['t2',.42]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*130}%)`;});
+  [['t1',.25],['t2',.42]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*180}%)`;});
   SW.forEach((s,i)=>{const {y}=drop(t,s.t0);const h=cl(y/600);const sh=$('sh'+i);sh.style.opacity=(t>s.t0?1:0)*(1-h*.85);sh.style.transform=`scale(${L(1,.45,h)})`;
     const a=s.t0+.75,p=P(t,a,a+.55,'o5');const el=$('sw'+i);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*18}px)`;
     const n=Math.round(cl((t-a-.15)/.45)*7);$('hx'+i).textContent=s.hx.slice(0,n);});

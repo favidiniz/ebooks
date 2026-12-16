@@ -49,7 +49,7 @@ window.scene=t=>{
   render(sc,cam,t,(t>.05&&t<.9)||(t>1.0&&t<2.4)?8:1,1/30*.8,apply);
   $('flo').style.opacity=P(t,.2,.9)*L(1,.75,P(t,1,2.3));
   $('k').style.opacity=P(t,.2,.6);
-  [['t1',.35],['t2',.55]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*130}%)`;});
+  [['t1',.35],['t2',.55]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*180}%)`;});
   // líneas guía desde las piezas hasta sus etiquetas
   const [x1,y1]=scr(parts.ring,[.0,-.205,.05]);const [x2,y2]=scr(parts.legL,[-.02,-.28,0]);
   const d1=P(t,2.4,3.0,'io'),d2=P(t,2.6,3.2,'io');

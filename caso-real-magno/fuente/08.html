@@ -79,7 +79,7 @@ function apply(t){
 const render=makeAccum(r);
 window.scene=t=>{render(sc,cam,t,1,0,apply);
   $('k').style.opacity=P(t,2.7,3.1);
-  [['t1',2.85],['t2',3.05]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*130}%)`;});
+  [['t1',2.85],['t2',3.05]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*180}%)`;});
   const pc=P(t,3.5,4.1,'o5');$('cap').style.opacity=pc;$('cap').style.transform=`translateY(${(1-pc)*20}px)`;$('rnd').style.opacity=P(t,3.9,4.4);
   document.querySelector('.top').style.opacity=document.querySelector('.foot').style.opacity=P(t,.1,.6);
 };
