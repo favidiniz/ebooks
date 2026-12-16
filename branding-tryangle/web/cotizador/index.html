@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cotizador · Tryangle Creative Studio</title>
-<meta name="description" content="Cotiza tu proyecto de branding, redes, contenido y papelería personalizada con Tryangle. Elige lo que necesitas y envíalo por WhatsApp.">
-<meta property="og:title" content="Cotiza tu proyecto · Tryangle">
-<meta property="og:description" content="Branding, redes, contenido y papelería personalizada, desde otro ángulo.">
+<title>Tryangle · Creative Studio</title>
+<meta name="description" content="Branding, redes, papelería personalizada y creación de contenido, desde otro ángulo. Mira nuestros trabajos y cotiza tu proyecto por WhatsApp.">
+<meta property="og:title" content="Tryangle · Creative Studio">
+<meta property="og:description" content="Branding, redes, papelería y contenido, desde otro ángulo. Cotiza tu proyecto.">
 <meta property="og:image" content="assets/og.jpg">
 <meta name="theme-color" content="#07112B">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -19,19 +19,46 @@
   --noche:#07112B; --rosa:#EE1877; --rosa-l:#FF7AB0; --morado:#7315A9; --cielo:#ABD5FD; --lima:#CEF059; --naranja:#FD6E27;
   --bg:#F4F6FC; --card:#FFFFFF; --line:#E3E6F0; --soft:#4A5470; --mute:#8A92AB;
   --grad:linear-gradient(120deg,#EE1877 0%,#B4169A 50%,#7315A9 100%);
-  --r:22px;
+  --r:22px; --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--noche);-webkit-font-smoothing:antialiased;line-height:1.4}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--noche);-webkit-font-smoothing:antialiased;line-height:1.4;overflow-x:hidden}
 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
 .tri{display:inline-block;width:1em;height:1em;flex:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.eb{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rosa)}
+.h2{font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:10px 0 12px}
+.h2 em{color:var(--rosa)}
+.lead{color:var(--soft);font-size:17px;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;
+  background:var(--grad);color:#fff;box-shadow:0 18px 34px -16px rgba(238,24,119,.8);transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.glass{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);box-shadow:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.btn.line{background:#fff;color:var(--noche);border:1.5px solid var(--line);box-shadow:none}
+.btn.sm{padding:11px 18px;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 
-/* HERO */
-.hero{position:relative;overflow:hidden;color:#fff;background:var(--noche);min-height:min(940px,100vh)}
+/* HEADER fijo */
+.head{position:fixed;left:0;right:0;top:0;z-index:60;transition:background .3s,box-shadow .3s}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.head .lg{height:34px;position:relative}.head .lg img{height:34px;transition:opacity .3s}
+.head .lg .n{position:absolute;inset:0;opacity:0}
+.head nav{display:flex;gap:6px;align-items:center}
+.head nav a{color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:9px 14px;border-radius:99px;transition:color .3s,background .2s}
+.head nav a:hover{background:rgba(255,255,255,.12)}
+.head nav a.cta{background:var(--grad);color:#fff;margin-left:6px}
+.head.solid{background:rgba(255,255,255,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px -20px rgba(7,17,43,.4)}
+.head.solid nav a{color:var(--noche)}.head.solid nav a:hover{background:var(--bg)}
+.head.solid nav a.cta{color:#fff}
+.head.solid .lg .w{opacity:0}.head.solid .lg .n{opacity:1}
+
+/* HERO animado */
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--noche);min-height:min(920px,100vh)}
 .sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.75;will-change:transform}
 .b1{width:640px;height:640px;background:#EE1877;right:-120px;top:-160px;animation:drift1 18s ease-in-out infinite alternate}
@@ -41,7 +68,14 @@ input,select,textarea{font:inherit;color:inherit}
 @keyframes drift1{to{transform:translate(-160px,140px) scale(1.15)}}
 @keyframes drift2{to{transform:translate(180px,-120px) scale(.9)}}
 @keyframes drift3{to{transform:translate(-120px,160px) scale(1.25)}}
-.grain{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,17,43,.85) 0%,rgba(7,17,43,.35) 45%,rgba(7,17,43,0) 70%)}
+.shadeL{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,17,43,.85) 0%,rgba(7,17,43,.35) 45%,rgba(7,17,43,0) 70%)}
+.hero .in{position:relative;z-index:2;padding-top:150px;padding-bottom:90px}
+.hero h1{font-size:clamp(46px,7vw,96px);font-weight:800;letter-spacing:-.045em;line-height:.92;margin:22px 0 22px;max-width:660px}
+.hero h1 em{color:var(--rosa-l)}
+.hero h1 .w{display:inline-block}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:540px;opacity:.85}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.cities{margin-top:28px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
 .stage{position:absolute;right:0;top:0;bottom:0;width:52%;pointer-events:none}
 .stage svg.g{position:absolute;overflow:visible}
 .big{width:440px;height:440px;left:20%;top:22%;animation:spin 26s linear infinite}
@@ -57,7 +91,8 @@ input,select,textarea{font:inherit;color:inherit}
 @keyframes float{50%{translate:0 -16px}}
 .gc small{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
 .gc b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
-.gc .v{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:6px}
+.gc .d{font-size:14px;opacity:.85;margin-top:8px;line-height:1.35}
+.gc .v{font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:6px;display:inline-block;background:linear-gradient(90deg,#fff,#FF7AB0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gc .ck2{position:absolute;right:16px;top:16px;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;transition:all .35s cubic-bezier(.3,1.6,.5,1)}
 .gc.on .ck2{background:var(--grad);border-color:transparent;transform:scale(1.15)}
 .gc .ck2 svg{opacity:0;transition:opacity .2s}.gc.on .ck2 svg{opacity:1}
@@ -65,114 +100,111 @@ input,select,textarea{font:inherit;color:inherit}
 .c1{left:17%;top:38%;width:240px}
 .c2{right:6%;top:24%;width:240px;animation-delay:-2.5s}
 .c3{left:30%;bottom:8%;width:300px;animation-delay:-4.5s;background:rgba(7,17,43,.55)}
-.c3 .v{display:inline-block;background:linear-gradient(90deg,#fff,#FF7AB0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .c3 .wp{margin-top:12px;display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:99px;background:var(--grad);font-size:13px;font-weight:700}
 .c2 ul{list-style:none;margin-top:10px;display:grid;gap:5px;font-size:13px;opacity:.9}
 .c2 li{display:flex;gap:8px;align-items:center}.c2 li .tri{width:10px;height:10px;color:#FF7AB0}
-.tap{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 0 rgba(255,255,255,.6);transition:left .9s cubic-bezier(.6,0,.3,1),top .9s cubic-bezier(.6,0,.3,1);z-index:3}
+.tap{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);transition:left .9s cubic-bezier(.6,0,.3,1),top .9s cubic-bezier(.6,0,.3,1);z-index:3}
 .tap.press{animation:press .5s}
 @keyframes press{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7);transform:scale(.8)}100%{box-shadow:0 0 0 26px rgba(255,255,255,0);transform:scale(1)}}
-/* entrada */
-.rise{opacity:0;transform:translateY(34px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.rise{opacity:0;transform:translateY(34px);animation:rise .9s var(--ease) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-.hero h1 .w{display:inline-block}
-/* marquee */
+
+/* cinta */
 .marq{background:var(--grad);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;position:relative;z-index:4}
-.marq div{display:inline-flex;gap:28px;align-items:center;animation:marq 28s linear infinite;font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.02em}
-.marq em{font-weight:400}
-.marq .tri{width:.6em;height:.6em;color:#fff;opacity:.85}
+.marq div{display:inline-flex;gap:28px;align-items:center;animation:marq 30s linear infinite;font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.02em}
+.marq em{font-weight:400}.marq .tri{width:.6em;height:.6em;color:#fff;opacity:.85}
 @keyframes marq{to{transform:translateX(-50%)}}
-/* aparición al bajar */
-.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-.pop{animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
-@keyframes pop{40%{transform:scale(1.04)}}
-.lines li.new{animation:slide .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes slide{from{opacity:0;transform:translateX(30px)}}
-.bump{animation:bump .5s cubic-bezier(.3,1.7,.5,1)}
-@keyframes bump{40%{transform:scale(1.12)}}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.rise{opacity:1;transform:none}}
-.hero .in{position:relative;z-index:2;padding-top:28px;padding-bottom:70px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.top img{height:38px}
-.top a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.hero .pill{margin-top:110px}
-.hero h1{font-size:clamp(46px,7vw,96px);font-weight:800;letter-spacing:-.045em;line-height:.92;margin:22px 0 22px;max-width:660px}
-.hero h1 em{color:var(--rosa-l)}
-.hero p{font-size:clamp(17px,2vw,21px);max-width:560px;opacity:.85}
-.cities{margin-top:28px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 28px;border-radius:99px;font-weight:700;font-size:17px;text-decoration:none;
-  background:var(--grad);color:#fff;box-shadow:0 18px 34px -16px rgba(238,24,119,.8);transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.hero .btn{margin-top:32px}
 
-/* STEPS */
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px auto 0;position:relative;z-index:3}
-.how div{background:#fff;border-radius:var(--r);padding:20px 22px;box-shadow:0 20px 40px -30px rgba(7,17,43,.5);display:flex;gap:14px;align-items:center}
-.how b{font-size:28px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none;width:34px}
-.how span{font-size:15px;color:var(--soft)}
+section.blk{padding:100px 0}
 
-/* NAV */
-.nav{position:sticky;top:0;z-index:20;background:rgba(244,246,252,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);margin-top:30px;border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
-.nav .wrap::-webkit-scrollbar{display:none}
-.nav a{flex:none;padding:9px 16px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-size:14px;font-weight:600;color:var(--noche);text-decoration:none;white-space:nowrap}
-.nav a.on{background:var(--noche);color:#fff;border-color:var(--noche)}
+/* SERVICIOS */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.sv{position:relative;overflow:hidden;border-radius:28px;color:#fff;padding:26px 24px;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;
+  box-shadow:0 40px 70px -40px rgba(7,17,43,.6);transition:transform .4s var(--ease),opacity .8s var(--ease)}
+.sv:hover{transform:translateY(-8px) rotate(-1deg)}
+.sv .bg{position:absolute;inset:0;z-index:0}
+.sv > *:not(.bg){position:relative;z-index:1}
+.sv .ic{position:absolute!important;top:24px;left:24px;width:46px;height:46px}
+.sv .bt{position:absolute!important;right:-60px;top:30px;width:260px;height:260px;opacity:.2;transition:rotate .8s var(--ease)}
+.sv:hover .bt{rotate:-30deg}
+.sv b{font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.sv span{font-size:15px;opacity:.9;margin-top:10px}
+.sv i{font-style:normal;margin-top:16px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.sv i .tri{width:10px;height:10px}
+.g1{background:linear-gradient(150deg,#1B1F5E 0%,#7315A9 55%,#EE1877 110%)}
+.g2{background:linear-gradient(150deg,#EE1877 0%,#B4169A 50%,#7315A9 100%)}
+.g3{background:linear-gradient(150deg,#FD6E27 -10%,#EE1877 50%,#7315A9 120%)}
+.g4{background:linear-gradient(150deg,#ABD5FD -10%,#8E6BE0 45%,#7315A9 100%)}
 
-/* LAYOUT */
-.main{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start;padding-top:28px;padding-bottom:80px}
-section.cat{margin-bottom:46px}
-.eb{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rosa)}
-.cat h2{font-size:clamp(32px,4vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1;margin:8px 0 8px}
-.cat h2 em{color:var(--rosa)}
-.cat .lead{color:var(--soft);font-size:16px;max-width:620px;margin-bottom:18px}
-.grp{margin:22px 0 10px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px}
+/* COTIZADOR */
+.cot{background:#fff;border-radius:40px 40px 0 0;padding-top:90px}
+.tabs{position:sticky;top:72px;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px 0 14px;margin-top:30px;border-bottom:1px solid var(--line)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tab{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;border:2px solid var(--line);background:#fff;text-align:left;transition:all .25s var(--ease)}
+.tab .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.tab .ti svg{width:18px;height:18px}
+.tab b{display:block;font-size:16px;font-weight:700;line-height:1.1}
+.tab small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.tab .n{position:absolute;top:-8px;right:-6px;min-width:24px;height:24px;border-radius:99px;background:var(--rosa);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 6px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.tab .n.v{transform:scale(1)}
+.tab:hover{border-color:#cfd3e3}
+.tab.on{border-color:var(--noche);background:var(--noche);color:#fff}
+.tab.on small{color:#C9CBE0}
+.main{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start;padding-top:34px;padding-bottom:90px}
+.panel{display:none}
+.panel.on{display:block;animation:panel .55s var(--ease)}
+@keyframes panel{from{opacity:0;transform:translateY(24px)}}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.blkq{margin-bottom:44px}
+.blkq + .blkq{padding-top:40px;border-top:1.5px dashed var(--line)}
+.blkq h3{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1;margin:8px 0 2px}
+.blkq h3 em{color:var(--rosa)}
+.blkq .lead{font-size:16px;margin-bottom:16px}
+.grp{margin:22px 0 10px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .grp small{font-weight:400;color:var(--mute);font-size:13px}
 .note{margin-top:12px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:flex-start}
 .note .tri{color:var(--naranja);width:12px;height:12px;margin-top:3px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 22px;border-radius:var(--r);background:var(--bg);margin-top:10px;flex-wrap:wrap}
+.next span{font-size:15px;color:var(--soft)}
 
-/* plan cards */
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.plan{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:22px 20px 20px;transition:border-color .15s,box-shadow .15s,transform .15s;display:flex;flex-direction:column}
-.plan:hover{transform:translateY(-2px)}
-.plan .nm{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
-.plan .pr{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:8px 0 4px}
-.plan .pr small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--mute)}
+.plan{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:24px 20px 20px;transition:border-color .15s,box-shadow .2s,transform .2s var(--ease);display:flex;flex-direction:column}
+.plan:hover{transform:translateY(-3px)}
+.plan .nm{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.plan .pr{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:6px 0 4px}
 .plan .tg{position:absolute;top:-12px;left:18px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:var(--grad);color:#fff}
 .plan ul{list-style:none;margin-top:12px;display:grid;gap:7px}
 .plan li{display:flex;gap:9px;font-size:14px;color:var(--soft);line-height:1.35}
 .plan li .tri{width:11px;height:11px;color:var(--rosa);margin-top:4px}
 .plan li.hd{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa)}
-.plan .ds{font-size:14px;color:var(--soft)}
 .plan.sel{border-color:var(--rosa);box-shadow:0 22px 40px -26px rgba(238,24,119,.8)}
-.plan .ck{position:absolute;left:18px;bottom:18px;width:0;height:0}
-.chk{position:absolute;right:16px;bottom:16px;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:all .15s}
-.sel .chk{background:var(--grad);border-color:transparent}
+.chk{position:absolute;right:16px;bottom:16px;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:all .25s cubic-bezier(.3,1.7,.5,1)}
+.sel .chk{background:var(--grad);border-color:transparent;transform:scale(1.1)}
 .chk svg{opacity:0}.sel .chk svg{opacity:1}
-.plan .pad{height:26px}
+.plan .pad{height:28px}
+.dark .plan:last-child{background:var(--noche);color:#fff;border-color:var(--noche)}
+.dark .plan:last-child .nm,.dark .plan:last-child li{color:#C9CBE0}
+.dark .plan:last-child li .tri,.dark .plan:last-child li.hd{color:var(--rosa-l)}
+.dark .plan:last-child.sel{border-color:var(--rosa)}
+.dark .plan:last-child .chk{border-color:rgba(255,255,255,.3)}
 
-/* pack chips */
 .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.pack{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 16px 14px;transition:border-color .15s}
-.pack .q{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.pack{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;transition:border-color .15s,transform .2s var(--ease)}
+.pack:hover{transform:translateY(-2px)}
+.pack .q{font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1}
 .pack .u{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:4px}
-.pack .p{font-size:22px;font-weight:800;color:var(--rosa);margin-top:10px}
 .pack .chk{width:24px;height:24px;right:12px;bottom:auto;top:12px}
 .pack.sel{border-color:var(--rosa)}
 
-/* qty rows */
 .rows{background:var(--card);border-radius:var(--r);border:1.5px solid var(--line);overflow:hidden}
-.row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line);transition:background .2s}
 .row:first-child{border-top:0}
 .row .tri{width:18px;height:18px}
 .row .tx{flex:1;min-width:0}
 .row .tx b{display:block;font-size:16px;font-weight:700}
 .row .tx span{font-size:13px;color:var(--mute)}
-.row .pp{font-weight:800;font-size:18px;color:var(--rosa);white-space:nowrap}
-.row .pp small{font-size:12px;font-weight:500;color:var(--mute)}
-.row.on{background:linear-gradient(90deg,rgba(238,24,119,.06),transparent)}
+.row .un{font-size:12px;color:var(--mute);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.row.on{background:linear-gradient(90deg,rgba(238,24,119,.07),transparent)}
 .step{display:flex;align-items:center;gap:2px;background:var(--bg);border-radius:99px;padding:3px}
 .step button{width:32px;height:32px;border-radius:50%;font-size:19px;font-weight:600;display:grid;place-items:center}
 .step button:hover{background:#fff}
@@ -180,39 +212,29 @@ section.cat{margin-bottom:46px}
 .step output{min-width:26px;text-align:center;font-weight:700}
 .tog{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);font-size:13px;font-weight:700}
 .on .tog{background:var(--noche);color:#fff;border-color:var(--noche)}
-
-/* kits */
-.kits .plan .pr small{display:block;margin-top:2px}
-.kits .plan:last-child{background:var(--noche);color:#fff;border-color:var(--noche)}
-.kits .plan:last-child .nm,.kits .plan:last-child li,.kits .plan:last-child .pr small{color:#C9CBE0}
-.kits .plan:last-child li .tri{color:var(--rosa-l)}
-.kits .plan:last-child.sel{border-color:var(--rosa)}
-.kits .plan:last-child .chk{border-color:rgba(255,255,255,.3)}
-
-/* custom card */
 .custom{margin-top:14px;border-radius:var(--r);padding:22px;background:var(--grad);color:#fff;display:flex;gap:16px;align-items:center}
-.custom b{font-size:20px}
-.custom p{font-size:14px;opacity:.92}
+.custom b{font-size:20px}.custom p{font-size:14px;opacity:.92}
 .custom .tri{width:34px;height:34px;color:#fff;opacity:.9}
 
-/* SUMMARY */
-aside{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;border-radius:28px;scrollbar-width:thin}
+/* resumen */
+aside{position:sticky;top:176px;max-height:calc(100vh - 190px);overflow:auto;border-radius:28px;scrollbar-width:thin}
 .sum{background:var(--noche);color:#fff;border-radius:28px;padding:24px;position:relative;overflow:hidden;box-shadow:0 40px 70px -40px rgba(7,17,43,.9)}
 .sum:before{content:"";position:absolute;width:300px;height:300px;right:-120px;top:-140px;background:radial-gradient(circle,rgba(238,24,119,.55),transparent 65%);pointer-events:none}
 .sum h3{font-size:26px;font-weight:800;letter-spacing:-.03em;position:relative}
 .sum h3 em{color:var(--rosa-l)}
-.lines{list-style:none;margin:16px 0;max-height:34vh;overflow:auto;position:relative}
-.lines li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
-.lines li span:last-child{font-weight:700;white-space:nowrap}
+.lines{list-style:none;margin:12px 0 14px;position:relative}
+.lines .sec{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa-l);padding:12px 0 2px;border:0}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
 .lines li.empty{color:#9AA2C0;border:0;justify-content:flex-start}
-.lines button{color:#9AA2C0;margin-left:6px;font-size:16px;line-height:1}
+.lines button{color:#9AA2C0;font-size:17px;line-height:1}
 .lines button:hover{color:var(--rosa-l)}
-.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.lines li.new{animation:slide .5s var(--ease)}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}}
+.tot{display:flex;justify-content:space-between;align-items:baseline}
 .tot span{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#C9CBE0}
 .tot b{display:inline-block;font-size:34px;font-weight:800;letter-spacing:-.03em}
-.tot.m b{font-size:24px;color:var(--rosa-l)}
-.fine{font-size:12px;color:#9AA2C0;margin-top:10px}
-form{display:grid;gap:10px;margin-top:18px;position:relative}
+.fine{font-size:12px;color:#9AA2C0;margin-top:8px}
+form{display:grid;gap:10px;margin-top:16px;position:relative}
 form label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#C9CBE0;display:grid;gap:6px}
 form input,form select,form textarea{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font-size:15px;letter-spacing:0;text-transform:none}
 form select option{color:var(--noche)}
@@ -222,133 +244,220 @@ form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--r
 .send{width:100%;margin-top:6px}
 .send[disabled]{opacity:.45;pointer-events:none;box-shadow:none}
 .wa svg{width:22px;height:22px}
+.bar,.close{display:none}
 
-/* mobile bar */
-.bar{display:none}
-.close{display:none}
+/* TRABAJOS */
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 24px}
+.flt button{padding:10px 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px;transition:all .2s}
+.flt button.on{background:var(--noche);color:#fff;border-color:var(--noche)}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.wk{position:relative;border-radius:28px;overflow:hidden;background:#fff;text-align:left;box-shadow:0 30px 60px -40px rgba(7,17,43,.5);transition:transform .4s var(--ease),opacity .8s var(--ease)}
+.wk:hover{transform:translateY(-6px)}
+.wk .im{aspect-ratio:4/5;overflow:hidden}
+.wk .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.wk:hover .im img{transform:scale(1.06)}
+.wk .cap{position:absolute;left:14px;right:14px;bottom:14px;border-radius:20px;padding:16px 18px;background:rgba(255,255,255,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,.9)}
+.wk .cap small{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa)}
+.wk .cap b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.wk .cap span{font-size:13px;color:var(--soft)}
+.wk .ct{position:absolute;top:14px;right:14px;padding:7px 12px;border-radius:99px;background:rgba(7,17,43,.6);color:#fff;font-size:12px;font-weight:700;backdrop-filter:blur(10px)}
+.wk.hide{display:none}
+.soon{display:none;padding:40px;border-radius:28px;background:var(--grad);color:#fff;text-align:center}
+.soon b{font-size:26px;display:block}
+.soon a{color:#fff}
+
+/* TESTIMONIOS */
+.tst{background:var(--noche);color:#fff;overflow:hidden}
+.tst .h2 em{color:var(--rosa-l)}
+.tst .lead{color:#C9CBE0}
+.tsc{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 20px 10px;scrollbar-width:none;max-width:1240px;margin:0 auto}
+.tsc::-webkit-scrollbar{display:none}
+.tsc img{flex:none;width:300px;border-radius:22px;scroll-snap-align:start;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);transition:transform .4s var(--ease),opacity .8s var(--ease)}
+.tsc img:hover{transform:translateY(-6px) rotate(-1deg)}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(7,17,43,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.lb .fr{position:relative;width:min(1100px,100%);height:min(76vh,900px);display:flex;align-items:center;justify-content:center}
+.lb img{max-width:100%;max-height:100%;border-radius:18px;object-fit:contain;box-shadow:0 40px 80px -30px #000;animation:zoom .4s var(--ease)}
+@keyframes zoom{from{opacity:0;transform:scale(.96)}}
+.lb .nv{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:26px;display:grid;place-items:center;backdrop-filter:blur(10px)}
+.lb .nv:hover{background:var(--rosa)}
+.lb .pv{left:-8px}.lb .nx{right:-8px}
+.lb .x{position:absolute;z-index:5;top:18px;right:18px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px}
+.lb .cp{color:#fff;text-align:center;margin-top:18px}
+.lb .cp small{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa-l)}
+.lb .cp b{display:block;font-size:20px}
+.lb .cp span{font-size:13px;opacity:.6}
 
 /* FOOTER */
-footer{background:var(--noche) url(assets/grad-close.jpg) center/cover;color:#fff;padding:60px 0 40px}
-footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
-footer h4{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.04em;line-height:.95}
-footer h4 em{color:#fff}
-footer ul{list-style:none;display:grid;gap:8px;font-size:16px}
+footer{position:relative;overflow:hidden;background:var(--noche);color:#fff;padding:90px 0 40px}
+footer .b1{top:auto;bottom:-300px}
+footer .wrap{position:relative;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+footer h4{font-size:clamp(38px,6vw,76px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+footer h4 em{color:var(--rosa-l)}
+footer ul{list-style:none;display:grid;gap:10px;font-size:17px}
 footer a{color:#fff;text-decoration:none}
-footer img{height:44px;margin-bottom:14px}
-footer .legal{width:100%;font-size:12px;opacity:.7;margin-top:24px;letter-spacing:.06em}
+footer ul a:hover{color:var(--rosa-l)}
+footer .lgf{height:44px;margin-bottom:20px}
+footer .legal{width:100%;font-size:12px;opacity:.6;margin-top:30px;letter-spacing:.06em}
 
-@media (max-width:980px){
+/* aparición */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.pop{animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{40%{transform:scale(1.04)}}
+.bump{animation:bump .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes bump{40%{transform:scale(1.15)}}
+
+@media (max-width:1020px){
+  .svc{grid-template-columns:repeat(2,1fr)}
   .main{grid-template-columns:1fr}
-  aside{position:fixed;inset:auto 0 0 0;top:auto;z-index:50;transform:translateY(105%);transition:transform .3s;max-height:92vh;overflow:auto}
+  aside{position:fixed;inset:auto 0 0 0;top:auto;z-index:70;transform:translateY(105%);transition:transform .35s var(--ease);max-height:92vh;border-radius:0}
   aside.open{transform:none}
   .sum{border-radius:28px 28px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-  .lines{max-height:none}
   .close{display:block;position:absolute;right:18px;top:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);font-size:20px;z-index:2}
-  .bar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;background:var(--noche);color:#fff;border-radius:99px;padding:8px 8px 8px 22px;
-    align-items:center;justify-content:space-between;box-shadow:0 20px 40px -14px rgba(7,17,43,.7)}
+  .bar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:65;background:var(--noche);color:#fff;border-radius:99px;padding:8px 8px 8px 22px;
+    align-items:center;justify-content:space-between;box-shadow:0 20px 40px -14px rgba(7,17,43,.7);transform:translateY(160%);transition:transform .4s var(--ease)}
+  .bar.show{transform:none}
   .bar small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#C9CBE0;font-weight:600}
-  .bar b{font-size:20px;display:inline-block}
+  .bar b{font-size:19px;display:inline-block}
   .bar .btn{padding:13px 20px;font-size:15px}
-  .shade{position:fixed;inset:0;background:rgba(7,17,43,.5);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .shade{position:fixed;inset:0;background:rgba(7,17,43,.5);z-index:68;opacity:0;pointer-events:none;transition:opacity .3s}
   .shade.open{opacity:1;pointer-events:auto}
-  body{padding-bottom:90px}
+  .tabs .wrap{grid-template-columns:repeat(4,minmax(176px,1fr));overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:2px}
+  .tabs .wrap::-webkit-scrollbar{display:none}
+  .works{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:720px){
+  .head nav a:not(.cta){display:none}
   .hero{min-height:0}
-  .hero .pill{margin-top:40px}
-  .stage{position:relative;width:100%;height:400px;margin-top:-20px}
-  .grain{background:linear-gradient(180deg,rgba(7,17,43,.7),rgba(7,17,43,.2) 60%)}
+  .hero .in{padding-top:110px;padding-bottom:20px}
+  .stage{position:relative;width:100%;height:400px}
+  .shadeL{background:linear-gradient(180deg,rgba(7,17,43,.7),rgba(7,17,43,.2) 60%)}
   .big{width:260px;height:260px;left:22%;top:16%}.glowt{width:280px;height:280px;left:21%;top:15%}
   .c1{left:4%;top:4%;width:210px}.c2{right:4%;top:34%;width:200px}.c3{left:8%;bottom:4%;width:260px}
-  .gc .v{font-size:32px}.s1{width:70px;height:70px}
+  .gc .v{font-size:30px}.s1{width:70px;height:70px}
   .b1{width:420px;height:420px}.b2{width:480px;height:480px}
-  .how{grid-template-columns:1fr;gap:10px}
+  section.blk{padding:70px 0}
+  .svc{gap:10px}.sv{min-height:230px;padding:18px 16px;border-radius:22px}.sv b{font-size:25px}.sv span{font-size:13px}.sv .ic{width:30px;height:30px;top:18px;left:16px}.sv .bt{width:180px;height:180px}
+  .cot{border-radius:28px 28px 0 0;padding-top:64px}
+  .tab{padding:10px 12px}.tab .ti{width:34px;height:34px}.tab b{font-size:15px}
   .plans{grid-template-columns:1fr}
-  .row{padding:13px 14px;gap:10px;flex-wrap:wrap}
-  .row .tx{flex-basis:calc(100% - 140px)}
+  .packs{gap:8px}.pack{padding:14px 12px}.pack .q{font-size:28px}.pack .chk{width:20px;height:20px;top:10px;right:10px}
+  .grp small{width:100%;padding-left:26px}
+  .row{padding:13px 14px;gap:10px}
   .two{grid-template-columns:1fr}
-  .packs{gap:8px}.pack{padding:14px 12px 12px}.pack .q{font-size:28px}.pack .p{font-size:19px}.pack .chk{width:20px;height:20px;top:10px;right:10px}
-  .grp{flex-wrap:wrap;gap:4px 10px}.grp small{width:100%;padding-left:26px}
-  aside{max-height:92vh;border-radius:0}
+  .works{grid-template-columns:1fr}
+  .tsc img{width:250px}
+  .lb .nv{width:42px;height:42px;top:auto;bottom:-60px;translate:none}.lb .pv{left:30%}.lb .nx{right:30%}
+  .lb .cp{margin-top:70px}
+  footer{padding-bottom:110px}
 }
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.rise{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="grain"></div></div>
-  <div class="wrap in">
-    <div class="top rise">
-      <img src="assets/logo-blanco.svg" alt="Tryangle">
-      <a href="https://instagram.com/tryangleagency" target="_blank" rel="noopener">@tryangleagency</a>
-    </div>
-    <span class="pill rise" style="animation-delay:.1s"><svg class="tri" viewBox="0 0 1000 1000" style="color:var(--rosa)"><use href="#t"/></svg>Cotizador 2027</span>
-    <h1 id="h1">Cotiza tu proyecto, <em>desde otro ángulo.</em></h1>
-    <p class="rise" style="animation-delay:.7s">Elige lo que necesitas, cuéntanos de tu proyecto y envíanos tu pedido por WhatsApp. Te respondemos con tu presupuesto a medida.</p>
-    <a class="btn rise" style="animation-delay:.85s" href="#branding">Empezar a cotizar</a>
-    <div class="cities rise" style="animation-delay:1s">Barquisimeto · Caracas · Valencia · Miami · Madrid</div>
-  </div>
-  <div class="stage" aria-hidden="true">
-    <svg class="g glowt" viewBox="0 0 1000 1000"><path d="M233.55,182.5 L783.48,500 L233.55,817.5 Z" fill="url(#gA)" stroke="url(#gA)" stroke-width="153" stroke-linejoin="round"/></svg><svg class="g big" viewBox="0 0 1000 1000"><path d="M233.55,182.5 L783.48,500 L233.55,817.5 Z" fill="url(#gA)" stroke="url(#gA)" stroke-width="153" stroke-linejoin="round"/></svg><svg class="g s1" viewBox="0 0 1000 1000"><path d="M233.55,182.5 L783.48,500 L233.55,817.5 Z" fill="url(#gB)" stroke="url(#gB)" stroke-width="153" stroke-linejoin="round"/></svg><svg class="g s2" viewBox="0 0 1000 1000"><path d="M233.55,182.5 L783.48,500 L233.55,817.5 Z" fill="url(#gC)" stroke="url(#gC)" stroke-width="153" stroke-linejoin="round"/></svg><svg class="g s3" viewBox="0 0 1000 1000"><path d="M233.55,182.5 L783.48,500 L233.55,817.5 Z" fill="url(#gD)" stroke="url(#gD)" stroke-width="153" stroke-linejoin="round"/></svg><svg class="g s4" viewBox="0 0 1000 1000"><path d="M233.55,182.5 L783.48,500 L233.55,817.5 Z" fill="url(#gB)" stroke="url(#gB)" stroke-width="153" stroke-linejoin="round"/></svg>
-    <div class="gc c1 rise" style="animation-delay:.5s" id="d1"><small>Branding</small><b>Plan Avanzado</b><div class="v" style="font-size:15px;font-weight:500;letter-spacing:0;opacity:.85;margin-top:8px">Logos, paleta, tipografías,<br>historias y manual de marca</div><span class="ck2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
-    <div class="gc c2 rise" style="animation-delay:.7s" id="d2"><small>Papelería</small><b>Kit Celebración</b>
-      <ul><li><svg class="tri" viewBox="0 0 1000 1000"><use href="#t"/></svg>Invitaciones</li><li><svg class="tri" viewBox="0 0 1000 1000"><use href="#t"/></svg>Papelería de mesa</li><li><svg class="tri" viewBox="0 0 1000 1000"><use href="#t"/></svg>Stickers y tags</li></ul><span class="ck2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
-    <div class="gc c3 rise" style="animation-delay:.9s"><small>Tu selección</small><div class="v" id="dTot">0 servicios</div><span class="wp">Enviar por WhatsApp</span></div>
-    <span class="tap" id="tap" style="left:60%;top:70%"></span>
+<header class="head" id="head">
+  <div class="wrap">
+    <a href="#inicio" class="lg"><img class="w" src="assets/logo-blanco.svg" alt="Tryangle"><img class="n" src="assets/logo-noche.svg" alt=""></a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#cotiza" class="cta">Cotiza</a>
+    </nav>
   </div>
 </header>
+
+<section class="hero" id="inicio">
+  <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="shadeL"></div></div>
+  <div class="wrap in">
+    <span class="pill rise" style="animation-delay:.1s"><svg class="tri" viewBox="0 0 1000 1000" style="color:var(--rosa)"><use href="#t"/></svg>Creative Studio</span>
+    <h1 id="h1">Tu marca y tu evento, <em>desde otro ángulo.</em></h1>
+    <p class="rise" style="animation-delay:.7s">Branding, redes, papelería personalizada y creación de contenido. Mira lo que hacemos, elige lo que necesitas y envíanos tu pedido por WhatsApp.</p>
+    <div class="acts rise" style="animation-delay:.85s"><a class="btn" href="#cotiza">Cotiza tu proyecto</a><a class="btn glass" href="#trabajos">Ver trabajos</a></div>
+    <div class="cities rise" style="animation-delay:1s">Barquisimeto · Caracas · Valencia · Miami · Madrid</div>
+  </div>
+  <div class="stage" aria-hidden="true" id="stage"></div>
+</section>
 <div class="marq" aria-hidden="true"><div id="marq"></div></div>
 
-<div class="wrap how">
-  <div><b>1</b><span>Elige planes, paquetes o piezas sueltas.</span></div>
-  <div><b>2</b><span>Cuéntanos de tu marca o tu evento.</span></div>
-  <div><b>3</b><span>Envíalo por WhatsApp y te mandamos tu presupuesto.</span></div>
-</div>
+<section class="blk" id="servicios">
+  <div class="wrap">
+    <div class="eb rv">Lo que hacemos</div>
+    <h2 class="h2 rv">Todo depende <em>del ángulo.</em></h2>
+    <p class="lead rv">Somos tu estudio creativo aliado: le damos vida a tu marca y a tus momentos con diseño que funciona en todos lados. Toca un servicio para cotizarlo.</p>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
 
-<nav class="nav"><div class="wrap" id="nav"></div></nav>
+<section class="cot" id="cotiza">
+  <div class="wrap">
+    <div class="eb rv">Cotizador</div>
+    <h2 class="h2 rv">Arma tu <em>pedido.</em></h2>
+    <p class="lead rv">Elige por pestañas lo que necesitas. Tu selección se guarda mientras pasas de una a otra, y al final la envías por WhatsApp con un toque.</p>
+  </div>
+  <div class="tabs"><div class="wrap" id="tabs"></div></div>
+  <div class="wrap main">
+    <main id="panels"></main>
+    <aside id="aside">
+      <div class="sum">
+        <button class="close" id="close" aria-label="Cerrar">×</button>
+        <h3>Tu <em>selección.</em></h3>
+        <ul class="lines" id="lines"></ul>
+        <div class="tot"><span>Servicios elegidos</span><b id="tCount">0</b></div>
+        <p class="fine">Te respondemos por WhatsApp con tu presupuesto a medida.</p>
+        <form id="form" autocomplete="on">
+          <label>Tu nombre<input name="nombre" required placeholder="¿Cómo te llamas?"></label>
+          <div class="two">
+            <label>Ciudad<select name="ciudad"><option>Barquisimeto</option><option>Caracas</option><option>Valencia</option><option>Miami</option><option>Madrid</option><option>Otra</option></select></label>
+            <label>Fecha (si es un evento)<input name="fecha" type="date"></label>
+          </div>
+          <label>Marca o evento<input name="marca" placeholder="Nombre de tu marca o tipo de evento"></label>
+          <label>Cuéntanos más<textarea name="nota" placeholder="Colores, estilo, ideas… lo que quieras."></textarea></label>
+          <button class="btn send wa" id="send" type="submit">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+            Enviar por WhatsApp
+          </button>
+        </form>
+      </div>
+    </aside>
+  </div>
+</section>
 
-<div class="wrap main">
-  <main id="cats"></main>
-  <aside id="aside">
-    <div class="sum">
-      <button class="close" id="close" aria-label="Cerrar">×</button>
-      <h3>Tu <em>selección.</em></h3>
-      <ul class="lines" id="lines"></ul>
-      <div class="tot"><span>Servicios elegidos</span><b id="tCount">0</b></div>
-      <p class="fine">Te respondemos por WhatsApp con tu presupuesto a medida.</p>
-      <form id="form" autocomplete="on">
-        <label>Tu nombre<input name="nombre" required placeholder="¿Cómo te llamas?"></label>
-        <div class="two">
-          <label>Ciudad<select name="ciudad">
-            <option>Barquisimeto</option><option>Caracas</option><option>Valencia</option><option>Miami</option><option>Madrid</option><option>Otra</option>
-          </select></label>
-          <label>Fecha (si es un evento)<input name="fecha" type="date"></label>
-        </div>
-        <label>Marca o evento<input name="marca" placeholder="Nombre de tu marca o tipo de evento"></label>
-        <label>Cuéntanos más<textarea name="nota" placeholder="Colores, estilo, ideas… lo que quieras."></textarea></label>
-        <button class="btn send wa" id="send" type="submit">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-          Enviar por WhatsApp
-        </button>
-      </form>
-    </div>
-  </aside>
-</div>
+<section class="blk" id="trabajos">
+  <div class="wrap">
+    <div class="eb rv">Portafolio</div>
+    <h2 class="h2 rv">Trabajos <em>recientes.</em></h2>
+    <p class="lead rv">Algunos proyectos que hemos hecho con cariño. Toca uno para verlo completo.</p>
+    <div class="flt" id="flt"></div>
+    <div class="works" id="works"></div>
+    <div class="soon" id="soon"><b>Muy pronto por aquí.</b><p>Mientras tanto, mira más en <a href="https://instagram.com/tryangleagency" target="_blank" rel="noopener">@tryangleagency</a>.</p></div>
+  </div>
+</section>
 
-<div class="shade" id="shade"></div>
-<div class="bar" id="bar">
-  <div><small>Tu selección</small><b id="barTot">0 servicios</b></div>
-  <button class="btn" id="open">Ver y enviar</button>
-</div>
+<section class="blk tst">
+  <div class="wrap">
+    <div class="eb rv" style="color:var(--rosa-l)">Clientes</div>
+    <h2 class="h2 rv">Spoiler: <em>les gustó.</em></h2>
+    <p class="lead rv">Mensajes reales de clientes reales.</p>
+  </div>
+  <div class="tsc" id="tsc"></div>
+</section>
 
-<footer>
+<footer id="contacto">
+  <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
   <div class="wrap">
     <div>
-      <img src="assets/logo-blanco.svg" alt="Tryangle">
+      <img class="lgf" src="assets/logo-blanco.svg" alt="Tryangle">
       <h4>¿Lo vemos desde<br><em>otro ángulo?</em></h4>
+      <a class="btn" href="#cotiza" style="margin-top:26px">Cotiza tu proyecto</a>
     </div>
     <ul>
-      <li><a href="https://wa.me/14075805391" target="_blank" rel="noopener">WhatsApp · +1 (407) 580-5391</a></li>
+      <li><a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
       <li><a href="mailto:tryangleagency@gmail.com">tryangleagency@gmail.com</a></li>
       <li><a href="https://instagram.com/tryangleagency" target="_blank" rel="noopener">@tryangleagency</a></li>
     </ul>
@@ -356,164 +465,206 @@ footer .legal{width:100%;font-size:12px;opacity:.7;margin-top:24px;letter-spacin
   </div>
 </footer>
 
+<div class="shade" id="shade"></div>
+<div class="bar" id="bar">
+  <div><small>Tu selección</small><b id="barTot">0 servicios</b></div>
+  <button class="btn" id="open">Ver y enviar</button>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" id="lbX" aria-label="Cerrar">×</button>
+  <div class="fr"><button class="nv pv" id="lbP" aria-label="Anterior">‹</button><img id="lbI" alt=""><button class="nv nx" id="lbN" aria-label="Siguiente">›</button></div>
+  <div class="cp"><small id="lbC"></small><b id="lbT"></b><span id="lbS"></span></div>
+</div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7AB0"/><stop offset=".5" stop-color="#EE1877"/><stop offset="1" stop-color="#7315A9"/></linearGradient>
+  <defs>
+  <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7AB0"/><stop offset=".5" stop-color="#EE1877"/><stop offset="1" stop-color="#7315A9"/></linearGradient>
   <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ABD5FD"/><stop offset="1" stop-color="#7315A9"/></linearGradient>
   <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FD6E27"/><stop offset="1" stop-color="#EE1877"/></linearGradient>
   <linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CEF059"/><stop offset="1" stop-color="#ABD5FD"/></linearGradient>
-  <symbol id="t" viewBox="0 0 1000 1000"><path d="M233.55,182.5 L783.48,500 L233.55,817.5 Z" fill="currentColor" stroke="currentColor" stroke-width="153" stroke-linejoin="round"/></symbol></defs>
+  <symbol id="t" viewBox="0 0 1000 1000"><path d="M233.55,182.5 L783.48,500 L233.55,817.5 Z" fill="currentColor" stroke="currentColor" stroke-width="153" stroke-linejoin="round"/></symbol>
+  </defs>
 </svg>
 
 <script>
 /* =====================================================================
-   CONFIGURACIÓN — aquí cambias el número de WhatsApp y los servicios.
+   CONFIGURACIÓN — número de WhatsApp, servicios del cotizador y trabajos.
    ===================================================================== */
 const WHATSAPP = '14075805391';   // solo números, con código de país (ej. 584245689710)
 
-/* Tipos de grupo:
-   'plan'  → se elige UNO (tarjeta grande con lista)
-   'pack'  → se elige UNO (tarjeta pequeña: cantidad + precio)
-   'qty'   → se suman cantidades (botones − / +)
-   toggle:true → botón Agregar (sin cantidades)                           */
-const CATALOGO = [
- {id:'branding', msg:'Branding', eb:'Pago único', title:'Branding', em:'completo.', lead:'Una identidad que se reconoce. Cada plan suma sobre el anterior.', groups:[
-  {type:'plan', items:[
-   {id:'br-basico', name:'Básico', label:'Branding Básico', list:['Moodboard','Logotipo principal y secundario','Tipografía principal y secundaria','Paleta de colores','Brandbook']},
-   {id:'br-avanzado', name:'Avanzado', label:'Branding Avanzado', tag:'Recomendado', list:['Todo lo del Básico, más:','4 Portadas para highlights','4 Diseños para historias','3 Diseños para post','Manual de marca']},
-   {id:'br-premium', name:'Premium', label:'Branding Premium', list:['Todo lo del Avanzado, más:','Elementos gráficos (íconos y patrón)','Etiquetas','Tarjeta de presentación','Manual de marca']}
-  ]}]},
- {id:'redes', eb:'Mensual', title:'Redes', em:'sociales.', lead:'Diseño, contenido y comunidad para que tu marca se vea y conecte.', groups:[
-  {type:'plan', monthly:true, items:[
-   {id:'rs-basico', name:'Básico', label:'Redes Básico', list:['2 Story sets semanales','8 Posts mensuales','2 Gráficos mensuales','2 Carruseles de fotos','4 Reels mensuales']},
-   {id:'rs-avanzado', name:'Avanzado', label:'Redes Avanzado', tag:'Recomendado', list:['3 Story sets semanales','12 Posts mensuales','4 Gráficos mensuales','2 Carruseles de fotos','6 Reels mensuales','Instagram Ads','Community management']},
-   {id:'rs-premium', name:'Premium', label:'Redes Premium', list:['4 Story sets semanales','16 Posts mensuales','4 Gráficos mensuales','4 Carruseles de fotos','8 Reels mensuales','Instagram Ads','Community management']}
-  ]}]},
- {id:'fotos', msg:'Fotos', eb:'Content creation', title:'Fotos que', em:'enamoran.', lead:'Paquetes de fotos editadas, adicionales a cualquier plan.', groups:[
-  {type:'pack', name:'Fotos orgánicas editadas', hint:'Naturales, del día a día de tu marca', items:[
-   {id:'fo-10', q:'10', u:'fotos', label:'10 fotos orgánicas'},{id:'fo-20', q:'20', u:'fotos', label:'20 fotos orgánicas'},{id:'fo-30', q:'30', u:'fotos', label:'30 fotos orgánicas'}]},
-  {type:'pack', name:'Fotos profesionales editadas', hint:'Con iluminación y dirección de arte', items:[
-   {id:'fp-20', q:'20', u:'fotos', label:'20 fotos profesionales'},{id:'fp-30', q:'30', u:'fotos', label:'30 fotos profesionales'},{id:'fp-40', q:'40', u:'fotos', label:'40 fotos profesionales'}]}
+/* Pestañas del cotizador. Cada pestaña tiene bloques; cada bloque tiene grupos:
+   'plan' → se elige UNO (tarjeta grande con lista) · multi:true permite varios
+   'pack' → se elige UNO (tarjeta pequeña con cantidad)
+   'qty'  → se suman cantidades (− / +) · toggle:true → botón Agregar   */
+const TABS = [
+ {id:'redes', name:'Redes sociales', sub:'Planes mensuales', work:'redes', blocks:[
+  {eb:'Mensual', title:'Planes de', em:'redes.', msg:'Redes sociales · plan mensual', lead:'Diseño, contenido y comunidad para que tu marca se vea y conecte, todos los meses.', groups:[
+   {type:'plan', kind:'Plan mensual', items:[
+    {id:'rs-basico', name:'Básico', label:'Plan Básico', list:['2 Story sets semanales','8 Posts mensuales','2 Gráficos mensuales','2 Carruseles de fotos','4 Reels mensuales']},
+    {id:'rs-avanzado', name:'Avanzado', label:'Plan Avanzado', tag:'Recomendado', list:['3 Story sets semanales','12 Posts mensuales','4 Gráficos mensuales','2 Carruseles de fotos','6 Reels mensuales','Instagram Ads','Community management']},
+    {id:'rs-premium', name:'Premium', label:'Plan Premium', list:['4 Story sets semanales','16 Posts mensuales','4 Gráficos mensuales','4 Carruseles de fotos','8 Reels mensuales','Instagram Ads','Community management']}]}]}
  ]},
- {id:'reels', msg:'Reels', eb:'Content creation', title:'Reels que', em:'se quedan.', lead:'Contenido en movimiento que detiene el scroll.', groups:[
-  {type:'pack', name:'Reels orgánicos', hint:'Grabados y editados con el ritmo de tus redes', items:[
-   {id:'ro-3', q:'3', u:'reels', label:'3 reels orgánicos'},{id:'ro-6', q:'6', u:'reels', label:'6 reels orgánicos'},{id:'ro-10', q:'10', u:'reels', label:'10 reels orgánicos'}]},
-  {type:'pack', name:'Reels profesionales', hint:'Guion, producción y edición de alto nivel', items:[
-   {id:'rp-3', q:'3', u:'reels', label:'3 reels profesionales'},{id:'rp-6', q:'6', u:'reels', label:'6 reels profesionales'},{id:'rp-10', q:'10', u:'reels', label:'10 reels profesionales'}]},
-  {type:'qty', name:'Reels sueltos', items:[
-   {id:'ru-org', label:'Reel orgánico único', sub:'Un reel suelto'},
-   {id:'ru-pro', label:'Reel profesional único', sub:'Un reel suelto'}]}
+ {id:'branding', name:'Branding', sub:'Identidad y diseño', work:'branding', blocks:[
+  {eb:'Pago único', title:'Planes de', em:'branding.', msg:'Branding', lead:'Una identidad que se reconoce. Cada plan suma sobre el anterior.', groups:[
+   {type:'plan', kind:'Branding', items:[
+    {id:'br-basico', name:'Básico', label:'Plan Básico', list:['Moodboard','Logotipo principal y secundario','Tipografía principal y secundaria','Paleta de colores','Brandbook']},
+    {id:'br-avanzado', name:'Avanzado', label:'Plan Avanzado', tag:'Recomendado', list:['Todo lo del Básico, más:','4 Portadas para highlights','4 Diseños para historias','3 Diseños para post','Manual de marca']},
+    {id:'br-premium', name:'Premium', label:'Plan Premium', list:['Todo lo del Avanzado, más:','Elementos gráficos (íconos y patrón)','Etiquetas','Tarjeta de presentación','Manual de marca']}]}]},
+  {eb:'Diseño gráfico · por separado', title:'Diseño a la', em:'carta.', msg:'Diseño gráfico a la carta', lead:'¿No necesitas un plan completo? Pide solo las piezas que te hacen falta.', groups:[
+   {type:'qty', items:[
+    {id:'dg-post', label:'Post o flyer estático', sub:'Pieza individual'},
+    {id:'dg-post-anim', label:'Post o flyer animado', sub:'Pieza individual con movimiento'},
+    {id:'dg-grid', label:'Grid para feed', sub:'Tu perfil armado como mosaico'},
+    {id:'dg-high', label:'5 Highlight covers', sub:'Portadas para destacadas'},
+    {id:'dg-hist', label:'Set de 5 historias', sub:'Diseño para stories'},
+    {id:'dg-carr', label:'Carrusel de 5 slides', sub:'Para contar y enseñar'},
+    {id:'dg-reel', label:'Reel animado', sub:'Motion graphics para tu marca'},
+    {id:'dg-cat', label:'Catálogo o menú', sub:'Cuéntanos cuántas páginas', toggle:true}]}]}
  ]},
- {id:'eventos', msg:'Cobertura de eventos', eb:'Content creation', title:'Cobertura de', em:'eventos.', lead:'Te acompañamos en tu evento y lo contamos en fotos y reels.', groups:[
-  {type:'qty', items:[
-   {id:'ev-fotos', label:'Cobertura en fotos', sub:'Por hora', unit:'hora'},
-   {id:'ev-reels', label:'Cobertura en reels orgánicos', sub:'Por hora', unit:'hora'},
-   {id:'ev-jornada', label:'Jornada de reels (8 horas)', sub:'Jornada completa', unit:'jornada'}]}],
-  note:'Cuéntanos la fecha, el lugar y la duración de tu evento en los comentarios.'},
- {id:'diseno', msg:'Diseño a la carta', eb:'Diseño gráfico', title:'Diseño a la', em:'carta.', lead:'Piezas sueltas para cuando las necesites, con o sin plan.', groups:[
-  {type:'qty', items:[
-   {id:'dg-post', label:'Post o flyer estático', sub:'Pieza individual'},
-   {id:'dg-post-anim', label:'Post o flyer animado', sub:'Pieza individual con movimiento'},
-   {id:'dg-grid', label:'Grid para feed', sub:'Tu perfil armado como mosaico'},
-   {id:'dg-high', label:'5 Highlight covers', sub:'Portadas para destacadas'},
-   {id:'dg-hist', label:'Set de 5 historias', sub:'Diseño para stories'},
-   {id:'dg-carr', label:'Carrusel de 5 slides', sub:'Para contar y enseñar'},
-   {id:'dg-reel', label:'Reel animado', sub:'Motion graphics para tu marca'},
-   {id:'dg-cat', label:'Catálogo o menú', sub:'Por página', toggle:true}]}]},
- {id:'kits', msg:'Kits de papelería', eb:'Papelería personalizada', title:'Kits para tu', em:'evento.', lead:'Varias piezas con un mismo diseño, todo combinado. Archivo digital listo para imprimir.', kits:true, groups:[
-  {type:'plan', multi:true, items:[
-   {id:'kit-invita', name:'Kit Invita', label:'Kit Invita', list:['Invitación digital','Set de 6 stickers','Tarjetas de agradecimiento','Etiquetas y tags']},
-   {id:'kit-mesa', name:'Kit Mesa', label:'Kit Mesa', list:['Individuales de mesa','Portavasos','Identificadores de copas','Marcadores de puesto','Menú del evento']},
-   {id:'kit-celebra', name:'Kit Celebración', label:'Kit Celebración', tag:'Más completo', list:['Kit Invita + Kit Mesa, más:','Invitación impresa','Las 10 piezas combinadas','Un solo concepto visual']}
-  ]}]},
- {id:'papeleria', msg:'Papelería personalizada', eb:'Papelería personalizada', title:'Para tus', em:'momentos.', lead:'Cenas, cumpleaños, clases, baby showers, poquitos… Elige las piezas que necesitas.', groups:[
-  {type:'qty', items:[
-   {id:'pp-stick', label:'Set de 6 stickers', sub:'Para empaques y detalles'},
-   {id:'pp-invd', label:'Invitación digital', sub:'Lista para WhatsApp'},
-   {id:'pp-invi', label:'Invitación impresa', sub:'Archivo listo para imprenta'},
-   {id:'pp-grac', label:'Tarjetas de agradecimiento', sub:'Para cerrar con cariño'},
-   {id:'pp-indiv', label:'Individuales de mesa', sub:'Para cenas y celebraciones'},
-   {id:'pp-porta', label:'Portavasos', sub:'Con tu marca o tu evento'},
-   {id:'pp-copas', label:'Identificadores de copas', sub:'Que nadie pierda la suya'},
-   {id:'pp-puesto', label:'Marcadores de puesto', sub:'Nombres en la mesa'},
-   {id:'pp-menu', label:'Menú del evento', sub:'Para la mesa o el bar'},
-   {id:'pp-tags', label:'Etiquetas y tags', sub:'Recuerditos y regalos'}]}],
-  custom:true}
+ {id:'papeleria', name:'Papelería y eventos', sub:'Kits y piezas', work:'papeleria', blocks:[
+  {eb:'Kits', title:'Kits para tu', em:'evento.', msg:'Kits de papelería', lead:'Varias piezas con un mismo diseño, todo combinado. Archivo digital listo para imprimir.', dark:true, groups:[
+   {type:'plan', multi:true, kind:'Kit', items:[
+    {id:'kit-invita', name:'Kit Invita', label:'Kit Invita', list:['Invitación digital','Set de 6 stickers','Tarjetas de agradecimiento','Etiquetas y tags']},
+    {id:'kit-mesa', name:'Kit Mesa', label:'Kit Mesa', list:['Individuales de mesa','Portavasos','Identificadores de copas','Marcadores de puesto','Menú del evento']},
+    {id:'kit-celebra', name:'Kit Celebración', label:'Kit Celebración', tag:'Más completo', list:['Kit Invita + Kit Mesa, más:','Invitación impresa','Las 10 piezas combinadas','Un solo concepto visual']}]}]},
+  {eb:'Piezas sueltas', title:'Para tus', em:'momentos.', msg:'Papelería · piezas sueltas', lead:'Cenas, cumpleaños, clases, baby showers, poquitos… Elige solo las piezas que necesitas.', custom:true, groups:[
+   {type:'qty', items:[
+    {id:'pp-stick', label:'Set de 6 stickers', sub:'Para empaques y detalles'},
+    {id:'pp-invd', label:'Invitación digital', sub:'Lista para WhatsApp'},
+    {id:'pp-invi', label:'Invitación impresa', sub:'Archivo listo para imprenta'},
+    {id:'pp-grac', label:'Tarjetas de agradecimiento', sub:'Para cerrar con cariño'},
+    {id:'pp-indiv', label:'Individuales de mesa', sub:'Para cenas y celebraciones'},
+    {id:'pp-porta', label:'Portavasos', sub:'Con tu marca o tu evento'},
+    {id:'pp-copas', label:'Identificadores de copas', sub:'Que nadie pierda la suya'},
+    {id:'pp-puesto', label:'Marcadores de puesto', sub:'Nombres en la mesa'},
+    {id:'pp-menu', label:'Menú del evento', sub:'Para la mesa o el bar'},
+    {id:'pp-tags', label:'Etiquetas y tags', sub:'Recuerditos y regalos'}]}]}
+ ]},
+ {id:'contenido', name:'Creación de contenido', sub:'Fotos y reels', work:'contenido', blocks:[
+  {eb:'Paquetes', title:'Fotos y', em:'reels.', msg:'Contenido · paquetes', lead:'Paquetes de fotos y reels editados, solos o como extra de tu plan de redes.', groups:[
+   {type:'pack', name:'Fotos orgánicas editadas', hint:'Naturales, del día a día de tu marca', items:[
+    {id:'fo-10', q:'10', u:'fotos', label:'10 fotos orgánicas'},{id:'fo-20', q:'20', u:'fotos', label:'20 fotos orgánicas'},{id:'fo-30', q:'30', u:'fotos', label:'30 fotos orgánicas'}]},
+   {type:'pack', name:'Fotos profesionales editadas', hint:'Con iluminación y dirección de arte', items:[
+    {id:'fp-20', q:'20', u:'fotos', label:'20 fotos profesionales'},{id:'fp-30', q:'30', u:'fotos', label:'30 fotos profesionales'},{id:'fp-40', q:'40', u:'fotos', label:'40 fotos profesionales'}]},
+   {type:'pack', name:'Reels orgánicos', hint:'Grabados y editados con el ritmo de tus redes', items:[
+    {id:'ro-3', q:'3', u:'reels', label:'3 reels orgánicos'},{id:'ro-6', q:'6', u:'reels', label:'6 reels orgánicos'},{id:'ro-10', q:'10', u:'reels', label:'10 reels orgánicos'}]},
+   {type:'pack', name:'Reels profesionales', hint:'Guion, producción y edición de alto nivel', items:[
+    {id:'rp-3', q:'3', u:'reels', label:'3 reels profesionales'},{id:'rp-6', q:'6', u:'reels', label:'6 reels profesionales'},{id:'rp-10', q:'10', u:'reels', label:'10 reels profesionales'}]}]},
+  {eb:'Por separado', title:'Servicios', em:'sueltos.', msg:'Contenido · por separado', lead:'Un reel puntual o la cobertura de tu evento.', note:'Cuéntanos la fecha, el lugar y la duración de tu evento en los comentarios.', groups:[
+   {type:'qty', items:[
+    {id:'ru-org', label:'Reel orgánico', sub:'Un reel suelto'},
+    {id:'ru-pro', label:'Reel profesional', sub:'Un reel suelto'},
+    {id:'ev-fotos', label:'Cobertura de evento en fotos', sub:'Por hora', unit:'hora'},
+    {id:'ev-reels', label:'Cobertura de evento en reels', sub:'Por hora', unit:'hora'},
+    {id:'ev-jornada', label:'Jornada de reels (8 horas)', sub:'Jornada completa', unit:'jornada'}]}]}
+ ]}
 ];
-const NAV = {branding:'Branding', redes:'Redes', fotos:'Fotos', reels:'Reels', eventos:'Eventos', diseno:'Diseño', kits:'Kits', papeleria:'Papelería'};
+
+/* Trabajos: cat = redes | branding | papeleria | contenido.
+   Fotos en assets/trabajos/<dir>/01.jpg, 02.jpg… (n = cuántas hay) */
+const TRABAJOS = [
+ {cat:'papeleria', title:'Papelería de graduación', sub:'Menú, copa, etiquetas, tira de fotos y mesa de deseos', dir:'graduacion', n:11},
+ {cat:'branding', title:'Rebranding Tryangle', sub:'Logo, brand book y aplicaciones', dir:'tryangle-branding', n:7},
+ {cat:'redes', title:'Instagram Tryangle', sub:'Perfil, destacadas y carruseles', dir:'tryangle-redes', n:4}
+];
+const CATN = {redes:'Redes sociales', branding:'Branding', papeleria:'Papelería y eventos', contenido:'Creación de contenido'};
 
 /* ===================================================================== */
-const sel = {};            // id -> cantidad
-const ITEM = {};           // id -> {item, group, cat}
+const sel = {}, ITEM = {};
 const T = (c='currentColor') => `<svg class="tri" viewBox="0 0 1000 1000" style="color:${c}"><use href="#t"/></svg>`;
+const GT = (g, cls='') => `<svg class="${cls}" viewBox="0 0 1000 1000"><path d="M233.55,182.5 L783.48,500 L233.55,817.5 Z" fill="url(#${g})" stroke="url(#${g})" stroke-width="153" stroke-linejoin="round"/></svg>`;
+const WT = cls => `<svg class="${cls}" viewBox="0 0 1000 1000"><use href="#t" style="color:#fff"/></svg>`;
 const CHK = `<span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`;
 const GR = ['#EE1877','#7315A9','#ABD5FD','#FD6E27','#07112B'];
+const TABG = ['linear-gradient(135deg,#FF7AB0,#7315A9)','linear-gradient(135deg,#ABD5FD,#7315A9)','linear-gradient(135deg,#FD6E27,#EE1877)','linear-gradient(135deg,#CEF059,#ABD5FD)'];
+const imgs = w => Array.from({length:w.n}, (_, i) => `assets/trabajos/${w.dir}/${String(i + 1).padStart(2, '0')}.jpg`);
+const plural = n => n + (n === 1 ? ' servicio' : ' servicios');
+document.getElementById('waLink').href = 'https://wa.me/' + WHATSAPP;
+document.getElementById('waLink').textContent = 'WhatsApp · +' + WHATSAPP;
 
-function render(){
-  const nav = document.getElementById('nav'), root = document.getElementById('cats');
-  nav.innerHTML = CATALOGO.map(c => `<a href="#${c.id}" data-id="${c.id}">${NAV[c.id]}</a>`).join('');
-  root.innerHTML = CATALOGO.map(c => {
-    let h = `<section class="cat${c.kits?' kits':''}" id="${c.id}"><div class="eb">${c.eb}</div><h2>${c.title} <em>${c.em}</em></h2><p class="lead">${c.lead}</p>`;
-    c.groups.forEach((g, gi) => {
-      g.items.forEach(it => ITEM[it.id] = {it, g, c});
-      if (g.name) h += `<div class="grp">${T('#EE1877')}${g.name}${g.hint?`<small>· ${g.hint}</small>`:''}</div>`;
-      if (g.type === 'plan') {
-        h += `<div class="plans">` + g.items.map(it => `<button type="button" class="plan" data-id="${it.id}">
-          ${it.tag?`<span class="tg">${it.tag}</span>`:''}<span class="nm">${g.monthly ? 'Plan mensual' : c.kits ? 'Kit de papelería' : 'Plan'}</span>
-          <span class="pr" style="font-size:34px">${it.name}</span>
-          <ul>${it.list.map(l => l.endsWith(':') ? `<li class="hd">${l}</li>` : `<li>${T()}${l}</li>`).join('')}</ul><span class="pad"></span>${CHK}</button>`).join('') + `</div>`;
-      } else if (g.type === 'pack') {
-        h += `<div class="packs">` + g.items.map(it => `<button type="button" class="pack" data-id="${it.id}"><div class="q">${it.q}</div><div class="u">${it.u}</div>${CHK}</button>`).join('') + `</div>`;
-      } else {
-        h += `<div class="rows">` + g.items.map((it, i) => `<div class="row" data-row="${it.id}">${T(GR[i % GR.length])}
-          <div class="tx"><b>${it.label}</b><span>${it.sub||''}</span></div>
-          ${it.unit?`<div class="pp"><small>${it.unit}s</small></div>`:''}
-          ${it.toggle?`<button type="button" class="tog" data-tog="${it.id}">Agregar</button>`:
-          `<div class="step"><button type="button" data-dec="${it.id}" aria-label="Quitar">−</button><output id="q-${it.id}">0</output><button type="button" class="add" data-inc="${it.id}" aria-label="Agregar">+</button></div>`}
-        </div>`).join('') + `</div>`;
-      }
+/* ---------- servicios ---------- */
+const SVC = [['redes','Redes.','Planes mensuales de diseño, contenido y comunidad.','g1'],['branding','Branding.','Identidad completa y diseño gráfico a la carta.','g2'],
+             ['papeleria','Papelería.','Kits y piezas para tus eventos y celebraciones.','g3'],['contenido','Contenido.','Fotos, reels y cobertura de eventos.','g4']];
+document.getElementById('svc').innerHTML = SVC.map(([id, b, s, g]) => `<button class="sv rv" data-go="${id}"><div class="bg ${g}"></div>
+  ${WT('bt')}${WT('ic')}<b>${b}</b><span>${s}</span><i>Cotizar ${T('#fff')}</i></button>`).join('');
+
+/* ---------- cotizador ---------- */
+function renderTabs(){
+  document.getElementById('tabs').innerHTML = TABS.map((t, i) => `<button class="tab${i ? '' : ' on'}" data-tab="${t.id}">
+    <span class="ti" style="background:${TABG[i]}">${WT('')}</span>
+    <span><b>${t.name}</b><small>${t.sub}</small></span><span class="n" id="n-${t.id}">0</span></button>`).join('');
+  document.getElementById('panels').innerHTML = TABS.map((t, ti) => {
+    let h = `<div class="panel${ti ? '' : ' on'}" id="p-${t.id}">`;
+    t.blocks.forEach((b, bi) => {
+      h += `<div class="blkq${b.dark ? ' dark' : ''}"><div class="ph"><div><div class="eb">${b.eb}</div><h3>${b.title} <em>${b.em}</em></h3></div>
+        ${bi === 0 ? `<button class="btn line sm" data-works="${t.work}">${T('#EE1877')} Ver trabajos</button>` : ''}</div><p class="lead">${b.lead}</p>`;
+      b.groups.forEach(g => {
+        g.items.forEach(it => ITEM[it.id] = {it, g, b, t});
+        if (g.name) h += `<div class="grp">${T('#EE1877')}${g.name}${g.hint ? `<small>· ${g.hint}</small>` : ''}</div>`;
+        if (g.type === 'plan') h += `<div class="plans">` + g.items.map(it => `<button type="button" class="plan" data-id="${it.id}">
+            ${it.tag ? `<span class="tg">${it.tag}</span>` : ''}<span class="nm">${g.kind}</span><span class="pr">${it.name}</span>
+            <ul>${it.list.map(l => l.endsWith(':') ? `<li class="hd">${l}</li>` : `<li>${T()}${l}</li>`).join('')}</ul><span class="pad"></span>${CHK}</button>`).join('') + `</div>`;
+        else if (g.type === 'pack') h += `<div class="packs">` + g.items.map(it => `<button type="button" class="pack" data-id="${it.id}"><div class="q">${it.q}</div><div class="u">${it.u}</div>${CHK}</button>`).join('') + `</div>`;
+        else h += `<div class="rows">` + g.items.map((it, i) => `<div class="row" data-row="${it.id}">${T(GR[i % GR.length])}
+            <div class="tx"><b>${it.label}</b><span>${it.sub || ''}</span></div>${it.unit ? `<span class="un">${it.unit}s</span>` : ''}
+            ${it.toggle ? `<button type="button" class="tog" data-tog="${it.id}">Agregar</button>` :
+            `<div class="step"><button type="button" data-dec="${it.id}" aria-label="Quitar">−</button><output id="q-${it.id}">0</output><button type="button" class="add" data-inc="${it.id}" aria-label="Agregar">+</button></div>`}</div>`).join('') + `</div>`;
+      });
+      if (b.note) h += `<p class="note">${T()}${b.note}</p>`;
+      if (b.custom) h += `<div class="custom">${T()}<div><b>¿Tienes otra idea?</b><p>Cuéntanos qué necesitas en los comentarios y lo revisamos juntos. Si se imprime o se pega, lo diseñamos.</p></div></div>`;
+      h += `</div>`;
     });
-    if (c.note) h += `<p class="note">${T()}${c.note}</p>`;
-    if (c.custom) h += `<div class="custom">${T()}<div><b>¿Tienes otra idea?</b><p>Cuéntanos qué necesitas en los comentarios y lo revisamos juntos. Si se imprime o se pega, lo diseñamos.</p></div></div>`;
-    return h + `</section>`;
+    const nx = TABS[ti + 1];
+    h += `<div class="next">${nx ? `<span>¿Algo más? Sigue con <b>${nx.name}</b>.</span><button class="btn sm" data-tab="${nx.id}" data-scroll="1">${nx.name} →</button>`
+          : `<span>¿Listo? Revisa tu selección y envíala por WhatsApp.</span><button class="btn sm" data-review="1">Revisar y enviar</button>`}</div>`;
+    return h + `</div>`;
   }).join('');
 }
 
-let lastAdded = null;
-function set(id, q){ if ((q || 0) > (sel[id] || 0)) lastAdded = id; if (q > 0) sel[id] = q; else delete sel[id]; update();
-  const el = document.querySelector(`[data-id="${id}"],[data-row="${id}"]`); if (el && q > 0) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } }
-function pick(id){
-  const {g} = ITEM[id];
-  if (sel[id]) { set(id, 0); return; }
-  if (!g.multi) g.items.forEach(o => delete sel[o.id]);
-  set(id, 1);
+function showTab(id, scroll){
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  const t = document.querySelector(`.tab[data-tab="${id}"]`); t.parentElement.scrollTo({left: t.offsetLeft - 20, behavior:'smooth'});
+  if (scroll) window.scrollTo({top: document.getElementById('p-' + id).getBoundingClientRect().top + scrollY - 190, behavior:'smooth'});
 }
 
+let lastAdded = null;
+function set(id, q){
+  if ((q || 0) > (sel[id] || 0)) lastAdded = id;
+  if (q > 0) sel[id] = q; else delete sel[id];
+  update();
+  const el = document.querySelector(`[data-id="${id}"],[data-row="${id}"]`);
+  if (el && q > 0) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+}
+function pick(id){ const {g} = ITEM[id]; if (sel[id]) return set(id, 0); if (!g.multi) g.items.forEach(o => delete sel[o.id]); set(id, 1); }
+
 function update(){
-  document.querySelectorAll('[data-id]').forEach(b => { if (ITEM[b.dataset.id]) b.classList.toggle('sel', !!sel[b.dataset.id]); });
-  document.querySelectorAll('[data-row]').forEach(r => {
-    const id = r.dataset.row, q = sel[id] || 0; r.classList.toggle('on', q > 0);
+  document.querySelectorAll('.plan,.pack').forEach(b => b.classList.toggle('sel', !!sel[b.dataset.id]));
+  document.querySelectorAll('[data-row]').forEach(r => { const id = r.dataset.row, q = sel[id] || 0; r.classList.toggle('on', q > 0);
     const o = document.getElementById('q-' + id); if (o) o.textContent = q;
-    const t = r.querySelector('.tog'); if (t) t.textContent = q ? 'Agregado ✓' : 'Agregar';
-  });
-  const lines = [];
+    const t = r.querySelector('.tog'); if (t) t.textContent = q ? 'Agregado ✓' : 'Agregar'; });
+  const lines = [], per = {};
   for (const id of Object.keys(ITEM).filter(k => sel[k])) {
-    const {it, g, c} = ITEM[id], q = sel[id];
-    const name = it.unit ? `${it.label} · ${q} ${it.unit}${q > 1 ? 's' : ''}` : (q > 1 ? q + '× ' : '') + (g.type === 'plan' && !c.kits ? 'Plan ' + it.name : it.label);
-    lines.push({id, name, cat: NAV[c.id], sec: c.eb === 'Mensual' ? 'Redes sociales (plan mensual)' : (c.msg || (c.title + ' ' + c.em).replace(/\.$/, ''))});
+    const {it, b, t} = ITEM[id], q = sel[id];
+    per[t.id] = (per[t.id] || 0) + 1;
+    lines.push({id, sec: b.msg, name: it.unit ? `${it.label} · ${q} ${it.unit}${q > 1 ? 's' : ''}` : (q > 1 ? q + '× ' : '') + it.label});
   }
-  document.getElementById('lines').innerHTML = lines.length ? lines.map(l => `<li${l.id === lastAdded ? ' class="new"' : ''}><span>${l.name}</span><span style="font-weight:500;color:#9AA2C0;font-size:12px">${l.cat}<button type="button" data-del="${l.id}" aria-label="Quitar">×</button></span></li>`).join('')
-    : `<li class="empty">Aún no has elegido nada. Empieza por lo que más necesites.</li>`;
-  const n = lines.length, tc = document.getElementById('tCount'), bt = document.getElementById('barTot');
-  tc.textContent = n; bt.textContent = n + (n === 1 ? ' servicio' : ' servicios');
-  [tc, bt].forEach(e => { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }); lastAdded = null;
+  let sec = '', html = '';
+  lines.forEach(l => { if (l.sec !== sec) { sec = l.sec; html += `<li class="sec">${sec}</li>`; }
+    html += `<li${l.id === lastAdded ? ' class="new"' : ''}><span>${l.name}</span><button type="button" data-del="${l.id}" aria-label="Quitar">×</button></li>`; });
+  document.getElementById('lines').innerHTML = html || `<li class="empty">Aún no has elegido nada. Empieza por la pestaña que más te interese.</li>`;
+  TABS.forEach(t => { const n = document.getElementById('n-' + t.id); n.textContent = per[t.id] || 0; n.classList.toggle('v', !!per[t.id]); });
+  const tc = document.getElementById('tCount'), bt = document.getElementById('barTot');
+  tc.textContent = lines.length; bt.textContent = plural(lines.length);
+  [tc, bt].forEach(e => { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); });
   document.getElementById('send').disabled = !lines.length;
-  window.__state = {lines};
+  lastAdded = null; window.__lines = lines;
 }
 
 function message(f){
-  const {lines} = window.__state;
   let m = `Hola Tryangle 👋 Quiero cotizar:\n`, sec = '';
-  lines.forEach(l => { if (l.sec !== sec) { sec = l.sec; m += `\n*${sec}*\n`; } m += `▸ ${l.name}\n`; });
+  window.__lines.forEach(l => { if (l.sec !== sec) { sec = l.sec; m += `\n*${sec}*\n`; } m += `▸ ${l.name}\n`; });
   m += `\nNombre: ${f.nombre.value.trim()}\nCiudad: ${f.ciudad.value}`;
   if (f.fecha.value) m += `\nFecha: ${f.fecha.value.split('-').reverse().join('/')}`;
   if (f.marca.value.trim()) m += `\nMarca o evento: ${f.marca.value.trim()}`;
@@ -521,56 +672,88 @@ function message(f){
   return m;
 }
 
-render(); update();
-/* ---------- ANIMACIONES ---------- */
-// título palabra por palabra
+/* ---------- trabajos ---------- */
+function renderWorks(){
+  const cats = ['todos', ...Object.keys(CATN)];
+  document.getElementById('flt').innerHTML = cats.map((c, i) => `<button class="${i ? '' : 'on'}" data-flt="${c}">${c === 'todos' ? 'Todos' : CATN[c]}</button>`).join('');
+  document.getElementById('works').innerHTML = TRABAJOS.map((w, i) => `<button class="wk rv" data-cat="${w.cat}" data-wk="${i}">
+    <div class="im"><img loading="lazy" src="${imgs(w)[0]}" alt="${w.title}"></div><span class="ct">${w.n} fotos</span>
+    <div class="cap"><small>${CATN[w.cat]}</small><b>${w.title}</b><span>${w.sub}</span></div></button>`).join('');
+}
+function filterWorks(c){
+  document.querySelectorAll('#flt button').forEach(b => b.classList.toggle('on', b.dataset.flt === c));
+  let n = 0; document.querySelectorAll('.wk').forEach(w => { const s = c === 'todos' || w.dataset.cat === c; w.classList.toggle('hide', !s); n += s; });
+  document.getElementById('soon').style.display = n ? 'none' : 'block';
+}
+document.getElementById('tsc').innerHTML = Array.from({length:6}, (_, i) => `<img class="rv" loading="lazy" src="assets/testimonios/${String(i + 1).padStart(2, '0')}.jpg" alt="Testimonio de cliente">`).join('');
+
+/* lightbox */
+let LB = [], li = 0;
+const lb = document.getElementById('lb');
+function openLB(list, i = 0){ if (!list.length) return; LB = list; li = i; lb.classList.add('on'); document.body.style.overflow = 'hidden'; showLB(); }
+function showLB(){ const s = LB[li], im = document.getElementById('lbI'); im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; im.src = s.src; im.alt = s.title;
+  document.getElementById('lbC').textContent = s.cat; document.getElementById('lbT').textContent = s.title; document.getElementById('lbS').textContent = `${li + 1} / ${LB.length}`; }
+function closeLB(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
+const lbList = ws => ws.flatMap(w => imgs(w).map(src => ({src, title: w.title, cat: CATN[w.cat]})));
+document.getElementById('lbX').onclick = closeLB;
+document.getElementById('lbP').onclick = () => { li = (li - 1 + LB.length) % LB.length; showLB(); };
+document.getElementById('lbN').onclick = () => { li = (li + 1) % LB.length; showLB(); };
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('fr')) closeLB(); });
+document.addEventListener('keydown', e => { if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowRight') document.getElementById('lbN').click(); if (e.key === 'ArrowLeft') document.getElementById('lbP').click(); });
+let tx0 = null; lb.addEventListener('touchstart', e => tx0 = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e => { if (tx0 == null) return; const d = e.changedTouches[0].clientX - tx0; if (Math.abs(d) > 50) document.getElementById(d < 0 ? 'lbN' : 'lbP').click(); tx0 = null; });
+
+/* ---------- arranque ---------- */
+renderTabs(); renderWorks(); update();
+const aside = document.getElementById('aside'), shade = document.getElementById('shade');
+const toggle = o => { aside.classList.toggle('open', o); shade.classList.toggle('open', o); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.inc) set(d.inc, (sel[d.inc] || 0) + 1);
+  else if (d.dec) set(d.dec, (sel[d.dec] || 0) - 1);
+  else if (d.tog) set(d.tog, sel[d.tog] ? 0 : 1);
+  else if (d.del) set(d.del, 0);
+  else if (d.id && ITEM[d.id]) pick(d.id);
+  else if (d.tab) showTab(d.tab, d.scroll);
+  else if (d.go) { showTab(d.go); document.getElementById('cotiza').scrollIntoView({behavior:'smooth'}); }
+  else if (d.works) { const ws = TRABAJOS.filter(w => w.cat === d.works); ws.length ? openLB(lbList(ws)) : window.open('https://instagram.com/tryangleagency', '_blank'); }
+  else if (d.wk) openLB(lbList([TRABAJOS[+d.wk]]));
+  else if (d.flt) filterWorks(d.flt);
+  else if (d.review) { if (matchMedia('(max-width:1020px)').matches) toggle(true); else document.getElementById('form').nombre.focus(); }
+});
+document.getElementById('open').onclick = () => toggle(true);
+document.getElementById('close').onclick = () => toggle(false);
+shade.onclick = () => toggle(false);
+document.getElementById('form').addEventListener('submit', e => { e.preventDefault();
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message(e.target))}`, '_blank'); });
+
+/* ---------- animaciones ---------- */
 (() => { const h = document.getElementById('h1'); let i = 0;
   const wrap = n => n.textContent.split(/(\s+)/).map(w => w.trim() ? `<span class="w rise" style="animation-delay:${.15 + (i++) * .07}s">${w}</span>` : w).join('');
   h.innerHTML = [...h.childNodes].map(n => n.nodeType === 3 ? wrap(n) : `<em>${wrap(n)}</em>`).join(''); })();
-// cinta de servicios
-(() => { const t = ['Branding','Redes sociales','Fotos','Reels','Diseño a la carta','Kits','Papelería personalizada'];
-  const one = t.map((x, i) => (i % 2 ? `<em>${x}</em>` : x) + T('#fff')).join('');
-  document.getElementById('marq').innerHTML = one + one; })();
-// demo en el hero: un "dedo" va eligiendo tarjetas
-(() => { const d1 = document.getElementById('d1'), d2 = document.getElementById('d2'), tot = document.getElementById('dTot'), tap = document.getElementById('tap'), st = tap.parentElement;
+(() => { const CK = `<span class="ck2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`;
+  const g = (c, id) => GT(id, 'g ' + c);
+  document.getElementById('stage').innerHTML = g('glowt','gA') + g('big','gA') + g('s1','gB') + g('s2','gC') + g('s3','gD') + g('s4','gB') +
+    `<div class="gc c1 rise" style="animation-delay:.5s" id="d1"><small>Branding</small><b>Plan Avanzado</b><div class="d">Logos, paleta, tipografías,<br>historias y manual de marca</div>${CK}</div>
+     <div class="gc c2 rise" style="animation-delay:.7s" id="d2"><small>Papelería</small><b>Kit Celebración</b><ul><li>${T()}Invitaciones</li><li>${T()}Papelería de mesa</li><li>${T()}Stickers y tags</li></ul>${CK}</div>
+     <div class="gc c3 rise" style="animation-delay:.9s"><small>Tu selección</small><div class="v" id="dTot">0 servicios</div><br><span class="wp">Enviar por WhatsApp</span></div>
+     <span class="tap" id="tap" style="left:60%;top:70%"></span>`;
+  const d1 = document.getElementById('d1'), d2 = document.getElementById('d2'), tot = document.getElementById('dTot'), tap = document.getElementById('tap'), st = tap.parentElement;
   const seq = [[d1, true], [d2, true], [d1, false], [d2, false]]; let i = 0;
   const go = () => { const [el, on] = seq[i++ % seq.length]; const r = el.getBoundingClientRect(), p = st.getBoundingClientRect();
     tap.style.left = (r.left - p.left + r.width - 40) + 'px'; tap.style.top = (r.top - p.top + 22) + 'px';
     setTimeout(() => { tap.classList.remove('press'); void tap.offsetWidth; tap.classList.add('press'); el.classList.toggle('on', on);
-      const n = d1.classList.contains('on') + d2.classList.contains('on'); tot.textContent = n + (n === 1 ? ' servicio' : ' servicios'); tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump'); }, 950); };
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(go, 1400); setInterval(go, 2600); } else { d1.classList.add('on'); tot.textContent = '1 servicio'; } })();
-// aparición al bajar
+      tot.textContent = plural(d1.classList.contains('on') + d2.classList.contains('on')); tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump'); }, 950); };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(go, 1400); setInterval(go, 2600); } else { d1.classList.add('on'); tot.textContent = plural(1); } })();
+(() => { const t = ['Branding','Redes sociales','Papelería personalizada','Fotos','Reels','Diseño a la carta','Kits para eventos'];
+  const one = t.map((x, i) => (i % 2 ? `<em>${x}</em>` : x) + T('#fff')).join(''); document.getElementById('marq').innerHTML = one + one; })();
+const head = document.getElementById('head'), bar = document.getElementById('bar'), hero = document.getElementById('inicio');
+const onScroll = () => { head.classList.toggle('solid', scrollY > hero.offsetHeight - 90); bar.classList.toggle('show', scrollY > hero.offsetHeight * .6); };
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
 const rvo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvo.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.how div, .cat .eb, .cat h2, .cat .lead, .plan, .pack, .rows, .grp, .custom, footer h4').forEach((el, i) => {
-  el.classList.add('rv'); el.style.transitionDelay = ((el.matches('.plan,.pack') ? [...el.parentElement.children].indexOf(el) : 0) * .08) + 's'; rvo.observe(el); });
-
-
-document.addEventListener('click', e => {
-  const b = e.target.closest('button,a'); if (!b) return;
-  if (b.dataset.inc) set(b.dataset.inc, (sel[b.dataset.inc] || 0) + 1);
-  else if (b.dataset.dec) set(b.dataset.dec, (sel[b.dataset.dec] || 0) - 1);
-  else if (b.dataset.tog) set(b.dataset.tog, sel[b.dataset.tog] ? 0 : 1);
-  else if (b.dataset.del) set(b.dataset.del, 0);
-  else if (b.classList.contains('plan') || b.classList.contains('pack')) pick(b.dataset.id);
-});
-const aside = document.getElementById('aside'), shade = document.getElementById('shade');
-const toggle = o => { aside.classList.toggle('open', o); shade.classList.toggle('open', o); };
-document.getElementById('open').onclick = () => toggle(true);
-document.getElementById('close').onclick = () => toggle(false);
-shade.onclick = () => toggle(false);
-document.getElementById('form').addEventListener('submit', e => {
-  e.preventDefault();
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message(e.target))}`, '_blank');
-});
-// resalta la categoría visible en la barra
-const links = [...document.querySelectorAll('#nav a')];
-const navBox = document.getElementById('nav');
-const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return;
-  links.forEach(a => a.classList.toggle('on', a.dataset.id === en.target.id));
-  const a = links.find(a => a.dataset.id === en.target.id);
-  if (a) navBox.scrollTo({left: a.offsetLeft - navBox.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth'});
-}), {rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('section.cat').forEach(s => io.observe(s));
+document.querySelectorAll('.rv').forEach(el => { if (el.matches('.sv,.wk,.tsc img')) el.style.transitionDelay = ([...el.parentElement.children].indexOf(el) % 4) * .09 + 's'; rvo.observe(el); });
 </script>
 </body>
 </html>
