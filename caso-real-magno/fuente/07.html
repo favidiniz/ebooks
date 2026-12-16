@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+@font-face{font-family:ApexF;src:url(fonts/ApexNew-Book.otf)}
+@font-face{font-family:BitecF;src:url(fonts/Bitec-Sans.ttf)}
+.s.mg{background:linear-gradient(180deg,#F4F5F7,#E3E4E8)}
+.plate{position:absolute;left:64px;top:400px;width:952px;height:760px;border-radius:30px;overflow:hidden;
+  background:
+   repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.035) 1px 2px,rgba(255,255,255,0) 2px 3px),
+   linear-gradient(160deg,#eceef0 0%,#d6d8dc 40%,#e4e6e9 62%,#c9ccd1 100%);
+  box-shadow:0 40px 70px -35px rgba(20,22,28,.55),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(0,0,0,.12)}
+.sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);mix-blend-mode:soft-light}
+canvas#sp{position:absolute;inset:0;width:1080px;height:1350px;z-index:7}
+svg#ty{position:absolute;inset:0;width:1080px;height:1350px;z-index:6}
+.spec{position:absolute;z-index:6;width:420px}
+.spec .lbl{color:#3b3d42}
+.alpha{display:block;overflow:visible;margin-top:18px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 -1px 0 rgba(0,0,0,.2));font-size:27px;line-height:1.35;color:#55585f;text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.18);letter-spacing:.04em}
+.alpha.a{font-family:ApexF}.alpha.b{font-family:BitecF;font-size:25px}
+.scan{position:absolute;left:64px;width:952px;height:2px;background:#bfe0ff;box-shadow:0 0 14px 3px rgba(0,122,255,.6);z-index:8}
+</style></head><body><div class="s light mg">
+<div class="abs" style="left:96px;top:190px;z-index:6"><div class="k2" id="k">Tipografía</div>
+ <div class="t2" style="margin-top:22px;font-size:72px;white-space:nowrap"><span class="mask"><span class="w" id="t1">Letras con</span></span> <span class="mask"><span class="w" id="t2"><b>precisión.</b></span></span></div></div>
+<div class="plate" id="plate"><div class="sheen" id="sheen"></div></div>
+<svg id="ty"><defs>
+ <filter id="etch" x="-5%" y="-5%" width="110%" height="110%">
+  <feOffset in="SourceAlpha" dy="5" result="o"/><feGaussianBlur in="o" stdDeviation="3" result="b"/>
+  <feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="1" k3="-1" result="inner"/>
+  <feFlood flood-color="#000" flood-opacity=".55"/><feComposite in2="inner" operator="in" result="sh"/>
+  <feOffset in="SourceAlpha" dy="-2" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="arithmetic" k2="1" k3="-1" result="hi0"/>
+  <feFlood flood-color="#fff" flood-opacity=".7"/><feComposite in2="hi0" operator="in" result="hi"/>
+  <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/><feMergeNode in="hi"/></feMerge></filter>
+ <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7077"/><stop offset="1" stop-color="#8d9097"/></linearGradient>
+</defs><g id="ga"></g><g id="gb"></g><circle id="head" r="6" fill="#fff"/></svg>
+<canvas id="sp" width="1080" height="1350"></canvas>
+<div class="spec" id="sa" style="left:120px;top:850px"><div class="lbl">Apex · Regular</div><svg class="alpha" width="420" height="120" id="aa"></svg></div>
+<div class="spec" id="sb" style="left:575px;top:850px"><div class="lbl">Bitec</div><svg class="alpha" width="420" height="120" id="ab"></svg></div>
+<div class="scan" id="scan"></div>
+</div>
+<script src="data.js"></script><script src="typo.js"></script><script src="lib.js"></script>
+<script>
+chrome(7,10,{light:true});
+const S=.66,BASE=760;
+const G={a:{d:TYPO.apex,x:120,t:[.7,2.0],f:[1.85,2.35]},b:{d:TYPO.bitec,x:575,t:[2.0,3.3],f:[3.15,3.65]}};
+for(const [k,g] of Object.entries(G)){const host=$('g'+k);host.setAttribute('transform',`translate(${g.x},${BASE}) scale(${S})`);
+  host.innerHTML=`<path class="fill" d="${g.d.subs.join(' ')}" fill="url(#eg)" fill-rule="nonzero" filter="url(#etch)" opacity="0"/>`+
+   g.d.subs.map(s=>`<path class="cut" d="${s}" fill="none" stroke="#2a2c31" stroke-width="${2.2/S}"/>`).join('');
+  g.cuts=[...host.querySelectorAll('.cut')].map(p=>({p,n:p.getTotalLength()}));g.total=g.cuts.reduce((a,c)=>a+c.n,0);g.fill=host.querySelector('.fill');}
+// posición del láser en un instante dado (recorre los contornos en orden)
+function laserAt(g,t){const q=cl((t-g.t[0])/(g.t[1]-g.t[0]));let L0=q*g.total;
+  for(const c of g.cuts){if(L0<=c.n){const pt=c.p.getPointAtLength(L0);return [g.x+pt.x*S,BASE+pt.y*S];}L0-=c.n;}
+  const c=g.cuts[g.cuts.length-1],pt=c.p.getPointAtLength(c.n);return [g.x+pt.x*S,BASE+pt.y*S];}
+const ctx=$('sp').getContext('2d');
+[['aa','apex'],['ab','bitec']].forEach(([id,k])=>{$(id).innerHTML=`<g transform="translate(0,26) scale(${k=="bitec"?.86:1})" fill="#5a5d64">${TYPO[k].alpha.map(d=>`<path d="${d}"/>`).join('')}</g>`;});
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+window.scene=t=>{
+  $('k').style.opacity=P(t,.1,.5);
+  [['t1',.25],['t2',.42]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*130}%)`;});
+  const pp=P(t,.1,.7,'o5');$('plate').style.opacity=pp;$('plate').style.transform=`translateY(${(1-pp)*40}px)`;
+  $('sheen').style.transform=`translateX(${L(-60,60,P(t,0,6.5,'lin'))}%)`;
+  ctx.clearRect(0,0,1080,1350);let headOn=null;
+  for(const g of Object.values(G)){
+    const q=cl((t-g.t[0])/(g.t[1]-g.t[0]));let rem=q*g.total;
+    g.cuts.forEach(c=>{const d=Math.min(c.n,Math.max(0,rem));rem-=c.n;c.p.style.strokeDasharray=c.n;c.p.style.strokeDashoffset=c.n-d;c.p.style.opacity=1-P(t,g.f[0],g.f[1])*.85;});
+    g.fill.setAttribute('opacity',P(t,g.f[0],g.f[1],'io'));
+    if(t>g.t[0]&&t<g.t[1])headOn=laserAt(g,t);
+    // chispas: nacen en la punta del láser y caen con gravedad
+    for(let i=0;i<70;i++){const te=g.t[0]+(g.t[1]-g.t[0])*rnd(i+g.x);const age=t-te;if(age<0||age>.45)continue;
+      const [hx,hy]=laserAt(g,te);const a=rnd(i*3.1)*Math.PI*2,v=120+rnd(i*7.7)*380;
+      const x=hx+Math.cos(a)*v*age,y=hy+Math.sin(a)*v*age-60*age+900*age*age;const lw=1-age/.45;
+      ctx.strokeStyle=`rgba(${200+55*lw|0},${225+30*lw|0},255,${lw})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-Math.cos(a)*v*.018,y-(Math.sin(a)*v-120+1800*age)*.018);ctx.stroke();}
+  }
+  const h=$('head');if(headOn){h.setAttribute('cx',headOn[0]);h.setAttribute('cy',headOn[1]);h.style.opacity=1;
+    h.style.filter='drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px #007AFF) drop-shadow(0 0 30px #007AFF)';}else h.style.opacity=0;
+  // grabado ráster de los alfabetos: una línea de luz barre de arriba abajo
+  const r=P(t,3.6,4.7,'io');const y0=850,y1=1080;const ys=L(y0,y1,r);
+  ['sa','sb'].forEach(id=>{$(id).style.clipPath=`inset(0 0 ${100-r*100}% 0)`;});
+  $('scan').style.top=ys+'px';$('scan').style.opacity=r>0&&r<1?1:0;
+};
+window.READY_OK=true;seek(+(location.hash.slice(1)||6.5));
+</script></body></html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+<style>
+.s.mg{background:radial-gradient(80% 55% at 50% 52%,#FFFFFF 0%,#EEF0F3 55%,#DFE1E5 100%)}
+.flo{position:absolute;left:50%;top:1010px;width:760px;height:70px;margin-left:-380px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,22,28,.28),transparent);filter:blur(10px)}
+svg.co{position:absolute;inset:0;width:1080px;height:1350px;overflow:visible;z-index:5}
+.co path{fill:none;stroke:#16171A;stroke-width:1.6}
+.co circle{fill:#fff;stroke:#16171A;stroke-width:2}
+.co circle.az{stroke:#007AFF;fill:#007AFF}
+.tag{position:absolute;z-index:6;width:330px}
+.tag .lbl{color:#16171A;margin-bottom:8px}
+.tag .lbl i{font-style:normal;color:#007AFF}
+.tag .cap{font-size:25px;line-height:1.28;color:#4a4b50}
+</style></head><body><div class="s light mg">
+<div class="flo" id="flo"></div>
+<canvas class="gl" id="gl"></canvas>
+<svg class="co" id="co"><path id="l1"/><path id="l2"/><circle id="d1" r="7" class="az"/><circle id="d2" r="7"/></svg>
+<div class="abs" style="left:96px;top:190px;z-index:6"><div class="k2" id="k">Anatomía del isotipo</div>
+ <div class="t2" style="margin-top:22px;font-size:76px"><span class="mask"><span class="w" id="t1">Una letra</span></span><br><span class="mask"><span class="w" id="t2"><b>+ un MagSafe.</b></span></span></div></div>
+<div class="tag" id="g1" style="left:650px;top:1040px"><div class="lbl"><i>●</i>&nbsp; La O</div><div class="cap">Es un MagSafe: el cargador magnético que se pega solo.</div></div>
+<div class="tag" id="g2" style="left:96px;top:1040px"><div class="lbl">La M</div><div class="cap">Cuatro piezas que se acoplan alrededor del cargador.</div></div>
+</div>
+<script src="data.js"></script><script src="lib.js"></script>
+<script type="module">
+import {THREE,makeRenderer,studioEnv,buildIso,MAT,makeAccum} from './m3d.js';
+chrome(4,10,{light:true});
+const r=makeRenderer($('gl'),{exposure:1.0});const sc=new THREE.Scene();
+sc.environment=studioEnv(r,{tint:0x8a8d94,front:1.6,frontTint:[1,1,1],key:1.2});
+const cam=new THREE.PerspectiveCamera(24,1080/1350,.1,60);cam.position.set(0,0,6.0);
+const g=MAT.grafito();g.color.set(0x5a5d64);g.roughness=.3;g.envMapIntensity=1.6;
+const {group,parts}=buildIso({matBars:g,matRing:MAT.plata(),ringDepth:110});
+const rig=new THREE.Group();rig.add(group);sc.add(rig);
+const ex={legL:[-.22,-.05,-.30],legR:[.22,-.05,-.30],barL:[-.15,.17,-.12],barR:[.15,.17,-.12],ring:[0,-.06,.38]};
+const tmp=new THREE.Vector3();
+function scr(obj,off=[0,0,0]){obj.updateWorldMatrix(true,false);tmp.set(...off).applyMatrix4(obj.matrixWorld).project(cam);return [(tmp.x+1)/2*1080,(1-tmp.y)/2*1350];}
+function apply(t){
+  const a=P(t,0,.9,'o3');
+  const e=P(t,1.0,2.3,'io');
+  for(const [n,o] of Object.entries(ex)){const p=parts[n],h=p.userData.home;const st=n==='ring'?0:(n.startsWith('leg')?.08:.0);
+    const q=P(t,1.0+st,2.3+st,'io');const fl=Math.sin(t*1.6+(n.length))*.012*P(t,2.3,3);
+    p.position.set(h.x+o[0]*q,h.y+o[1]*q+fl,h.z+o[2]*q);}
+  parts.ring.rotation.z=-P(t,1.0,2.6,'io')*Math.PI*.5;
+  rig.rotation.set(L(0,-.14,e)+Math.sin(t*.7)*.01,L(0,.30,e)+(t>2.3?(t-2.3)*.02:0),0);
+  rig.position.set(L(0,-.075,e),L(-1.05,-.06,a),0);
+  rig.scale.setScalar(L(.92,1,a));
+}
+const render=makeAccum(r);
+window.scene=t=>{
+  render(sc,cam,t,(t>.05&&t<.9)||(t>1.0&&t<2.4)?8:1,1/30*.8,apply);
+  $('flo').style.opacity=P(t,.2,.9)*L(1,.75,P(t,1,2.3));
+  $('k').style.opacity=P(t,.2,.6);
+  [['t1',.35],['t2',.55]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*130}%)`;});
+  // líneas guía desde las piezas hasta sus etiquetas
+  const [x1,y1]=scr(parts.ring,[.0,-.205,.05]);const [x2,y2]=scr(parts.legL,[-.02,-.28,0]);
+  const d1=P(t,2.4,3.0,'io'),d2=P(t,2.6,3.2,'io');
+  const p1=`M${x1},${y1} L${x1},1010 L700,1010`,p2=`M${x2},${y2} L${x2},1010 L230,1010`;
+  for(const [id,d,p,dt,x,y] of [['l1',d1,p1,'d1',x1,y1],['l2',d2,p2,'d2',x2,y2]]){const el=$(id);el.setAttribute('d',p);const n=el.getTotalLength();
+    el.style.strokeDasharray=n;el.style.strokeDashoffset=n*(1-d);el.style.opacity=d>0?1:0;
+    $(dt).setAttribute('cx',x);$(dt).setAttribute('cy',y);$(dt).style.transformOrigin=`${x}px ${y}px`;$(dt).style.transform=`scale(${P(t,id==='l1'?2.35:2.55,id==='l1'?2.65:2.85,'back')})`;}
+  [['g1',2.9],['g2',3.1]].forEach(([id,a])=>{const p=P(t,a,a+.6,'o5');$(id).style.opacity=p;$(id).style.transform=`translateY(${(1-p)*20}px)`;});
+};
+window.READY_OK=true;seek(+(location.hash.slice(1)||7));
+</script></body></html>

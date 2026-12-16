@@ -23,7 +23,7 @@ def word_svg(k='#000',tag=True,pad=0):
 def stacked_svg(k='#000',ring='#8E8E93'):
     # from original: iso width 719 @ x285,y177 ; word width 990 @ x142,y835
     si=719/(ISO[2]-ISO[0]); sw=990/(WRD[2]-WRD[0])
-    gi=f'<g transform="translate({285-ISO[0]*si:.2f},{177-ISO[1]*si:.2f}) scale({si:.5f})">{iso_g(k,ring)}</g>'
+    gi=f'<g transform="translate({637-(ISO[0]+ISO[2])/2*si:.2f},{177-ISO[1]*si:.2f}) scale({si:.5f})">{iso_g(k,ring)}</g>'
     gw=f'<g transform="translate({142-WRD[0]*sw:.2f},{835-WRD[1]*sw:.2f}) scale({sw:.5f})">{word_g(k)}</g>'
     return wrap(gi+gw,'142 177 990 '+f'{835+(WRD[3]-WRD[1])*sw-177:.1f}')
 def horiz_svg(k='#000',ring='#8E8E93'):

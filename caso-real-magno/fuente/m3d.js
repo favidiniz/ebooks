@@ -53,7 +53,7 @@ export function buildIso({depth=60,bevel=10,matBars=MAT.grafito(),matRing=MAT.pl
   const group=new THREE.Group();const parts={};
   const mk=(name,shapes,dep,mat)=>{
     const g=new THREE.ExtrudeGeometry(shapes,{depth:dep,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel*.8,bevelSegments:6,curveSegments:96});
-    g.translate(-cx,-cy,-dep/2);g.scale(S,-S,S);g.computeBoundingBox();const c=new THREE.Vector3();g.boundingBox.getCenter(c);g.translate(-c.x,-c.y,-c.z);
+    g.translate(-cx,-cy,-dep/2);g.scale(S,-S,-S);g.computeBoundingBox();const c=new THREE.Vector3();g.boundingBox.getCenter(c);g.translate(-c.x,-c.y,-c.z);
     g.computeVertexNormals();
     // UV planos para el cepillado
     const pos=g.attributes.position,uv=g.attributes.uv,nr=g.attributes.normal;

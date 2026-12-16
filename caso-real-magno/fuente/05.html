@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.s.mg{background:linear-gradient(180deg,#F6F7F8,#E6E7EA)}
+.tile{position:absolute;border-radius:28px;overflow:hidden}
+.tile.w{background:#FFFFFF;box-shadow:0 30px 60px -30px rgba(20,22,28,.35),0 0 0 1px rgba(20,22,28,.06)}
+.tile.d{background:linear-gradient(160deg,#2a2c31,#121316);box-shadow:0 30px 60px -28px rgba(20,22,28,.55)}
+.tile .lbl{position:absolute;left:26px;bottom:22px;font-size:13px}
+.tile.d .lbl{color:#9a9aa0}
+svg.st{position:absolute;inset:0;width:1080px;height:1350px;overflow:visible;z-index:4}
+</style></head><body><div class="s light mg">
+<div class="abs" style="left:96px;top:190px;z-index:6"><div class="k2" id="k">Versiones del logo</div>
+ <div class="t2" style="margin-top:22px;font-size:72px;white-space:nowrap"><span class="mask"><span class="w" id="t1">Cuatro formas,</span></span><br><span class="mask"><span class="w" id="t2"><b>una sola marca.</b></span></span></div></div>
+<div class="tile w" id="A"><span class="lbl">Logotipo</span></div>
+<div class="tile d" id="B"><span class="lbl">Variación horizontal</span></div>
+<div class="tile d" id="C"><span class="lbl">Isotipo</span></div>
+<div class="tile w" id="Dt"><span class="lbl">Solo letras</span></div>
+<svg class="st" id="st"></svg>
+</div>
+<script src="data.js"></script><script src="lib.js"></script>
+<script>
+chrome(5,10,{light:true});
+const D=MAGNO,ISO=D.ISO,WRD=D.WRD;
+const isoInner=(k,r)=>['barL','barR','legL','legR'].map(n=>`<path d="${D[n]}" fill="${k}"/>`).join('')+`<circle cx="${D.C[0]}" cy="${D.C[1]}" r="${(D.RO+D.RI)/2}" fill="none" stroke="${r}" stroke-width="${D.RO-D.RI}"/>`;
+const wordInner=(k,tag=true)=>'MAGNO'.split('').map(c=>`<path d="${D.letters[c]}" fill="${k}"/>`).join('')+(tag?`<path d="${D.tag}" fill="${k}"/>`:'');
+// lockups (coordenadas del archivo original) → {iso:{x,y,s}, word:{x,y,s}, box:[x0,y0,x1,y1]}
+const sih=376/934,swh=759/1606,siv=719/934,swv=990/1606;
+const LK={
+ iso:{iso:{x:-155,y:-226,s:1},word:null,box:[0,0,934,781]},
+ H:{iso:{x:59-155*sih,y:440-226*sih,s:sih},word:{x:488-92*swh,y:547-248*swh,s:swh},box:[59,440,1247,754]},
+ V:{iso:{x:637-622*siv,y:177-226*siv,s:siv},word:{x:142-92*swv,y:835-248*swv,s:swv},box:[142,177,1132,1105]},
+};
+function place(lk,cx,cy,w){const b=lk.box,S=w/(b[2]-b[0]),ox=cx-S*(b[0]+b[2])/2,oy=cy-S*(b[1]+b[3])/2;
+  const f=e=>e?{x:ox+S*e.x,y:oy+S*e.y,s:S*e.s}:null;return {iso:f(lk.iso),word:f(lk.word)};}
+const mix=(a,b,p)=>({x:L(a.x,b.x,p),y:L(a.y,b.y,p),s:L(a.s,b.s,p)});
+const tr=e=>`translate(${e.x},${e.y}) scale(${e.s})`;
+// fichas
+const TL={A:[96,450,430,330],B:[554,450,430,330],C:[96,808,430,330],Dt:[554,808,430,330]};
+for(const [id,[x,y,w,h]] of Object.entries(TL))Object.assign($(id).style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+$('st').innerHTML=`<g id="gi">${isoInner('#16171A','#8E8E93')}</g><g id="gw">${wordInner('#16171A')}</g>
+ <g id="tB">${''}</g><g id="tC"></g><g id="tD"></g>`;
+// contenido de B, C, D (en sus fichas)
+const ctr=id=>{const [x,y,w,h]=TL[id];return [x+w/2,y+h/2-14];};
+let pB=place(LK.H,...ctr('B'),340),pC=place(LK.iso,...ctr('C'),190),pD=[ctr('Dt'),300];
+$('tB').innerHTML=`<g transform="${tr(pB.iso)}">${isoInner('#fff','#8E8E93')}</g><g transform="${tr(pB.word)}">${wordInner('#fff')}</g>`;
+$('tC').innerHTML=`<g transform="${tr(pC.iso)}">${isoInner('#fff','#8E8E93')}</g>`;
+{const [[cx,cy],w]=pD,S=w/1606;$('tD').innerHTML=`<g transform="translate(${cx-S*(92+1698)/2},${cy-S*(248+686)/2}) scale(${S})">${wordInner('#16171A')}</g>`;}
+const S0=place(LK.iso,540,770,400),S1=place(LK.H,540,770,800),S2=place(LK.V,540,790,430),S3=place(LK.V,...ctr('A'),232);
+const tiles=[['A',2.75,[0,-60]],['B',2.85,[120,0]],['C',2.95,[-120,0]],['Dt',3.05,[0,90]]];
+window.scene=t=>{
+  $('k').style.opacity=P(t,.1,.5);
+  [['t1',.25],['t2',.45]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*130}%)`;});
+  // reacomodo magnético: isotipo → horizontal → vertical → ficha
+  const a=P(t,.9,1.5,'snap'),b=P(t,1.75,2.35,'snap'),c=P(t,2.75,3.35,'snap');
+  let gi=mix(mix(mix(S0.iso,S1.iso,a),S2.iso,b),S3.iso,c);
+  let gw=mix(mix(S1.word,S2.word,b),S3.word,c);
+  const enterW=P(t,.95,1.45,'o5');
+  gw={x:gw.x-(1-enterW)*120,y:gw.y,s:gw.s};
+  $('gi').setAttribute('transform',tr(gi));$('gw').setAttribute('transform',tr(gw));
+  $('gw').style.opacity=enterW;
+  $('gi').style.opacity=P(t,.05,.4);
+  tiles.forEach(([id,a0,[dx,dy]])=>{const p=P(t,a0,a0+.55,'snap');const el=$(id);el.style.opacity=cl((t-a0)*5);
+    el.style.transform=`translate(${dx*(1-p)}px,${dy*(1-p)}px) scale(${L(.92,1,cl(p))})`;});
+  [['tB',3.05],['tC',3.15],['tD',3.25]].forEach(([id,a0])=>{const p=P(t,a0,a0+.5,'o3');$(id).style.opacity=p;});
+  [...document.querySelectorAll('.tile .lbl')].forEach((l,i)=>l.style.opacity=P(t,3.4+i*.08,3.8+i*.08));
+};
+window.READY_OK=true;seek(+(location.hash.slice(1)||6));
+</script></body></html>

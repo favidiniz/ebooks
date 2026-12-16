@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.s.mg{background:radial-gradient(70% 50% at 50% 42%,#FFFFFF 0%,#F4F5F7 60%,#E9EAED 100%)}
+#lg{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.pct{position:absolute;font-family:Barlow;font-weight:300;font-size:64px;color:#16171A;letter-spacing:-.02em;text-align:center;width:300px;margin-left:-150px}
+.pct small{font-size:.45em;color:#8E8E93;margin-left:2px}
+.bot{position:absolute;left:0;right:0;top:1112px;text-align:center}
+.bot .cap{font-size:30px;color:#16171A}
+.bot .cap b{color:#007AFF;font-weight:600}
+</style></head><body><div class="s light mg">
+<div class="abs" style="left:0;right:0;top:205px;text-align:center"><div class="k2" id="k">El logo</div></div>
+<svg id="lg" viewBox="0 0 1080 1350"></svg>
+<div class="pct" id="pct">0<small>%</small></div>
+<div class="bot"><div class="cap" id="cap">Carga completa: <b>100 %</b> MAGNO.</div></div>
+</div>
+<script src="data.js"></script><script src="lib.js"></script>
+<script>
+chrome(3,10,{light:true});
+const D=MAGNO,ISO=D.ISO,WRD=D.WRD;
+// composición vertical (igual que el logotipo oficial), escalada a 760 px de ancho
+const K=760/990,ox=540-637*K,oy=300-177*K;
+const si=719/(ISO[2]-ISO[0]),sw=990/(WRD[2]-WRD[0]);
+const itx=637-(ISO[0]+ISO[2])/2*si,ity=177-ISO[1]*si,wtx=142-WRD[0]*sw,wty=835-WRD[1]*sw;
+const toS=(x,y)=>[ox+K*(itx+si*x),oy+K*(ity+si*y)];
+const [rcx,rcy]=toS(D.C[0],D.C[1]);const sc=K*si;
+const ringR=(D.RO+D.RI)/2*sc,ringW=(D.RO-D.RI)*sc;
+const svg=$('lg');
+svg.innerHTML=`
+<g transform="translate(${ox},${oy}) scale(${K})">
+ <g transform="translate(${itx},${ity}) scale(${si})">
+  ${['barL','barR','legL','legR'].map(n=>`<path id="${n}" d="${D[n]}" fill="#16171A"/>`).join('')}
+ </g>
+ <g id="word" transform="translate(${wtx},${wty}) scale(${sw})">
+  ${'MAGNO'.split('').map(k=>`<path id="W${k}" d="${D.letters[k]}" fill="#16171A"/>`).join('')}
+  <path id="tag" d="${D.tag}" fill="#16171A"/>
+ </g>
+</g>
+<circle id="hole" cx="${rcx}" cy="${rcy}" r="${ringR+ringW/2+18*sc}" fill="#FAFAFB"/>
+<circle id="track" cx="${rcx}" cy="${rcy}" r="${ringR}" fill="none" stroke="#E3E4E8" stroke-width="10"/>
+<circle id="arc" cx="${rcx}" cy="${rcy}" r="${ringR}" fill="none" stroke="#007AFF" stroke-width="10" stroke-linecap="round" transform="rotate(-90 ${rcx} ${rcy})"/>
+<circle id="head" cx="${rcx}" cy="${rcy-ringR}" r="7" fill="#fff" />
+<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+ <clipPath id="wclip"><rect id="wcr" x="0" y="0" width="0" height="1350"/></clipPath></defs>
+<circle id="flash" cx="${rcx}" cy="${rcy}" r="${ringR}" fill="none" stroke="#7fb8ff" stroke-width="6" opacity="0"/>
+<rect id="laser" x="0" y="0" width="3" height="10" fill="#007AFF"/>`;
+const pct=$('pct');pct.style.left=rcx+'px';pct.style.top=(rcy-44)+'px';
+const circ=2*Math.PI*ringR;const arc=$('arc');arc.setAttribute('stroke-dasharray',circ);
+$('word').setAttribute('clip-path','url(#wclip)');
+// centroides de las piezas en coords de pantalla
+const cen={};['barL','barR','legL','legR'].forEach(n=>{const b=$(n).getBBox();cen[n]=toS(b.x+b.width/2,b.y+b.height/2);});
+const wb=(()=>{const [x0,y0]=[ox+K*(wtx+sw*WRD[0]),oy+K*(wty+sw*WRD[1])];const [x1,y1]=[ox+K*(wtx+sw*WRD[2]),oy+K*(wty+sw*WRD[3])];return {x0,y0,x1,y1};})();
+window.scene=t=>{
+  $('k').style.opacity=P(t,.2,.7);
+  // 1) carga: el anillo se llena como el indicador de un MagSafe
+  const c=P(t,.35,2.05,'io');arc.setAttribute('stroke-dashoffset',circ*(1-c));
+  const a=-Math.PI/2+c*2*Math.PI;$('head').setAttribute('cx',rcx+ringR*Math.cos(a));$('head').setAttribute('cy',rcy+ringR*Math.sin(a));
+  $('head').style.opacity=c>0&&c<1?1:0;
+  pct.innerHTML=Math.round(c*100)+'<small>%</small>';pct.style.opacity=P(t,.3,.6)*(1-P(t,2.1,2.35));
+  $('track').style.opacity=P(t,.1,.4)*(1-P(t,2.1,2.4));
+  // 2) al 100 %: el arco engorda y se vuelve el anillo gris del logo
+  const m=P(t,2.05,2.45,'o3');
+  arc.setAttribute('stroke-width',L(10,ringW,m));
+  arc.setAttribute('stroke',m<=0?'#007AFF':`rgb(${L(0,142,m)},${L(122,142,m)},${L(255,147,m)})`);
+  arc.setAttribute('stroke-linecap',m>0?'butt':'round');
+  const f=t-2.05;$('flash').setAttribute('r',ringR+Math.max(0,f)*420);$('flash').setAttribute('opacity',f>0&&f<.6?(1-f/.6)*.8:0);
+  // 3) la M sale desde detrás del anillo, como piezas que se acoplan
+  [['legL',2.35],['legR',2.42],['barL',2.55],['barR',2.62]].forEach(([n,a0])=>{
+    const p=P(t,a0,a0+.6,'snap');const [cx,cy]=cen[n];const el=$(n);
+    const dx=(rcx-cx)*(1-p),dy=(rcy-cy)*(1-p);
+    el.style.transformOrigin='center';el.style.transformBox='fill-box';
+    el.style.transform=`translate(${dx/sc}px,${dy/sc}px) scale(${L(.35,1,cl(p))})`;el.style.opacity=t<a0?0:1;});
+  $('hole').style.opacity=1-P(t,2.9,3.3);
+  // 4) el logotipo se graba con una línea de luz de izquierda a derecha
+  const w=P(t,3.05,3.95,'io');const xw=L(wb.x0-10,wb.x1+10,w);
+  $('wcr').setAttribute('x',0);$('wcr').setAttribute('width',(ox+0)+((xw-ox)) );
+  // clip en coords de usuario del grupo: convertir
+  const ux=(xw-ox)/K;$('wcr').setAttribute('width',(ux-wtx)/sw);$('wcr').setAttribute('x',-5000);$('wcr').setAttribute('width',(ux-wtx)/sw+5000);
+  const ls=$('laser');ls.setAttribute('x',xw-1.5);ls.setAttribute('y',wb.y0-14);ls.setAttribute('height',wb.y1-wb.y0+28);ls.style.opacity=w>0&&w<1?1:0;
+  ls.style.filter='drop-shadow(0 0 8px #007AFF)';
+  const pc=P(t,4.1,4.7,'o5');$('cap').style.opacity=pc;$('cap').style.transform=`translateY(${(1-pc)*24}px)`;
+};
+window.READY_OK=true;seek(+(location.hash.slice(1)||6));
+</script></body></html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+<style>
+.s{background:#0d0e10}
+.vig{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 55%,transparent 50%,rgba(0,0,0,.55) 100%);z-index:3;pointer-events:none}
+.txt{position:absolute;left:96px;top:190px;z-index:6;color:#fff}
+.txt .k2{color:#9a9aa0}
+.txt .t2{color:#fff;margin-top:22px;font-size:72px;white-space:nowrap}
+.cap8{position:absolute;left:96px;right:96px;top:1120px;z-index:6;color:#c9cad0;font-size:27px;line-height:1.35}
+.cap8 b{color:#fff;font-weight:600}
+.rnd{position:absolute;right:96px;top:1200px;z-index:6;font-family:Mont;font-weight:600;font-size:13px;letter-spacing:.24em;color:#77787e;text-transform:uppercase}
+</style></head><body><div class="s">
+<canvas class="gl" id="gl"></canvas><div class="vig"></div>
+<div class="txt"><div class="k2" id="k">Señalética</div>
+ <div class="t2"><span class="mask"><span class="w" id="t1">La fachada,</span></span> <span class="mask"><span class="w" id="t2"><b>encendida.</b></span></span></div></div>
+<div class="cap8" id="cap">Letras en acero con luz por detrás y la <b>O convertida en un MagSafe</b> con su cable.</div>
+<div class="rnd" id="rnd">Render de presentación</div>
+</div>
+<script src="data.js"></script><script src="lib.js"></script>
+<script type="module">
+import {THREE,makeRenderer,studioEnv,MAT,makeAccum} from './m3d.js';
+import {SVGLoader} from './vendor/three/addons/SVGLoader.js';
+chrome(8,10);
+const D=MAGNO;
+const r=makeRenderer($('gl'),{exposure:1.0});const sc=new THREE.Scene();
+const env=studioEnv(r,{tint:0x0a0b0d,front:.55,key:.7});sc.environment=env;
+const cam=new THREE.PerspectiveCamera(30,1080/1350,.05,60);
+const S=1/1000,CX=(92+1698)/2,CY=470;
+const shapes=d=>new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"/></svg>`).paths.flatMap(p=>SVGLoader.createShapes(p));
+function ext(d,dep,bev,mat){const g=new THREE.ExtrudeGeometry(shapes(d),{depth:dep,bevelEnabled:true,bevelThickness:bev,bevelSize:bev*.7,bevelSegments:4,curveSegments:64});
+  g.translate(-CX,-CY,-dep);g.scale(S,-S,-S);g.computeVertexNormals();
+  const pos=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<pos.count;i++)uv.setXY(i,pos.getX(i)*1.5,pos.getY(i)*1.5+pos.getZ(i));
+  return new THREE.Mesh(g,mat);}
+// pared + panel de acero
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(20,14),new THREE.MeshStandardMaterial({color:0x2a2724,roughness:.9}));wall.position.z=-.06;sc.add(wall);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,10),new THREE.MeshPhysicalMaterial({color:0x0c0c0d,roughness:.35,metalness:0,envMapIntensity:.18}));floor.rotation.x=-Math.PI/2;floor.position.set(0,-1.0,2);sc.add(floor);
+const steel=MAT.plataLin();steel.color.set(0xa9acb2);steel.roughness=.42;steel.anisotropy=.25;steel.anisotropyRotation=0;
+const panel=new THREE.Mesh(new THREE.BoxGeometry(2.25,.86,.035,1,1,1),steel);panel.position.set(0,-.025,-.0175);sc.add(panel);
+// letras en relieve
+const letMat=MAT.plataLin();letMat.color.set(0xb4b7bd);letMat.roughness=.28;
+const L5={};for(const k of 'MAGN')L5[k]=ext(D.letters[k],42,5,letMat);
+// la O: anillo + disco MagSafe al centro + cable
+const ringD=D.letters.O;L5.O=ext(ringD,42,5,letMat);
+const puckMat=new THREE.MeshPhysicalMaterial({color:0xe9eaee,metalness:.6,roughness:.28,clearcoat:.6});
+const puck=new THREE.Mesh(new THREE.CylinderGeometry(102*S,102*S,30*S,96),puckMat);puck.rotation.x=Math.PI/2;
+puck.position.set((1537-CX)*S,-(409-CY)*S,18*S);sc.add(puck);
+const cab=new THREE.CatmullRomCurve3([new THREE.Vector3((1537-CX)*S,-(568-CY)*S,20*S),new THREE.Vector3((1537-CX)*S,-(640-CY)*S,22*S),new THREE.Vector3((1545-CX)*S,-(900-CY)*S,30*S),new THREE.Vector3((1556-CX)*S,-(1440-CY)*S,60*S),new THREE.Vector3((1600-CX)*S,-(1470-CY)*S,260*S)]);
+const cable=new THREE.Mesh(new THREE.TubeGeometry(cab,80,7*S,16),new THREE.MeshPhysicalMaterial({color:0xf2f2f4,roughness:.45}));sc.add(cable);
+const tag=ext(D.tag,10,1.5,letMat);
+Object.values(L5).forEach(m=>sc.add(m));sc.add(tag);
+// halos de luz detrás de cada letra (textura generada a partir del contorno real)
+function haloTex(d,bx,pad=90,blur=26){const c=document.createElement('canvas');const W=Math.ceil(bx.w+pad*2),H=Math.ceil(bx.h+pad*2);c.width=W;c.height=H;
+  const g=c.getContext('2d');g.filter=`blur(${blur}px)`;g.translate(pad-bx.x,pad-bx.y);g.fillStyle='#fff';g.lineJoin='round';g.lineWidth=26;g.strokeStyle='#fff';
+  const p=new Path2D(d);g.fill(p);g.stroke(p);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return {t,W,H};}
+function bbox(d){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');document.body.appendChild(s);const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);s.appendChild(p);const b=p.getBBox();s.remove();return {x:b.x,y:b.y,w:b.width,h:b.height};}
+function mkHalo(d,pad,blur){const b=bbox(d);const {t,W,H}=haloTex(d,b,pad,blur);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(W*S,H*S),new THREE.MeshBasicMaterial({map:t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,color:new THREE.Color(1,.96,.9)}));
+  m.position.set((b.x-pad+W/2-CX)*S,-(b.y-pad+H/2-CY)*S,.0015);sc.add(m);return m;}
+const H5={};for(const k of 'MAGNO')H5[k]=mkHalo(D.letters[k],90,24);
+const Htag=mkHalo(D.tag,50,12);
+// anillo de carga azul alrededor del MagSafe
+const chg=new THREE.Mesh(new THREE.TorusGeometry(114*S,11*S,12,160),new THREE.MeshBasicMaterial({color:0x2f8dff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+chg.position.copy(puck.position);chg.position.z=36*S;sc.add(chg);
+const room=new THREE.PointLight(0xfff1e0,0,6,1.6);room.position.set(0,.2,.9);sc.add(room);
+const order=[['O',1.45],['N',1.75],['G',1.95],['A',2.12],['M',2.28]];
+function on(t,a){const p=P(t,a,a+.35,'o3');const fl=t>a&&t<a+.22?(.55+.45*Math.sin((t-a)*90)):1;return p*fl;}
+function apply(t){
+  const d=P(t,0,7,'io');cam.position.set(L(-.55,.35,d),L(.10,.02,d),L(6.3,5.7,d));cam.lookAt(L(-.05,.05,d),-.02,0);
+  let tot=0;for(const [k,a] of order){const v=on(t,a);H5[k].material.opacity=v*.62;tot+=v;}
+  const tg=on(t,2.5);Htag.material.opacity=tg*.5;tot+=tg;
+  // carga MagSafe: anillo azul que se completa y se vuelve blanco
+  const c=P(t,.55,1.45,'io');chg.material.opacity=(t<.55?0:1)*(1-P(t,1.5,1.9));chg.geometry.dispose();
+  chg.geometry=new THREE.TorusGeometry(114*S,11*S,12,160,Math.max(.001,c*Math.PI*2));chg.rotation.z=Math.PI/2;
+  chg.scale.setScalar(1+P(t,1.45,1.9)*.15);
+  puckMat.emissive=new THREE.Color(0xdbe9ff);puckMat.emissiveIntensity=on(t,1.45)*.25;
+  room.intensity=tot/6*.9;sc.environmentIntensity=L(.3,.75,tot/6);
+  r.toneMappingExposure=L(.55,1.0,P(t,0,1.2))*L(1,1.08,tot/6);
+}
+const render=makeAccum(r);
+window.scene=t=>{render(sc,cam,t,1,0,apply);
+  $('k').style.opacity=P(t,2.7,3.1);
+  [['t1',2.85],['t2',3.05]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*130}%)`;});
+  const pc=P(t,3.5,4.1,'o5');$('cap').style.opacity=pc;$('cap').style.transform=`translateY(${(1-pc)*20}px)`;$('rnd').style.opacity=P(t,3.9,4.4);
+  document.querySelector('.top').style.opacity=document.querySelector('.foot').style.opacity=P(t,.1,.6);
+};
+window.READY_OK=true;seek(+(location.hash.slice(1)||7));
+</script></body></html>

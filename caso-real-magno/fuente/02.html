@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.ty{position:absolute;inset:0;background:
+  radial-gradient(60% 40% at 0% 78%, rgba(171,213,253,.55) 0%, rgba(7,17,43,0) 70%),
+  linear-gradient(180deg,#0b1a3f 0%, #07112B 62%, #050c20 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(22,23,26,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(22,23,26,.05) 1px,transparent 1px);background-size:54px 54px;background-position:-1px 26px}
+svg.cot{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible}
+.cot line,.cot path{stroke:#8E8E93;stroke-width:1.5;fill:none}
+.cot .az{stroke:#007AFF}
+.cot text{font-family:Mont;font-weight:600;font-size:14px;letter-spacing:.18em;fill:#8E8E93}
+.word{position:absolute;left:150px;top:380px;width:780px}
+.row{position:absolute;left:150px;right:110px;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
+.row .lbl{padding-top:9px}
+.row .cap{font-size:31px}
+.tick{display:inline-block;width:30px;height:30px;border-radius:50%;border:3px solid #007AFF;vertical-align:-5px;margin-left:10px;position:relative}
+.tick:after{content:"";position:absolute;left:8px;top:3px;width:7px;height:13px;border:solid #007AFF;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.note{position:absolute;right:96px;top:300px;font-family:Barlow;font-weight:500;font-style:italic;font-size:26px;color:#007AFF;transform:rotate(-4deg)}
+</style></head><body><div class="s light mg">
+<div class="grid" id="grid"></div>
+<svg class="cot" id="cot">
+ <!-- cotas sobre el nombre -->
+ <line class="d" x1="150" y1="352" x2="930" y2="352"/>
+ <line class="d" x1="150" y1="340" x2="150" y2="364"/><line class="d" x1="930" y1="340" x2="930" y2="364"/>
+ <line class="d" x1="122" y1="380" x2="122" y2="535"/>
+ <line class="d" x1="110" y1="380" x2="134" y2="380"/><line class="d" x1="110" y1="535" x2="134" y2="535"/>
+ <line class="d az" x1="150" y1="380" x2="960" y2="380" stroke-dasharray="4 6"/>
+ <line class="d az" x1="150" y1="535" x2="960" y2="535" stroke-dasharray="4 6"/>
+ <text id="tw" x="540" y="335" text-anchor="middle">NOMBRE · 5 LETRAS</text>
+</svg>
+<div class="abs" style="left:150px;top:205px"><div class="k2" id="k">El punto de partida</div></div>
+<div class="word" id="word"></div>
+<div class="note" id="note">ya era suyo ✓</div>
+<div class="abs t2" style="left:150px;top:630px;width:900px;font-size:78px;white-space:nowrap" id="tt"><span class="mask"><span class="w" id="t1">Él traía el nombre.</span></span><br><span class="mask"><span class="w" id="t2">Nosotros, <b>todo lo demás.</b></span></span></div>
+<div class="row" style="top:880px" id="r1"><div class="lbl">La idea</div><div class="cap">Vende accesorios Apple y nos contó cómo imaginaba su logo.</div></div>
+<div class="row" style="top:1010px" id="r2"><div class="lbl">El encargo</div><div class="cap"><b>Toda la identidad, desde cero:</b> logo, color, tipografía y aplicaciones.</div></div>
+<div class="ty" id="ty"></div>
+</div>
+<script src="data.js"></script><script src="lib.js"></script>
+<script>
+chrome(2,10,{light:true});
+// nombre con las letras reales del logotipo
+const D=MAGNO;const sx=780/(1698-92);
+$('word').innerHTML=`<svg viewBox="92 248 1606 320" width="780" height="${320*sx}">${['M','A','G','N','O'].map(k=>`<path id="L${k}" d="${D.letters[k]}" fill="#16171A"/>`).join('')}</svg>`;
+const lines=[...document.querySelectorAll('#cot line')];lines.forEach(l=>{const n=Math.hypot(l.x2.baseVal.value-l.x1.baseVal.value,l.y2.baseVal.value-l.y1.baseVal.value);l.dataset.n=n;});
+window.scene=t=>{
+  // el gradiente de la portada se retira hacia el borde izquierdo (continuidad al deslizar)
+  const g=P(t,.15,1.35,'io');
+  const a=L(100,0,g),b=L(135,14,g);
+  $('ty').style.webkitMaskImage=`linear-gradient(90deg,#000 ${a}%,rgba(0,0,0,.35) ${(a+b)/2}%,transparent ${b}%),linear-gradient(180deg,rgba(0,0,0,${L(1,.0,g)}) 0px,rgba(0,0,0,${L(1,0,g)}) 150px,transparent 260px)`;
+  $('ty').style.webkitMaskComposite='source-over';
+  $('grid').style.opacity=P(t,.8,1.6)*1;
+  $('k').style.opacity=P(t,.9,1.3);$('k').style.transform=`translateX(${(1-P(t,.9,1.4,'o5'))*-30}px)`;
+  // letras del nombre: caen y encajan una por una (golpe seco)
+  ['M','A','G','N','O'].forEach((k,i)=>{const a=1.0+i*.09,p=P(t,a,a+.55,'snap');const el=$('L'+k);
+    el.style.transform=`translateY(${(1-p)*-60}px)`;el.style.opacity=cl((t-a)*6);el.style.transformBox='fill-box';});
+  // cotas que se trazan
+  lines.forEach((l,i)=>{const a=1.55+i*.06,p=P(t,a,a+.55,'io');const n=+l.dataset.n;
+    if(!l.classList.contains('az')){l.style.strokeDasharray=n;l.style.strokeDashoffset=n*(1-p);} else l.style.opacity=p*.8;});
+  $('tw').style.opacity=P(t,2.0,2.4);
+  const pn=P(t,2.3,2.75,'back');$('note').style.opacity=cl(pn*2);$('note').style.transform=`rotate(-4deg) scale(${L(.6,1,pn)})`;
+  [['t1',2.6],['t2',2.85]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*120}%)`;});
+  [['r1',3.4],['r2',3.75]].forEach(([id,a])=>{const p=P(t,a,a+.7,'o5');$(id).style.opacity=p;$(id).style.transform=`translateY(${(1-p)*30}px)`;});
+};
+window.READY_OK=true;seek(+(location.hash.slice(1)||7));
+</script></body></html>

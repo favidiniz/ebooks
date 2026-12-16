@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+<style>
+.s.mg{background:linear-gradient(180deg,#F7F8F9 0%,#ECEDF0 70%,#E2E3E7 100%)}
+.sh{position:absolute;width:250px;height:44px;margin-left:-125px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,22,28,.42),transparent);filter:blur(5px)}
+.sw{position:absolute;width:420px;margin-left:-210px;text-align:center;z-index:5}
+.sw .nm{font-family:Barlow;font-weight:600;font-size:34px;color:#16171A;letter-spacing:-.01em}
+.sw .sb{font-family:Mont;font-weight:500;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#8E8E93;margin-top:6px}
+.sw .hx{font-family:Mont;font-weight:600;color:#16171A;letter-spacing:.12em}
+</style></head><body><div class="s light mg">
+<div class="abs" style="left:96px;top:190px;z-index:6"><div class="k2" id="k">Paleta de color</div>
+ <div class="t2" style="margin-top:22px;font-size:72px;white-space:nowrap"><span class="mask"><span class="w" id="t1">Colores con</span></span> <span class="mask"><span class="w" id="t2"><b>acabado.</b></span></span></div></div>
+<div id="shs"></div>
+<canvas class="gl" id="gl"></canvas>
+<div id="sws"></div>
+</div>
+<script src="data.js"></script><script src="lib.js"></script>
+<script type="module">
+import {THREE,makeRenderer,studioEnv,makeAccum} from './m3d.js';
+chrome(6,10,{light:true});
+const r=makeRenderer($('gl'),{exposure:1.0});const sc=new THREE.Scene();
+sc.environment=studioEnv(r,{tint:0xc9ccd2,front:1.6,key:1.4});
+const cam=new THREE.OrthographicCamera(-540,540,675,-675,-2000,2000);cam.position.set(0,0,1000);
+const R=128;
+// datos tal cual vienen en el archivo «Paleta con códigos» del Drive
+const SW=[
+ {nm:'Plata Estelar',sb:'Plata pulido',hx:'#C0C0C0',m:new THREE.MeshPhysicalMaterial({color:0xC0C0C0,metalness:1,roughness:.04}),x:300,y:590},
+ {nm:'Gris Cupertino',sb:'Plata manzana claro',hx:'#8E8E93',m:new THREE.MeshPhysicalMaterial({color:0x8E8E93,metalness:1,roughness:.38}),x:780,y:590},
+ {nm:'Blanco Alpino',sb:'Blanco nítido',hx:'#FFFFFF',m:new THREE.MeshPhysicalMaterial({color:0xFFFFFF,metalness:0,roughness:.55,sheen:.3}),x:300,y:955},
+ {nm:'Azul Neón',sb:'Azul eléctrico / vivo',hx:'#007AFF',m:new THREE.MeshPhysicalMaterial({color:0x007AFF,metalness:0,roughness:.3,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:.45}),x:780,y:955},
+];
+const geo=new THREE.SphereGeometry(R,128,96);
+SW.forEach((s,i)=>{s.mesh=new THREE.Mesh(geo,s.m);sc.add(s.mesh);s.t0=.55+i*.32;
+  $('shs').insertAdjacentHTML('beforeend',`<div class="sh" id="sh${i}" style="left:${s.x}px;top:${s.y+R-16}px"></div>`);
+  $('sws').insertAdjacentHTML('beforeend',`<div class="sw" id="sw${i}" style="left:${s.x}px;top:${s.y+R+22}px"><div class="nm">${s.nm}</div><div class="sb">${s.sb} · <span class="hx" id="hx${i}"></span></div></div>`);});
+// caída con gravedad y rebotes amortiguados; en cada impacto la esfera se aplasta un poco
+function drop(t,t0){const H=1100,g=2*H/Math.pow(.55,2);let d=t-t0;if(d<0)return{y:H,sq:0,hide:1};
+  const tf=.55;if(d<tf)return{y:H-.5*g*d*d,sq:0};d-=tf;let v=g*tf*.36,e=.36;
+  for(let k=0;k<4;k++){const tb=2*v/g;if(d<tb){const y=v*d-.5*g*d*d;return{y,sq:k==0?Math.max(0,1-d/.09)*.18:Math.max(0,1-d/.07)*.07*(1-k*.3)};}d-=tb;v*=e;}
+  return{y:0,sq:0};}
+function apply(t){SW.forEach((s,i)=>{const {y,sq,hide}=drop(t,s.t0);s.mesh.visible=!hide;
+  s.mesh.position.set(s.x-540,675-s.y+y,0);s.mesh.scale.set(1+sq*.6,1-sq,1+sq*.6);s.mesh.position.y-=R*sq;
+  s.mesh.rotation.set(t*.25+i,t*.4+i*.7,0);});}
+const render=makeAccum(r);
+window.scene=t=>{
+  render(sc,cam,t,t>.5&&t<2.6?14:1,1/30*.7,apply);
+  $('k').style.opacity=P(t,.1,.5);
+  [['t1',.25],['t2',.42]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*130}%)`;});
+  SW.forEach((s,i)=>{const {y}=drop(t,s.t0);const h=cl(y/600);const sh=$('sh'+i);sh.style.opacity=(t>s.t0?1:0)*(1-h*.85);sh.style.transform=`scale(${L(1,.45,h)})`;
+    const a=s.t0+.75,p=P(t,a,a+.55,'o5');const el=$('sw'+i);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*18}px)`;
+    const n=Math.round(cl((t-a-.15)/.45)*7);$('hx'+i).textContent=s.hx.slice(0,n);});
+};
+window.READY_OK=true;seek(+(location.hash.slice(1)||6.5));
+</script></body></html>
