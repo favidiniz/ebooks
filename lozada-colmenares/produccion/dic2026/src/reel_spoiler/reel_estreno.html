@@ -70,7 +70,7 @@ function draw(list){G.innerHTML='';list.forEach(([pts,w,col,op])=>{const d='M'+p
 function perim(r,x,y,w,h){const u=r()*2*(w+h);if(u<w)return[x+u,y];if(u<w+h)return[x+w,y+u-w];if(u<2*w+h)return[x+w-(u-w-h),y+h];return[x,y+h-(u-2*w-h)];}
 function arcsAround(seed,box,n,disp,w,op){const r=rng(seed);const out=[];for(let i=0;i<n;i++){const a=perim(r,...box),b=perim(r,...box);out.push([bolt(a[0],a[1],b[0],b[1],disp,r,5),w,i%2?GR:OR,op]);}return out;}
 // collage: 6 celdas
-const LAB=['CATEDRAL','SOL NACIENTE','FLOR DE VENEZUELA','SANTA ROSA','TEATRO JUARES','EL CARDENALITO'];
+const LAB=['EL OBELISCO','FLOR DE VENEZUELA','EL CUATRO','TEATRO JUARES','SANTA ROSA','DESDE NUESTRA OFICINA'];
 const CELLS=[];
 LAB.forEach((l,i)=>{const c=document.createElement('div');c.className='cell';const x=(i%2)*543, y=Math.floor(i/2)*643;c.style.left=x+'px';c.style.top=y+'px';
   c.innerHTML=`<img src="img/bq${i+1}.jpg"><div class="sky"></div><div class="glow"></div><div class="hit"></div><div class="lab">${l}</div>`;$('cells').appendChild(c);CELLS.push({c,x,y});});
