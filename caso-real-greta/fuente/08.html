@@ -2,87 +2,90 @@
 <html lang="es"><head><meta charset="utf-8">
 <link rel="stylesheet" href="base.css">
 <style>
-#stage{background:#FBFAF6}
-.hoja{position:absolute;inset:0;background:repeating-linear-gradient(#FBFAF6 0 46px,#d7e4e3 46px 48px);opacity:.9}
-.margen{position:absolute;left:74px;top:0;bottom:0;width:3px;background:#e8b4b4;opacity:.6}
-.kick{left:96px;top:170px;font-weight:700;font-size:24px;letter-spacing:.28em;color:var(--teal2)}
-.t1{left:92px;top:210px;font-weight:900;font-size:78px;letter-spacing:-.02em;color:var(--marino);line-height:1}
-.t2{left:96px;top:288px;font-family:Kaushan;font-size:80px;color:var(--teal2);line-height:1.3;transform:rotate(-4deg);padding:0 16px}
-.post{position:absolute;width:420px;height:170px;padding:24px 26px 20px 82px;box-shadow:0 14px 26px rgba(0,45,82,.16);transform-origin:50% 0}
-.post .n{position:absolute;left:24px;top:20px;font-weight:900;font-size:50px;color:rgba(0,45,82,.85)}
-.post .a{font-weight:800;font-size:28px;color:var(--marino);line-height:1.15}
-.post .b{font-weight:500;font-size:21px;color:#2c4a5e;margin-top:6px;line-height:1.25}
-.post .cinta{position:absolute;top:-14px;left:160px;width:96px;height:28px;background:rgba(255,255,255,.7);transform:rotate(-3deg)}
-.post svg{position:absolute;right:16px;bottom:12px}
-.marco{position:absolute;left:660px;top:845px;width:330px;height:412px;border-radius:22px;overflow:hidden;box-shadow:0 22px 44px rgba(0,45,82,.28);border:6px solid #fff}
-.marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;font-weight:800;font-size:20px;color:#fff;background:var(--marino);padding:7px 14px;border-radius:99px;z-index:3}
-.lado{left:96px;top:868px;width:520px;color:var(--marino)}
-.lado .a{font-weight:900;font-size:44px;line-height:1.05}
-.lado .s{font-family:Kaushan;font-size:46px;color:var(--teal2);margin:2px 0 14px}
-.canal{display:flex;align-items:center;gap:14px;font-weight:600;font-size:25px;margin-top:14px;line-height:1.25}
-.canal i{flex:0 0 auto;font-style:normal;font-weight:800;font-size:19px;color:#fff;background:var(--teal2);border-radius:10px;padding:6px 10px}
-.canal i.li{background:var(--marino)}
+#stage{background:var(--marino)}
+#muro{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:50% 45%}
+#muro img{position:absolute;width:144px;height:180px;border-radius:10px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+#velo{position:absolute;inset:0;background:var(--marino)}
+.kick{left:96px;top:170px;font-weight:700;font-size:24px;letter-spacing:.28em;color:var(--teal)}
+.t1{left:92px;top:208px;font-weight:900;font-size:74px;letter-spacing:-.02em;color:#fff;line-height:1}
+.t2{left:96px;top:280px;font-family:Kaushan;font-size:70px;color:var(--teal);line-height:1.3;transform:rotate(-3deg);padding:0 16px}
+.lista{left:96px;top:400px;width:888px;background:rgba(255,255,255,.06);border:2px solid rgba(122,178,177,.45);border-radius:28px;padding:26px 34px}
+.lista .h{display:inline-block;font-family:Outfit;font-weight:600;font-size:21px;color:var(--marino);background:var(--teal);border-radius:99px;padding:8px 18px;margin-bottom:14px}
+.it{display:flex;gap:16px;align-items:flex-start;font-weight:600;font-size:25px;line-height:1.3;color:#fff;margin:9px 0}
+.it svg{flex:0 0 auto;margin-top:3px}
+.it b{font-weight:800}
+.cta{left:96px;top:930px;width:888px;color:#fff}
+.cta .q{font-family:Outfit;font-weight:800;font-size:60px;line-height:1.05;letter-spacing:-.01em}
+.cta .q em{font-family:Kaushan;font-style:normal;font-weight:400;color:var(--teal)}
+.cta .b{display:inline-block;margin-top:22px;font-family:Outfit;font-weight:600;font-size:28px;color:var(--marino);background:#fff;border-radius:99px;padding:14px 28px}
+.claim{right:70px;top:1090px;width:330px}
 </style></head><body>
 <div id="stage">
-  <div class="hoja"></div><div class="margen"></div>
-  <div class="abs kick">METODOLOGÍA A DISTANCIA</div>
-  <div class="abs t1" id="t1">Así trabajamos</div>
-  <div class="abs t2" id="t2">a un océano</div>
+  <div id="muro"></div>
+  <div id="velo"></div>
+  <svg class="abs" style="left:0;top:0" width="1080" height="1350"><path id="cinta" d="M-40,1250 C180,1180 300,1300 520,1240 C720,1186 860,1120 1120,1180" fill="none" stroke="#7AB2B1" stroke-width="22" stroke-linecap="round" opacity=".5"/></svg>
 
-  <div id="posts"></div>
+  <div class="abs kick">LO QUE ENTREGAMOS</div>
+  <div class="abs t1" id="t1">26 meses y contando</div>
+  <div class="abs t2" id="t2">todo, con su sello</div>
 
-  <div class="abs lado" id="lado">
-    <div class="a">De la toma cruda</div><div class="s">a la pieza final</div>
-    <div class="canal" id="ca1"><i>IG · TikTok</i>Para sus pacientes y quien busca terapia.</div>
-    <div class="canal" id="ca2"><i class="li">LinkedIn</i>Para colegas: psicólogos y otros profesionales.</div>
+  <div class="abs lista" id="lista">
+    <div class="h">Entregado</div>
+    <div id="items"></div>
   </div>
-  <div class="marco" id="marco">
-    <img src="assets/IMG_5259.jpg" id="raw">
-    <img src="assets/391.jpg" id="fin">
-    <div class="tag" id="tg1" style="left:14px;top:14px;background:#8a8a8a">toma cruda</div>
-    <div class="tag" id="tg2" style="right:14px;bottom:14px">pieza final</div>
-  </div>
-  <svg class="abs" id="flecha" style="left:560px;top:1100px" width="110" height="80" viewBox="0 0 110 80"><path id="fp" d="M6,60 C30,10 70,4 100,30 M100,30 l-22,-4 M100,30 l-6,20" fill="none" stroke="#002D52" stroke-width="4" stroke-linecap="round"/></svg>
+
+  <div class="abs cta" id="cta"><div class="q">¿La próxima marca…<br><em>es la tuya?</em></div><div class="b" id="btn">Cotiza en el enlace de la bio ↗</div></div>
+  <img class="abs claim" id="claim" src="assets/tryangle_negativo_transparente_con-claim.svg">
 </div>
 <script src="lib.js"></script>
 <script>
 window.DUR = 7.5;
-firma(8, 10, false);
-const P = [
-  ['Estructura mensual', 'Guiones, ganchos y referencias para cada pieza.', '#F6E7A6', 96, 446, -2],
-  ['Ella graba en Madrid', 'Con nuestra guía: formato, luz y guion.', '#CFE5E3', 560, 436, 2.5],
-  ['Nosotros editamos y&nbsp;diseñamos', 'Reels, TikToks, carruseles e historias.', '#DDE3D2', 96, 638, 1.5],
-  ['Informe mensual', 'Qué funcionó, por qué, y qué ajustamos.', '#F4D9CF', 560, 630, -2.5],
+firma(8, 8, true);
+// muro: piezas reales que caen y llenan la pantalla
+const M = $('#muro'), tiles = [];
+for (let i = 0; i < 80; i++) {
+  const c = i % 8, r = Math.floor(i / 8);
+  const x = -40 + c * 146 + (r % 2 ? 40 : 0), y = -60 + r * 150;
+  const im = document.createElement('img'); im.src = `assets/muro/${String(i).padStart(2, '0')}.jpg`;
+  im.style.left = x + 'px'; im.style.top = y + 'px'; M.appendChild(im);
+  tiles.push({ im, a: .05 + rnd(i) * 1.1 + r * .04, rot: (rnd(i + 7) - .5) * 14 });
+}
+const IT = [
+  ['<b>Identidad completa:</b> logo, paleta, tipografías y patrón'],
+  ['<b>Manual de marca</b>'],
+  ['<b>Papelería:</b> tarjeta de presentación y etiquetas'],
+  ['<b>Instagram:</b> plantillas, historias y portadas de destacadas'],
+  ['<b>Ebook</b> «La autoestima» y <b>tarjetas</b> para consulta'],
+  ['<b>Contenido mensual</b> en Instagram, TikTok y LinkedIn'],
+  ['<b>Guiones, edición e informes</b> cada mes, desde oct. 2024'],
 ];
-const box = $('#posts');
-P.forEach(([a, b, c, x, y, r], i) => box.insertAdjacentHTML('beforeend',
-  `<div class="post" id="p${i}" style="left:${x}px;top:${y}px;background:${c}"><div class="cinta"></div><div class="n">${i + 1}</div><div class="a">${a}</div><div class="b">${b}</div>
-   <svg width="48" height="42" viewBox="0 0 48 42"><path class="ck" d="M5,22 L18,35 L43,6" fill="none" stroke="#2f7a66" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg></div>`));
-const fp = $('#fp'), fl = fp.getTotalLength(); fp.style.strokeDasharray = fl;
+$('#items').innerHTML = IT.map(([h], i) => `<div class="it" id="i${i}"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#7AB2B1"/><path class="ck" d="M8,14.5 L12.5,19 L20.5,9.5" fill="none" stroke="#002D52" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="20" stroke-dashoffset="20"/></svg><span>${h}</span></div>`).join('');
+const cinta = $('#cinta'), cl = cinta.getTotalLength(); cinta.style.strokeDasharray = cl;
+window.FIRMA_IN = 2.4;
 window.scene = t => {
-  css('.kick', { opacity: prog(t, .1, .4) });
-  css('#t1', { opacity: prog(t, .1, .3), transform: `translateY(${lerp(40, 0, E.out5(prog(t, .1, .7)))}px)` });
-  css('#t2', { clipPath: `inset(-20% ${100 - E.io(prog(t, .5, 1.2)) * 100}% -20% 0)` });
-  // los post-its se pegan de un golpe (caen, aplastan y quedan) y luego se marcan
-  P.forEach((p, i) => {
-    const a = .9 + i * .38, k = prog(t, a, a + .35);
-    const s = k < 1 ? lerp(1.35, 1, E.in3(k)) : 1 + .05 * Math.sin(Math.PI * prog(t, a + .35, a + .6));
-    css('#p' + i, { opacity: prog(t, a, a + .08), transform: `rotate(${p[5] + (1 - k) * 8}deg) scale(${s})` });
-    const kc = E.out3(prog(t, 2.7 + i * .22, 3.0 + i * .22));
-    $(`#p${i} .ck`).style.strokeDashoffset = 60 * (1 - kc);
+  tiles.forEach(o => {
+    const k = prog(t, o.a, o.a + .55);
+    const y = lerp(-1500, 0, E.out3(k)), sq = k >= 1 ? 1 - .06 * Math.sin(Math.PI * prog(t, o.a + .55, o.a + .75)) : 1;
+    o.im.style.transform = `translateY(${y}px) rotate(${o.rot * (1 - E.out3(k)) + o.rot * .15}deg) scaleY(${sq})`;
+    o.im.style.opacity = k > 0 ? 1 : 0;
   });
-  // toma cruda → pieza final, revelada con un globo de diálogo que se infla
-  const km = prog(t, 3.6, 3.9);
-  css('#marco', { opacity: km, transform: `translateY(${lerp(60, 0, E.out5(prog(t, 3.6, 4.1)))}px) rotate(${lerp(4, 1.5, E.out3(km))}deg)` });
-  const kr = E.io(prog(t, 4.5, 5.3));
-  const R = lerp(0, 330, kr);
-  css('#fin', { clipPath: `path('M ${245 - R * .02} ${285} m ${-R} 0 a ${R} ${R * .85} 0 1 0 ${2 * R} 0 a ${R} ${R * .85} 0 1 0 ${-2 * R} 0 Z')` });
-  css('#tg1', { opacity: prog(t, 3.8, 4.0) * (1 - prog(t, 4.6, 4.8)) });
-  css('#tg2', { opacity: prog(t, 5.2, 5.4), transform: `scale(${E.backS(prog(t, 5.2, 5.6))})` });
-  fp.style.strokeDashoffset = fl * (1 - E.io(prog(t, 4.0, 4.6)));
-  css('#lado', { opacity: prog(t, 3.7, 4.0), transform: `translateY(${lerp(30, 0, E.out3(prog(t, 3.7, 4.2)))}px)` });
-  css('#ca1', { opacity: prog(t, 5.5, 5.8) }); css('#ca2', { opacity: prog(t, 5.8, 6.1) });
+  // el muro se aleja y queda de fondo
+  const kz = E.io(prog(t, 1.9, 2.8));
+  css('#muro', { transform: `scale(${lerp(1, .62, kz)}) rotate(${lerp(0, -6, kz)}deg)` });
+  css('#velo', { opacity: lerp(0, .86, kz) });
+  css('.kick', { opacity: prog(t, 2.5, 2.8) });
+  css('#t1', { opacity: prog(t, 2.5, 2.7), transform: `translateY(${lerp(40, 0, E.out5(prog(t, 2.5, 3.1)))}px)` });
+  css('#t2', { clipPath: `inset(-20% ${100 - E.io(prog(t, 2.9, 3.6)) * 100}% -20% 0)` });
+  css('#lista', { opacity: prog(t, 3.0, 3.3), transform: `translateY(${lerp(40, 0, E.out5(prog(t, 3.0, 3.6)))}px)` });
+  IT.forEach((_, i) => {
+    const a = 3.3 + i * .17;
+    css('#i' + i, { opacity: prog(t, a, a + .2), transform: `translateX(${lerp(-24, 0, E.out3(prog(t, a, a + .4)))}px)` });
+    $(`#i${i} .ck`).style.strokeDashoffset = 20 * (1 - E.out3(prog(t, a + .15, a + .45)));
+  });
+  css('#cta', { opacity: prog(t, 4.9, 5.2), transform: `translateY(${lerp(40, 0, E.out5(prog(t, 4.9, 5.5)))}px)` });
+  css('#btn', { transform: `scale(${E.backS(prog(t, 5.4, 5.9))})` });
+  css('#claim', { opacity: prog(t, 5.6, 6.0), transform: `translateY(${lerp(20, 0, E.out3(prog(t, 5.6, 6.1)))}px)` });
+  cinta.style.strokeDashoffset = cl * (1 - E.io(prog(t, 5.2, 6.4)));
 };
 seek(window.DUR);
 </script>

@@ -2,75 +2,56 @@
 <html lang="es"><head><meta charset="utf-8">
 <link rel="stylesheet" href="base.css">
 <style>
-#stage{background:var(--crema)}
-.grano{position:absolute;inset:0;opacity:.35;background:radial-gradient(circle at 20% 10%,#fff 0,transparent 40%),radial-gradient(circle at 90% 90%,#e6e2d6 0,transparent 45%)}
-.kick{left:96px;top:190px;font-weight:700;font-size:24px;letter-spacing:.28em;color:var(--teal2)}
-.t1{left:90px;top:236px;font-weight:900;font-size:122px;letter-spacing:-.03em;color:var(--marino);line-height:1}
-.t2{left:100px;top:360px;font-family:Kaushan;font-size:80px;color:var(--teal2);line-height:1.35;transform:rotate(-3deg);padding:0 14px}
-.fila{left:96px;width:880px;display:flex;align-items:center;gap:26px}
-.fila .num{flex:0 0 auto;font-weight:900;font-size:64px;color:var(--marino);min-width:190px}
-.fila .num.ico{display:flex;align-items:center;justify-content:center}
-.fila .tx{font-weight:600;font-size:32px;line-height:1.3;color:var(--marino)}
-.fila .tx b{font-weight:800}
-.encargo{left:96px;top:1000px;width:888px;background:var(--marino);color:#fff;border-radius:28px;padding:34px 40px;font-weight:600;font-size:33px;line-height:1.32}
-.encargo .k{font-family:Kaushan;color:var(--teal);font-size:46px;display:block;margin-bottom:6px}
-.encargo b{color:var(--teal);font-weight:800}
-#linea{position:absolute;left:0;top:0;z-index:5}
+#stage{background:var(--marino)}
+.tile{position:absolute;width:120px;opacity:.16}
+#logo{position:absolute;left:50%;top:300px;width:640px;margin-left:-320px;transform-origin:50% 40%;z-index:5}
+.onda{position:absolute;left:540px;top:500px;border:3px solid #7AB2B1;border-radius:50%;z-index:3}
+.cap{left:0;right:0;top:1040px;text-align:center;color:#fff;z-index:6}
+.cap .k{font-weight:700;font-size:24px;letter-spacing:.3em;color:var(--teal)}
+.cap .s{font-family:Kaushan;font-size:64px;margin-top:8px;color:#fff}
+.cap .d{font-weight:500;font-size:27px;margin-top:10px;color:#cfe3e2}
 </style></head><body>
 <div id="stage">
-  <div class="grano"></div>
-  <svg class="abs" style="left:0;top:0" width="1080" height="1350"><path id="mancha" fill="#7AB2B1" opacity=".28" d="M760,-40 C900,-30 1120,20 1120,180 C1120,320 1000,330 940,420 C880,510 760,470 700,380 C640,290 660,200 640,120 C620,30 660,-45 760,-40Z"/></svg>
-
-  <div class="abs kick">EL PUNTO DE PARTIDA</div>
-  <div class="abs t1" id="t1">Octubre 2024</div>
-  <div class="abs t2" id="t2">así empezamos</div>
-  <svg id="linea" width="1080" height="1350"><path id="garabato" fill="none" stroke="#002D52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-
-  <div class="abs fila" style="top:540px"><div class="num" id="n200">~200</div><div class="tx">seguidores en Instagram.</div></div>
-  <div class="abs fila" style="top:660px"><div class="num ico"><svg width="120" height="80" viewBox="0 0 120 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#002D52" stroke-width="5" stroke-dasharray="8 9"/><circle cx="82" cy="40" r="30" fill="none" stroke="#7AB2B1" stroke-width="5" stroke-dasharray="8 9"/></svg></div><div class="tx"><b>Sin identidad visual:</b> ni logo, ni colores, ni tipografías propias.</div></div>
-  <div class="abs fila" style="top:790px"><div class="num ico"><svg width="150" height="70" viewBox="0 0 150 70"><path d="M8,40 C30,10 50,10 75,40 C100,70 120,70 142,40" fill="none" stroke="#7AB2B1" stroke-width="10" stroke-linecap="round"/><path d="M8,26 C30,-4 50,-4 75,26 C100,56 120,56 142,26" fill="none" stroke="#002D52" stroke-width="3" stroke-linecap="round"/></svg></div><div class="tx">Ella en <b>Madrid</b>. Nosotros en <b>Venezuela</b>. Un océano en el medio.</div></div>
-
-  <div class="abs encargo" id="encargo"><span class="k">El encargo</span>Crear su marca <b>completa</b> y llevar sus redes <b>de principio a fin</b>, sin estar en la misma sala.</div>
+  <div id="tiles"></div>
+  <div class="onda" id="o1"></div><div class="onda" id="o2"></div>
+  <img id="logo" src="assets/greta_logo_blanco.png">
+  <div class="abs cap"><div class="k" id="k">EL LOGO</div><div class="s" id="s">su sello</div><div class="d" id="d">Su cerebro trazado de un solo gesto, dentro de un globo de diálogo.</div></div>
 </div>
 <script src="lib.js"></script>
 <script>
-window.DUR = 6.5;
-firma(2, 10, false);
-// garabato: una línea enredada que se desenreda y queda como subrayado recto
-const N = 420, X0 = 96, X1 = 760, YL = 486;
-const enredo = [], recta = [];
-for (let i = 0; i < N; i++) {
-  const u = i / (N - 1);
-  const cx = lerp(150, 900, u), cy = 470 + Math.sin(u * 9) * 60;
-  const r = 55 + 35 * Math.sin(u * 23);
-  const a = u * Math.PI * 2 * 11;
-  enredo.push([cx + Math.cos(a) * r * 1.3, cy + Math.sin(a) * r + Math.sin(u * 61) * 10]);
-  recta.push([lerp(X0, X1, u), YL + Math.sin(u * Math.PI * 3) * 3]);
+window.DUR = 6.0;
+firma(2, 8, true);
+const T = $('#tiles'), tiles = [];
+for (let r = -1; r < 10; r++) for (let c = -1; c < 8; c++) {
+  const x = c * 160 + (r % 2 ? 80 : 0), y = r * 150;
+  const cx = x + 60, cy = y + 66;
+  const d = Math.hypot(cx - 540, cy - 520);
+  if (d < 330) continue;                     // deja aire alrededor del logo
+  if (cy > 990 && cy < 1250 && Math.abs(cx - 540) < 520) continue;   // y alrededor del texto
+  const im = document.createElement('img'); im.src = 'assets/greta_globo_blanco.png'; im.className = 'tile';
+  im.style.left = x + 'px'; im.style.top = y + 'px'; T.appendChild(im);
+  tiles.push({ im, d, rot: (rnd(r * 13 + c) - .5) * 30 });
 }
-const path = $('#garabato');
-const filas = $$('.fila');
 window.scene = t => {
-  const kd = E.io(prog(t, .05, 1.2));           // se dibuja el enredo
-  const ku = prog(t, 1.35, 2.6);                // se desenreda de izquierda a derecha
-  let d = '';
-  const shown = Math.max(2, Math.floor(N * kd));
-  for (let i = 0; i < shown; i++) {
-    const loc = E.io(clamp(ku * 1.6 - (i / N) * .6));
-    const x = lerp(enredo[i][0], recta[i][0], loc), y = lerp(enredo[i][1], recta[i][1], loc);
-    d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
-  }
-  path.setAttribute('d', d);
-  path.style.strokeWidth = lerp(4, 7, E.io(ku));
-  css('#garabato', {});
-  // títulos aparecen cuando la línea ya es recta
-  css('.kick', { opacity: prog(t, 2.3, 2.6), letterSpacing: lerp(.5, .28, E.out3(prog(t, 2.3, 2.9))) + 'em' });
-  css('#t1', { opacity: prog(t, 2.2, 2.4), transform: `translateY(${lerp(40, 0, E.out5(prog(t, 2.2, 2.8)))}px)` });
-  css('#t2', { clipPath: `inset(-20% ${100 - E.io(prog(t, 2.6, 3.3)) * 100}% -20% 0)` });
-  filas.forEach((f, i) => { const a = 2.9 + i * .38; css(f, { opacity: prog(t, a, a + .25), transform: `translateX(${lerp(-50, 0, E.out5(prog(t, a, a + .6)))}px)` }); });
-  $('#n200').textContent = '~' + Math.round(lerp(0, 200, E.out3(prog(t, 2.9, 3.6))));
-  const ke = prog(t, 4.15, 4.8);
-  css('#encargo', { opacity: prog(t, 4.15, 4.3), transform: `translateY(${lerp(80, 0, E.out5(ke))}px) scale(${lerp(.96, 1, E.backS(ke))})` });
-  css('#mancha', { transform: `scale(${1 + .03 * Math.sin(t * 1.3)})`, transformOrigin: '900px 200px' });
+  // inhala (0.1-1.5): el globo entra pequeño y se llena de aire
+  const ki = E.sine(prog(t, .1, 1.5));
+  const ke = E.out3(prog(t, 1.5, 2.1));      // exhala
+  const breath = t < 1.5 ? lerp(.55, 1.1, ki) : lerp(1.1, 1, ke) + .015 * Math.sin((t - 2.1) * 1.6) * (t > 2.1);
+  css('#logo', { opacity: prog(t, .1, .5), transform: `scale(${breath})` });
+  // ondas al exhalar
+  [['#o1', 1.5], ['#o2', 1.75]].forEach(([id, a]) => {
+    const k = prog(t, a, a + 1.3), R = lerp(200, 900, E.out3(k));
+    css(id, { width: R * 2 + 'px', height: R * 2 + 'px', marginLeft: -R + 'px', marginTop: -R + 'px', opacity: (1 - k) * (k > 0) * .7 });
+  });
+  // el patrón nace del logo: los globos aparecen de adentro hacia afuera
+  tiles.forEach(o => {
+    const a = 1.6 + (o.d - 330) / 700 * 1.4, k = prog(t, a, a + .45);
+    o.im.style.transform = `scale(${E.backS(k)}) rotate(${o.rot * (1 - E.out3(k))}deg)`;
+    o.im.style.opacity = .17 * clamp(k * 3) + .03 * Math.sin(t * 2 + o.d / 80) * (k >= 1);
+  });
+  css('#k', { opacity: prog(t, 2.9, 3.2) });
+  css('#s', { clipPath: `inset(-20% ${100 - E.io(prog(t, 3.1, 4.0)) * 100}% -20% 0)` });
+  css('#d', { opacity: prog(t, 3.8, 4.2), transform: `translateY(${lerp(16, 0, E.out3(prog(t, 3.8, 4.3)))}px)` });
 };
 seek(window.DUR);
 </script>

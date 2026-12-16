@@ -2,56 +2,100 @@
 <html lang="es"><head><meta charset="utf-8">
 <link rel="stylesheet" href="base.css">
 <style>
-#stage{background:var(--marino)}
-.tile{position:absolute;width:120px;opacity:.16}
-#logo{position:absolute;left:50%;top:300px;width:640px;margin-left:-320px;transform-origin:50% 40%;z-index:5}
-.onda{position:absolute;left:540px;top:500px;border:3px solid #7AB2B1;border-radius:50%;z-index:3}
-.cap{left:0;right:0;top:1040px;text-align:center;color:#fff;z-index:6}
-.cap .k{font-weight:700;font-size:24px;letter-spacing:.3em;color:var(--teal)}
-.cap .s{font-family:Kaushan;font-size:64px;margin-top:8px;color:#fff}
-.cap .d{font-weight:500;font-size:27px;margin-top:10px;color:#cfe3e2}
+#stage{background:var(--crema)}
+.kick{left:96px;top:156px;font-weight:700;font-size:22px;letter-spacing:.28em;color:var(--teal2)}
+.t1{left:92px;top:192px;font-weight:900;font-size:70px;letter-spacing:-.02em;color:var(--marino);line-height:1.02}
+.t2{left:100px;top:262px;font-family:Kaushan;font-size:64px;color:var(--teal2);line-height:1.35;transform:rotate(-3deg);padding:0 14px}
+.msg{position:absolute;left:96px;display:flex;align-items:flex-end;gap:14px;transform-origin:0 100%}
+.av{width:54px;height:54px;border-radius:50%;background:var(--marino);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.av img{width:34px}
+.bub{background:#fff;border-radius:28px 28px 28px 8px;padding:18px 26px;font-weight:600;font-size:29px;line-height:1.28;color:var(--marino);box-shadow:0 14px 34px rgba(0,45,82,.12);max-width:700px}
+.bub b{font-weight:800;color:var(--teal2)}
+.bub.teal{background:var(--marino);color:#fff}.bub.teal b{color:var(--teal)}
+.typing{position:absolute;left:164px;background:#fff;border-radius:24px 24px 24px 8px;padding:18px 24px;display:flex;gap:8px;box-shadow:0 14px 34px rgba(0,45,82,.12)}
+.typing i{width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.tags{left:96px;top:652px;width:900px}
+.tag{display:inline-block;font-weight:700;font-size:20px;padding:9px 18px;border-radius:99px;border:2.5px solid var(--marino);color:var(--marino);margin:0 8px 0 0}
+.nota{right:80px;top:372px;font-family:Caveat;font-weight:700;font-size:34px;color:var(--marino);transform:rotate(6deg);text-align:center;line-height:1}
+.sep{left:96px;top:738px;width:888px;height:2px;background:rgba(0,45,82,.12);transform-origin:0 50%}
+.b{position:absolute;width:206px;height:150px}
+.b svg{position:absolute;inset:0;overflow:visible}
+.lab{position:absolute;left:30px;top:44px;z-index:2}
+.lab .n{font-weight:800;font-size:24px}
+.lab .h{font-weight:600;font-size:18px;letter-spacing:.06em;margin-top:4px}
+.guia{right:96px;top:752px;font-family:Caveat;font-weight:700;font-size:34px;color:var(--pizarra)}
+.tipo{left:96px;top:968px;width:888px;display:flex;gap:20px}
+.card{flex:1;background:#fff;border-radius:24px;padding:18px 24px;box-shadow:0 14px 34px rgba(0,45,82,.10);color:var(--marino)}
+.card .aa{font-size:58px;line-height:1}
+.card .nm{font-weight:800;font-size:22px;margin-top:10px}
+.card .us{font-weight:500;font-size:19px;color:var(--pizarra);margin-top:4px}
 </style></head><body>
 <div id="stage">
-  <div id="tiles"></div>
-  <div class="onda" id="o1"></div><div class="onda" id="o2"></div>
-  <img id="logo" src="assets/greta_logo_blanco.png">
-  <div class="abs cap"><div class="k" id="k">EL LOGO</div><div class="s" id="s">su sello</div><div class="d" id="d">Su cerebro trazado de un solo gesto, dentro de un globo de diálogo.</div></div>
+  <div class="abs kick">TONO, COLOR Y TIPOGRAFÍA</div>
+  <div class="abs t1" id="t1">Cercana y profesional</div>
+  <div class="abs t2" id="t2">sin juicio, siempre</div>
+  <div class="abs nota" id="nota">frases reales<br>de su contenido ↓</div>
+  <div id="chat"></div>
+  <div class="abs tags" id="tags"><span class="tag">Empática</span><span class="tag">Cálida</span><span class="tag">Con humor</span><span class="tag">Basada en evidencia</span></div>
+  <div class="abs sep" id="sep"></div>
+  <div class="abs guia" id="guia">inhala…</div>
+  <div id="blobs"></div>
+  <div class="abs tipo" id="tipo">
+    <div class="card"><div class="aa" style="font-family:Montserrat;font-weight:900">Aa</div><div class="nm">Montserrat</div><div class="us">Titulares y textos</div></div>
+    <div class="card"><div class="aa" style="font-family:Kaushan">Aa</div><div class="nm">Script de pincel</div><div class="us">La palabra emocional</div></div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center"><img src="assets/greta_logo_marino.png" style="width:86%"><div class="us" style="margin-top:10px">Serif del logotipo</div></div>
+  </div>
 </div>
 <script src="lib.js"></script>
 <script>
-window.DUR = 6.0;
-firma(3, 10, true);
-const T = $('#tiles'), tiles = [];
-for (let r = -1; r < 10; r++) for (let c = -1; c < 8; c++) {
-  const x = c * 160 + (r % 2 ? 80 : 0), y = r * 150;
-  const cx = x + 60, cy = y + 66;
-  const d = Math.hypot(cx - 540, cy - 520);
-  if (d < 330) continue;                     // deja aire alrededor del logo
-  if (cy > 990 && cy < 1250 && Math.abs(cx - 540) < 520) continue;   // y alrededor del texto
-  const im = document.createElement('img'); im.src = 'assets/greta_globo_blanco.png'; im.className = 'tile';
-  im.style.left = x + 'px'; im.style.top = y + 'px'; T.appendChild(im);
-  tiles.push({ im, d, rot: (rnd(r * 13 + c) - .5) * 30 });
-}
+window.DUR = 7.5;
+firma(3, 8, false);
+const M = [
+  ['No eres <b>difícil de amar</b>.', '', 418],
+  ['A veces pedir ayuda es <b>el primer paso</b><br>para sentirse mejor.', 'teal', 512],
+];
+const chat = $('#chat');
+M.forEach(([h, c, y], i) => chat.insertAdjacentHTML('beforeend', `<div class="typing" id="ty${i}" style="top:${y + 30}px"><i></i><i></i><i></i></div>
+  <div class="msg" id="m${i}" style="top:${y}px"><div class="av"><img src="assets/greta_globo_blanco.png"></div><div class="bub ${c}">${h}</div></div>`));
+const C = [
+  { n: 'Marino', h: '#002D52', fg: '#fff', d: 'M40,40 C120,-20 300,0 380,60 C450,120 420,240 330,280 C230,320 120,300 50,250 C-20,200 -30,100 40,40Z' },
+  { n: 'Agua', h: '#7AB2B1', fg: '#002D52', d: 'M60,20 C170,-15 330,10 395,90 C450,160 400,270 300,290 C190,310 80,295 30,220 C-15,150 -10,50 60,20Z' },
+  { n: 'Salvia', h: '#B5BEA7', fg: '#002D52', d: 'M30,70 C80,0 260,-10 360,40 C440,85 430,220 360,270 C280,325 120,310 50,250 C-10,200 -15,130 30,70Z' },
+  { n: 'Oliva', h: '#597054', fg: '#fff', d: 'M70,30 C160,-10 320,-5 390,70 C445,135 420,250 330,285 C230,320 100,305 40,240 C-15,180 0,65 70,30Z' },
+];
+C.forEach((c, i) => $('#blobs').insertAdjacentHTML('beforeend', `<div class="b" id="b${i}" style="left:${92 + i * 226}px;top:${798 + (i % 2) * 14}px"><svg viewBox="0 0 420 300"><path d="${c.d}" fill="${c.h}"/></svg>
+  <div class="lab" style="color:${c.fg}"><div class="n">${c.n}</div><div class="h" id="h${i}">${c.h}</div></div></div>`));
+const tags = $$('.tag');
 window.scene = t => {
-  // inhala (0.1-1.5): el globo entra pequeño y se llena de aire
-  const ki = E.sine(prog(t, .1, 1.5));
-  const ke = E.out3(prog(t, 1.5, 2.1));      // exhala
-  const breath = t < 1.5 ? lerp(.55, 1.1, ki) : lerp(1.1, 1, ke) + .015 * Math.sin((t - 2.1) * 1.6) * (t > 2.1);
-  css('#logo', { opacity: prog(t, .1, .5), transform: `scale(${breath})` });
-  // ondas al exhalar
-  [['#o1', 1.5], ['#o2', 1.75]].forEach(([id, a]) => {
-    const k = prog(t, a, a + 1.3), R = lerp(200, 900, E.out3(k));
-    css(id, { width: R * 2 + 'px', height: R * 2 + 'px', marginLeft: -R + 'px', marginTop: -R + 'px', opacity: (1 - k) * (k > 0) * .7 });
+  css('.kick', { opacity: prog(t, .1, .4) });
+  css('#t1', { opacity: prog(t, .15, .35), transform: `translateY(${lerp(40, 0, E.out5(prog(t, .15, .7)))}px)` });
+  css('#t2', { clipPath: `inset(-20% ${100 - E.io(prog(t, .55, 1.2)) * 100}% -20% 0)` });
+  css('#nota', { opacity: prog(t, 1.0, 1.3), transform: `rotate(${lerp(-10, 6, E.backS(prog(t, 1.0, 1.5)))}deg)` });
+  M.forEach((_, i) => {
+    const a = .95 + i * .9;
+    const on = t > a && t < a + .55;
+    $('#ty' + i).style.opacity = on ? Math.min(1, (t - a) * 8) : 0;
+    $$('#ty' + i + ' i').forEach((d, j) => d.style.transform = `translateY(${-6 * Math.max(0, Math.sin((t - a) * 12 - j * .9))}px)`);
+    const k = prog(t, a + .5, a + .95), m = $('#m' + i);
+    m.style.opacity = prog(t, a + .5, a + .6);
+    m.style.transform = `scale(${E.backS(k)})`;
   });
-  // el patrón nace del logo: los globos aparecen de adentro hacia afuera
-  tiles.forEach(o => {
-    const a = 1.6 + (o.d - 330) / 700 * 1.4, k = prog(t, a, a + .45);
-    o.im.style.transform = `scale(${E.backS(k)}) rotate(${o.rot * (1 - E.out3(k))}deg)`;
-    o.im.style.opacity = .17 * clamp(k * 3) + .03 * Math.sin(t * 2 + o.d / 80) * (k >= 1);
+  tags.forEach((g, i) => { const a = 2.6 + i * .08, k = prog(t, a, a + .4); css(g, { opacity: prog(t, a, a + .1), transform: `translateY(${lerp(18, 0, E.out3(k))}px) scale(${lerp(.8, 1, E.backS(k))})` }); });
+  css('#sep', { transform: `scaleX(${E.io(prog(t, 2.9, 3.5))})` });
+  // respiración guiada: inhala (3.1-4.4) · sostén (4.4-4.8) · exhala (4.8-5.8)
+  $('#guia').textContent = t < 4.4 ? 'inhala…' : t < 4.8 ? 'sostén…' : t < 5.8 ? 'exhala…' : 'así se siente su marca';
+  css('#guia', { opacity: prog(t, 3.0, 3.3) });
+  C.forEach((c, i) => {
+    const kin = E.sine(prog(t, 3.1 + i * .1, 4.4)), kex = E.sine(prog(t, 4.8, 5.8));
+    const s = lerp(0, 1.08, kin) - .08 * kex + .015 * Math.sin((t - 5.8) * 1.5 + i) * (t > 5.8);
+    const el = $('#b' + i);
+    el.style.transform = `scale(${s}) rotate(${(1 - kin) * (i % 2 ? 12 : -12) + Math.sin(t * .9 + i) * 1.5}deg)`;
+    el.style.opacity = prog(t, 3.1 + i * .1, 3.5 + i * .1);
+    const n = Math.round(prog(t, 4.85 + i * .1, 5.5 + i * .1) * 7);
+    $('#h' + i).textContent = c.h.slice(0, n) || '\u00a0';
   });
-  css('#k', { opacity: prog(t, 2.9, 3.2) });
-  css('#s', { clipPath: `inset(-20% ${100 - E.io(prog(t, 3.1, 4.0)) * 100}% -20% 0)` });
-  css('#d', { opacity: prog(t, 3.8, 4.2), transform: `translateY(${lerp(16, 0, E.out3(prog(t, 3.8, 4.3)))}px)` });
+  const kt = prog(t, 5.7, 6.4);
+  css('#tipo', { opacity: prog(t, 5.7, 5.9), transform: `translateY(${lerp(70, 0, E.out5(kt))}px)` });
 };
 seek(window.DUR);
 </script>
