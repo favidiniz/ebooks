@@ -69,7 +69,7 @@ export function buildIso({depth=60,bevel=10,matBars=MAT.grafito(),matRing=MAT.pl
 }
 
 // Acumulador de sub-cuadros: desenfoque de movimiento real (promedia K instantes dentro del obturador)
-export function makeAccum(renderer,w=1080,h=1350){
+export function makeAccum(renderer,w=1080,h=1350,ss=1){w*=ss;h*=ss;
   const opt={type:THREE.HalfFloatType,colorSpace:THREE.LinearSRGBColorSpace,samples:4};
   const one=new THREE.WebGLRenderTarget(w,h,opt),acc=new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType});
   const cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);

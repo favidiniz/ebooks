@@ -2,7 +2,7 @@
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
 <style>
 .s{background:#0d0e10}
-.vig{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 55%,transparent 50%,rgba(0,0,0,.55) 100%);z-index:3;pointer-events:none}
+.vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 22%,transparent 68%,rgba(0,0,0,.6) 100%),radial-gradient(90% 70% at 50% 55%,transparent 50%,rgba(0,0,0,.55) 100%);z-index:3;pointer-events:none}
 .txt{position:absolute;left:96px;top:190px;z-index:6;color:#fff}
 .txt .k2{color:#9a9aa0}
 .txt .t2{color:#fff;margin-top:22px;font-size:72px;white-space:nowrap}
@@ -32,12 +32,12 @@ function ext(d,dep,bev,mat){const g=new THREE.ExtrudeGeometry(shapes(d),{depth:d
   const pos=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<pos.count;i++)uv.setXY(i,pos.getX(i)*1.5,pos.getY(i)*1.5+pos.getZ(i));
   return new THREE.Mesh(g,mat);}
 // pared + panel de acero
-const wall=new THREE.Mesh(new THREE.PlaneGeometry(20,14),new THREE.MeshStandardMaterial({color:0x2a2724,roughness:.9}));wall.position.z=-.06;sc.add(wall);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,10),new THREE.MeshPhysicalMaterial({color:0x0c0c0d,roughness:.35,metalness:0,envMapIntensity:.18}));floor.rotation.x=-Math.PI/2;floor.position.set(0,-1.0,2);sc.add(floor);
-const steel=MAT.plataLin();steel.color.set(0xa9acb2);steel.roughness=.42;steel.anisotropy=.25;steel.anisotropyRotation=0;
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(20,14),new THREE.MeshStandardMaterial({color:0x3a3733,roughness:.9}));wall.position.z=-.06;sc.add(wall);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,10),new THREE.MeshPhysicalMaterial({color:0x121213,roughness:.45,metalness:0,envMapIntensity:.12}));floor.rotation.x=-Math.PI/2;floor.position.set(0,-1.15,2);sc.add(floor);
+const steel=MAT.plataLin();steel.color.set(0xaeb1b6);steel.roughness=.36;steel.roughnessMap=null;steel.anisotropy=.55;steel.anisotropyRotation=0;steel.clearcoat=.15;
 const panel=new THREE.Mesh(new THREE.BoxGeometry(2.25,.86,.035,1,1,1),steel);panel.position.set(0,-.025,-.0175);sc.add(panel);
 // letras en relieve
-const letMat=MAT.plataLin();letMat.color.set(0xb4b7bd);letMat.roughness=.28;
+const letMat=MAT.plataLin();letMat.color.set(0xb9bcc1);letMat.roughness=.26;letMat.roughnessMap=null;letMat.anisotropy=.3;
 const L5={};for(const k of 'MAGN')L5[k]=ext(D.letters[k],42,5,letMat);
 // la O: anillo + disco MagSafe al centro + cable
 const ringD=D.letters.O;L5.O=ext(ringD,42,5,letMat);
@@ -61,11 +61,21 @@ const Htag=mkHalo(D.tag,50,12);
 // anillo de carga azul alrededor del MagSafe
 const chg=new THREE.Mesh(new THREE.TorusGeometry(114*S,11*S,12,160),new THREE.MeshBasicMaterial({color:0x2f8dff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
 chg.position.copy(puck.position);chg.position.z=36*S;sc.add(chg);
+
+// listones de madera a los lados (como la maqueta de tienda) y baño de luz sobre la pared
+const woodTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=1024;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,256,0);gr.addColorStop(0,'#a9845d');gr.addColorStop(.5,'#bd9870');gr.addColorStop(1,'#a07a53');g.fillStyle=gr;g.fillRect(0,0,256,1024);
+  for(let i=0;i<120;i++){const x=Math.abs(Math.sin(i*12.9898)*43758.5453)%256;g.strokeStyle=`rgba(60,40,25,${.05+(i%7)*.015})`;g.lineWidth=1+(i%3);g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+6,300,x-6,700,x+3,1024);g.stroke();}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;})();
+const woodM=new THREE.MeshStandardMaterial({map:woodTex,roughness:.7,emissiveMap:woodTex,emissive:0x6a5844,emissiveIntensity:.35});
+for(const side of [-1,1])for(let i=0;i<14;i++){const sl=new THREE.Mesh(new THREE.BoxGeometry(.075,6,.07),woodM);sl.position.set(side*(1.36+i*.115),1.8,-.025);sc.add(sl);}
+for(const side of [-1,1]){const sp=new THREE.SpotLight(0xffe6c8,0,5,.38,.7,1.2);sp.position.set(side*1.95,2.3,.9);sp.target.position.set(side*1.95,-.6,0);sc.add(sp);sc.add(sp.target);window['sp'+side]=sp;}
+const wash=new THREE.SpotLight(0xfff0dc,0,6,.55,.9,1.4);wash.position.set(0,1.6,1.4);wash.target.position.set(0,-.1,0);sc.add(wash);sc.add(wash.target);
 const room=new THREE.PointLight(0xfff1e0,0,6,1.6);room.position.set(0,.2,.9);sc.add(room);
 const order=[['O',1.45],['N',1.75],['G',1.95],['A',2.12],['M',2.28]];
 function on(t,a){const p=P(t,a,a+.35,'o3');const fl=t>a&&t<a+.22?(.55+.45*Math.sin((t-a)*90)):1;return p*fl;}
 function apply(t){
-  const d=P(t,0,7,'io');cam.position.set(L(-.55,.35,d),L(.10,.02,d),L(6.3,5.7,d));cam.lookAt(L(-.05,.05,d),-.02,0);
+  const d=P(t,0,7,'io');cam.position.set(L(-.45,.3,d),L(.18,.1,d),L(8.4,7.7,d));cam.lookAt(L(-.04,.04,d),-.18,0);
   let tot=0;for(const [k,a] of order){const v=on(t,a);H5[k].material.opacity=v*.62;tot+=v;}
   const tg=on(t,2.5);Htag.material.opacity=tg*.5;tot+=tg;
   // carga MagSafe: anillo azul que se completa y se vuelve blanco
@@ -73,10 +83,10 @@ function apply(t){
   chg.geometry=new THREE.TorusGeometry(114*S,11*S,12,160,Math.max(.001,c*Math.PI*2));chg.rotation.z=Math.PI/2;
   chg.scale.setScalar(1+P(t,1.45,1.9)*.15);
   puckMat.emissive=new THREE.Color(0xdbe9ff);puckMat.emissiveIntensity=on(t,1.45)*.25;
-  room.intensity=tot/6*.9;sc.environmentIntensity=L(.3,.75,tot/6);
+  room.intensity=tot/6*.9;wash.intensity=L(.4,4.5,tot/6);window['sp-1'].intensity=window['sp1'].intensity=L(1.5,7,P(t,.2,1.0))*L(.7,1,tot/6);sc.environmentIntensity=L(.3,.75,tot/6);
   r.toneMappingExposure=L(.55,1.0,P(t,0,1.2))*L(1,1.08,tot/6);
 }
-const render=makeAccum(r);
+const render=makeAccum(r,1080,1350,2);
 window.scene=t=>{render(sc,cam,t,1,0,apply);
   $('k').style.opacity=P(t,2.7,3.1);
   [['t1',2.85],['t2',3.05]].forEach(([id,a])=>{$(id).style.transform=`translateY(${(1-P(t,a,a+.7,'o5'))*180}%)`;});
