@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{padding:0;background:#EC6C2D;display:block}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Jost;color:#fff;
+  background:radial-gradient(ellipse 80% 55% at 50% 42%,#F7955A 0%,#EC6C2D 55%,#CF5A20 100%)}
+#v::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 .25 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.el{position:absolute}
+.c{left:0;right:0;text-align:center}
+.flake{border-radius:50%;background:#fff}
+.rifv{position:absolute;left:0;right:0;bottom:250px;text-align:center;font-size:24px;color:rgba(255,255,255,.75);letter-spacing:.02em}
+</style></head><body>
+<div id="v">
+  <svg id="orn" class="el" style="left:0;top:0" width="1080" height="560" viewBox="0 0 1080 560"></svg>
+  <div id="snow"></div>
+
+  <div id="feliz" class="el c" style="top:520px;font-family:Caveat;font-weight:700;font-size:210px;color:#FBE3D1;line-height:1">Feliz</div>
+  <div id="nav" class="el c" style="top:690px;font-size:196px;font-weight:900;letter-spacing:-.04em;line-height:1">Navidad</div>
+  <div id="msg" class="el c" style="top:930px;padding:0 120px;font-size:44px;line-height:1.25;font-weight:500">Que la paz, la salud y la tranquilidad<br>se sienten a tu mesa.</div>
+
+  <svg id="tree" class="el" style="left:240px;top:1035px" width="600" height="470" viewBox="0 0 600 470"></svg>
+  <img class="el" src="img/LCA_logo_blanco.svg" style="left:430px;top:1492px;width:220px">
+  <div class="rifv">J-30215603-3</div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e;};
+// ── adornos colgantes
+const ORN=[[110,230,58,'#F4F0EA','stripe'],[310,360,72,'#ADADAD','dots'],[540,170,52,'#FFFFFF','swoosh'],[770,310,68,'#F4F0EA','dots'],[965,210,56,'#FFFFFF','stripe']];
+const orn=document.getElementById('orn'), og=[];
+ORN.forEach(([x,len,r,col,pat],i)=>{
+  const g=mk('g',{},orn);
+  mk('line',{x1:x,y1:0,x2:x,y2:len,stroke:'#FBE3D1','stroke-width':4},g);
+  mk('rect',{x:x-14,y:len-6,width:28,height:18,rx:4,fill:'#D9D2CB'},g);
+  mk('circle',{cx:x,cy:len+12+r,r:r,fill:col},g);
+  const cy=len+12+r;
+  if(pat==='stripe'){const id='cp'+i; const cp=mk('clipPath',{id},g); mk('circle',{cx:x,cy:cy,r:r},cp);
+    mk('rect',{x:x-r,y:cy-r*.32,width:2*r,height:r*.26,fill:'#EC6C2D','clip-path':`url(#${id})`},g);
+    mk('rect',{x:x-r,y:cy+r*.12,width:2*r,height:r*.12,fill:'#ADADAD','clip-path':`url(#${id})`},g);}
+  if(pat==='dots'){[[-.45,-.3],[.4,-.35],[0,.15],[-.35,.45],[.42,.38]].forEach(([dx,dy])=>mk('circle',{cx:x+dx*r,cy:cy+dy*r,r:r*.13,fill:'#EC6C2D'},g));}
+  if(pat==='swoosh'){mk('path',{d:`M${x-r*.8} ${cy+r*.15} Q${x} ${cy+r*.55} ${x+r*.8} ${cy-r*.05} Q${x} ${cy+r*.25} ${x-r*.8} ${cy+r*.15}Z`,fill:'#EC6C2D'},g);
+    mk('path',{d:`M${x-r*.7} ${cy-r*.1} Q${x} ${cy+r*.1} ${x+r*.6} ${cy-r*.2}`,stroke:'#ADADAD','stroke-width':5,fill:'none'},g);}
+  mk('ellipse',{cx:x-r*.35,cy:cy-r*.4,rx:r*.22,ry:r*.13,fill:'#fff',opacity:.6,transform:`rotate(-30 ${x-r*.35} ${cy-r*.4})`},g);
+  og.push({g,x,ph:i*1.3,amp:4+i%3});
+});
+// ── árbol hecho de swooshes del logo
+const tree=document.getElementById('tree'), tw=[], lights=[];
+const levels=[[300,64,520,'#FFFFFF'],[300,138,440,'#F4F0EA'],[300,206,360,'#FFFFFF'],[300,270,280,'#ADADAD'],[300,328,200,'#FFFFFF'],[300,378,124,'#F4F0EA']].reverse();
+// dibujo de abajo (ancho) a arriba (angosto), invertido para ordenar
+const L=[[300,410,540,'#FFFFFF'],[300,340,450,'#FBE3D1'],[300,276,370,'#FFFFFF'],[300,218,290,'#D9D2CB'],[300,166,210,'#FFFFFF'],[300,122,130,'#FBE3D1']];
+L.forEach(([cx,y,w,col],i)=>{
+  const h=Math.max(34,64-i*6), g=mk('g',{},tree);
+  mk('path',{d:`M${cx-w/2} ${y} Q${cx} ${y+h*1.5} ${cx+w/2} ${y-h*.55} Q${cx} ${y+h*.45} ${cx-w/2} ${y}Z`,fill:col},g);
+  tw.push({g,cx,y,ph:i*.9});
+  const n=Math.round(w/70);
+  for(let k=0;k<n;k++){const u=(k+.5)/n, px=cx-w/2+u*w, py=y+ (h*1.5-(h*1.5+h*.55)*u)*(u)*0.9+h*.25*Math.sin(u*Math.PI);
+    lights.push({e:mk('circle',{cx:px,cy:py-4,r:9,fill:(k+i)%2?'#FFD27A':'#EC6C2D'},g),ph:(k*1.7+i*.6)});}
+});
+// estrella
+const starG=mk('g',{transform:'translate(300 70)'},tree);
+const rays=mk('g',{},starG);
+for(let k=0;k<12;k++){const a=k*TAU/12; mk('line',{x1:Math.cos(a)*40,y1:Math.sin(a)*40,x2:Math.cos(a)*(k%2?62:80),y2:Math.sin(a)*(k%2?62:80),stroke:'#FFE7A8','stroke-width':6,'stroke-linecap':'round',opacity:.8},rays);}
+const pts=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?18:42;pts.push((Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r).toFixed(1));}
+mk('polygon',{points:pts.join(' '),fill:'#FFF6D8'},starG);
+// ── nieve (bucle perfecto de 10 s)
+const SN=document.getElementById('snow'), fl=[];
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+for(let i=0;i<80;i++){const d=document.createElement('div');d.className='el flake';const s=6+rnd()*14;d.style.width=d.style.height=s+'px';d.style.opacity=(.35+rnd()*.55).toFixed(2);SN.appendChild(d);
+  fl.push({d,x:rnd()*1080,y0:rnd()*1960,k:1+Math.floor(rnd()*2),amp:10+rnd()*30,ph:rnd()*TAU});}
+window.render=function(t){
+  og.forEach(o=>{const a=o.amp*Math.sin(TAU*t/5+o.ph);o.g.setAttribute('transform',`rotate(${a.toFixed(2)} ${o.x} 0)`);});
+  tw.forEach(w=>{const dx=6*Math.sin(TAU*t/5+w.ph);w.g.setAttribute('transform',`translate(${dx.toFixed(2)} 0)`);});
+  lights.forEach(l=>l.e.setAttribute('opacity',(.35+.65*(.5+.5*Math.sin(TAU*t/2.5+l.ph))).toFixed(2)));
+  rays.setAttribute('transform',`rotate(${(36*t)%360}) scale(${(1+.12*Math.sin(TAU*t/2.5)).toFixed(3)})`);
+  starG.setAttribute('transform',`translate(300 70) scale(${(1+.06*Math.sin(TAU*t/2.5)).toFixed(3)})`);
+  fl.forEach(f=>{const y=((f.y0+f.k*196*t)%1960)-40, x=f.x+f.amp*Math.sin(TAU*t/5*f.k+f.ph);f.d.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;});
+  document.getElementById('feliz').style.transform=`rotate(${(-4+1.2*Math.sin(TAU*t/5)).toFixed(2)}deg) translateY(${(6*Math.sin(TAU*t/5)).toFixed(1)}px)`;
+  document.getElementById('nav').style.transform=`scale(${(1+.015*Math.sin(TAU*t/2.5)).toFixed(4)})`;
+};
+render(0);
+</script></body></html>

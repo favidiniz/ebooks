@@ -1,0 +1,90 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{padding:0;background:#F4F0EA;display:block}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Jost;color:#45413E;
+  background:radial-gradient(ellipse 85% 60% at 50% 40%,#FFFCF7 0%,#F4F0EA 60%,#E9E2D9 100%)}
+#v::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.el{position:absolute}
+.c{left:0;right:0;text-align:center}
+#y2027{background:linear-gradient(100deg,#EC6C2D 0%,#EC6C2D 38%,#FFC08F 50%,#EC6C2D 62%,#EC6C2D 100%);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.rifv{position:absolute;left:0;right:0;bottom:250px;text-align:center;font-size:24px;color:#8E8882;letter-spacing:.02em}
+.conf{width:14px;height:26px;border-radius:3px}
+</style></head><body>
+<div id="v">
+  <svg id="fw" class="el" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div id="confetti"></div>
+
+  <div id="feliz" class="el c" style="top:500px;font-size:84px;font-weight:500;line-height:1">¡Feliz <b style="font-weight:900">Año Nuevo</b>!</div>
+  <div id="y2027" class="el c" style="top:590px;font-size:350px;font-weight:900;letter-spacing:-.05em;line-height:1">2027</div>
+  <div id="msg" class="el c" style="top:935px;padding:0 110px;font-size:44px;line-height:1.25;font-weight:500">Que llegue con más salud, más metas cumplidas y la <b class="o">tranquilidad de saberte protegido</b>.</div>
+
+  <svg id="glasses" class="el" style="left:327px;top:1092px" width="425" height="323" viewBox="0 0 500 380"></svg>
+  <div id="gracias" class="el c hand" style="top:1412px;font-size:56px;transform:rotate(-2deg)">¡Gracias por confiar en nosotros!</div>
+  <img class="el" src="img/LCA_logo_color.svg" style="left:445px;top:1508px;width:190px">
+  <div class="rifv">J-30215603-3</div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e;};
+let seed=11; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+// ── fuegos artificiales: ráfagas que se repiten (bucle de 10 s)
+const fw=document.getElementById('fw'), bursts=[];
+[[200,260,2.5,0,'#EC6C2D'],[860,230,2.5,1.25,'#ADADAD'],[540,140,5,.6,'#F7A36C'],[130,330,5,3.1,'#ADADAD'],[950,380,5,1.9,'#EC6C2D'],[700,330,5,4.0,'#F7A36C']].forEach(([x,y,per,off,col])=>{
+  const g=mk('g',{transform:`translate(${x} ${y})`},fw), parts=[];
+  const n=16;
+  for(let k=0;k<n;k++){const a=k*TAU/n;
+    parts.push({l:mk('line',{x1:0,y1:0,x2:0,y2:0,stroke:col,'stroke-width':7,'stroke-linecap':'round'},g),d:mk('circle',{r:6,fill:col},g),a});}
+  const core=mk('circle',{r:0,fill:'#FFD9BE'},g);
+  bursts.push({g,parts,core,per,off,R:110+rnd()*60});
+});
+// ── confeti (bucle perfecto)
+const CF=document.getElementById('confetti'), cf=[];
+const cols=['#EC6C2D','#ADADAD','#F7A36C','#FFFFFF','#D9D2CB'];
+for(let i=0;i<60;i++){const d=document.createElement('div');d.className='el conf';d.style.background=cols[i%cols.length];
+  const s=.6+rnd()*.7;d.style.width=(14*s)+'px';d.style.height=(26*s)+'px';if(i%5===3)d.style.boxShadow='0 0 0 2px #E2DAD0';CF.appendChild(d);
+  cf.push({d,x:rnd()*1080,y0:rnd()*1980,k:1+Math.floor(rnd()*2),amp:20+rnd()*40,ph:rnd()*TAU,rs:(rnd()<.5?-1:1)*(1+Math.floor(rnd()*2))});}
+// ── copas
+const G=document.getElementById('glasses');
+function flute(parent,flip){
+  const g=mk('g',{},parent);
+  const defs=mk('defs',{},g);
+  const lg=mk('linearGradient',{id:'liq'+flip,x1:0,y1:0,x2:0,y2:1},defs);mk('stop',{offset:0,'stop-color':'#FFD08A'},lg);mk('stop',{offset:1,'stop-color':'#F2A04E'},lg);
+  // copa centrada en (0,0) = base del cáliz
+  mk('path',{d:'M-46 -250 L46 -250 L36 -40 Q0 -8 -36 -40Z',fill:'#FFFFFF','fill-opacity':.65,stroke:'#ADADAD','stroke-width':6,'stroke-linejoin':'round'},g);
+  mk('path',{d:'M-41 -190 L41 -190 L35 -44 Q0 -14 -35 -44Z',fill:`url(#liq${flip})`},g);
+  const bub=[];for(let k=0;k<7;k++)bub.push({c:mk('circle',{r:3+k%3,fill:'#FFF6E6'},g),x:-24+k*8,ph:k*.37});
+  mk('rect',{x:-4,y:-24,width:8,height:130,rx:4,fill:'#ADADAD'},g);
+  mk('ellipse',{cx:0,cy:108,rx:48,ry:12,fill:'#ADADAD'},g);
+  mk('path',{d:'M-30 -236 L-24 -60',stroke:'#fff','stroke-width':6,'stroke-linecap':'round',opacity:.8},g);
+  return {g,bub};
+}
+const L=flute(G,0), R=flute(G,1);
+const spark=mk('g',{transform:'translate(250 70)'},G), sp=[];
+for(let k=0;k<10;k++){const a=-Math.PI/2+ (k-4.5)*.28; sp.push({l:mk('line',{x1:0,y1:0,x2:0,y2:0,stroke:k%2?'#EC6C2D':'#F7A36C','stroke-width':6,'stroke-linecap':'round'},spark),a});}
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), eo=x=>1-Math.pow(1-x,3);
+window.render=function(t){
+  bursts.forEach(b=>{const u=(((t-b.off)%b.per)+b.per)%b.per/ b.per; const p=eo(cl(u/.55)), fade=1-cl((u-.35)/.5);
+    b.parts.forEach(q=>{const r1=b.R*p, r0=Math.max(0,r1-46*(1-p*.6));
+      q.l.setAttribute('x1',(Math.cos(q.a)*r0).toFixed(1));q.l.setAttribute('y1',(Math.sin(q.a)*r0+20*p*p).toFixed(1));
+      q.l.setAttribute('x2',(Math.cos(q.a)*r1).toFixed(1));q.l.setAttribute('y2',(Math.sin(q.a)*r1+20*p*p).toFixed(1));
+      q.d.setAttribute('cx',(Math.cos(q.a)*(r1+16)).toFixed(1));q.d.setAttribute('cy',(Math.sin(q.a)*(r1+16)+28*p*p).toFixed(1));});
+    b.g.setAttribute('opacity',(u<.02?0:fade).toFixed(2));
+    b.core.setAttribute('r',(26*(1-cl(u/.25))).toFixed(1));});
+  cf.forEach(c=>{const y=((c.y0+c.k*198*t)%1980)-60, x=c.x+c.amp*Math.sin(TAU*t/5*c.k+c.ph);
+    c.d.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(c.rs*72*t+c.ph*57).toFixed(1)}deg) scaleY(${Math.cos(TAU*t/2.5*c.k+c.ph).toFixed(3)})`;});
+  // brindis cada 5 s
+  const u=(t%5)/5; const lean=u<.3? eo(u/.3): u<.42?1: 1-eo(cl((u-.42)/.3));
+  const ang=6+10*lean, dx=40*lean;
+  L.g.setAttribute('transform',`translate(${150+dx} 260) rotate(${ang})`);
+  R.g.setAttribute('transform',`translate(${350-dx} 260) rotate(${-ang})`);
+  [L,R].forEach(F=>F.bub.forEach(b=>{const v=((t*.8+b.ph)%1);b.c.setAttribute('cx',b.x+3*Math.sin(TAU*(t+b.ph)));b.c.setAttribute('cy',(-60-120*v).toFixed(1));b.c.setAttribute('opacity',(1-v).toFixed(2));}));
+  const s=cl((u-.28)/.22); sp.forEach(q=>{const r0=30+60*eo(s), r1=r0+40*(1-s);q.l.setAttribute('x1',(Math.cos(q.a)*r0).toFixed(1));q.l.setAttribute('y1',(Math.sin(q.a)*r0).toFixed(1));q.l.setAttribute('x2',(Math.cos(q.a)*r1).toFixed(1));q.l.setAttribute('y2',(Math.sin(q.a)*r1).toFixed(1));});
+  spark.setAttribute('opacity',(s>0&&s<1?1-s*.9:0).toFixed(2));
+  document.getElementById('y2027').style.backgroundPosition=`${(100-((t%5)/5)*200).toFixed(1)}% 0`;
+  document.getElementById('y2027').style.transform=`scale(${(1+.02*Math.sin(TAU*t/2.5)).toFixed(4)})`;
+  document.getElementById('gracias').style.transform=`rotate(${(-2+1.2*Math.sin(TAU*t/5)).toFixed(2)}deg)`;
+};
+render(0);
+</script></body></html>
