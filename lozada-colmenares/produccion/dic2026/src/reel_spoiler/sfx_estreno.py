@@ -1,7 +1,7 @@
 # Diseño de sonido original (sintetizado, sin samples ni derechos de terceros) para «No seas sapo».
-# Uso: python3 sfx_estreno.py  → Reel_Estreno_Sin_Spoilers.wav (28.2 s)
+# Uso: python3 sfx_estreno.py  → Reel_Estreno_Sin_Spoilers.wav (31.2 s)
 import numpy as np, wave
-SR=44100; DUR=28.2; N=int(SR*DUR); t=np.arange(N)/SR
+SR=44100; DUR=31.2; N=int(SR*DUR); t=np.arange(N)/SR
 rng=np.random.default_rng(7)
 mix=np.zeros((N,2))
 def env(a,d,length):
@@ -32,7 +32,7 @@ for tt,g in [(.55,.6),(1.25,.6),(1.95,.6),(2.65,.6),(3.35,.6),(4.05,.6),(5.2,1.0
 def crackle(length,dens=.02,gain=1):
     m=int(length*SR); s=np.zeros(m); k=rng.random(m)<dens; s[k]=rng.uniform(-1,1,k.sum())
     s=s-lowpass(s,1500); s*=np.minimum(1,np.arange(m)/(.01*SR))*np.minimum(1,(m-np.arange(m))/(.05*SR)); return s*gain
-for tt,L,g in [(.55,.3,1),(1.25,.3,1),(1.95,.3,1),(2.65,.3,1),(3.35,.3,1),(4.05,.3,1),(5.2,.4,1),(6.0,.2,.8),(7.75,.3,1),(10.6,.2,.8),(13.05,.55,1),(14.6,.2,.9),(15.6,.4,.9),(17.4,.2,.7),(18.1,.4,.8),(19.7,.4,.8),(21.3,.4,.8),(23.0,.2,.7),(24.0,.5,.9)]:
+for tt,L,g in [(.55,.3,1),(1.25,.3,1),(1.95,.3,1),(2.65,.3,1),(3.35,.3,1),(4.05,.3,1),(5.2,.4,1),(6.0,.2,.8),(7.75,.3,1),(10.6,.2,.8),(13.05,.55,1),(14.6,.2,.9),(15.6,.4,.9),(17.4,.2,.7),(18.1,.4,.8),(19.7,.4,.8),(21.3,.4,.8),(23.0,.2,.7),(23.4,1.2,.7),(25.9,.5,.9)]:
     add(crackle(L,.05,g),tt,.6,pan=rng.uniform(-.5,.5))
 m=int(4.3*SR); x=np.arange(m)/SR; add(crackle(4.3,.012,1)*(.2+.8*np.minimum(1,x/1.5)),6.3,.4)   # logo electrificado
 
@@ -48,12 +48,13 @@ def braam(length=2.2,f0=55):
     s=sum(saw(f0*r,m)*a for r,a in [(1,1),(1.005,.8),(2,.5),(1.5,.45),(.5,.7)])
     s=lowpass(s,420)*np.minimum(1,x/.03)*np.exp(-x/.9); return s
 add(braam(2.4,49),15.6,.55)
-add(braam(2.6,52),24.0,.6)
+add(braam(2.6,46),23.05,.6)
+add(braam(2.6,52),25.9,.45)
 # 7) golpes (impactos graves)
 def boom(length=1.4):
     m=int(length*SR); x=np.arange(m)/SR; f=70*np.exp(-x*6)+38
     return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-x/.35)
-for tt in (5.2,6.0,10.6,14.6,17.4,23.0,24.0): add(boom(),tt,.9)
+for tt in (5.2,6.0,10.6,14.6,17.4,23.0,25.9): add(boom(),tt,.9)
 for tt in (18.1,19.7,21.3): add(boom(.8),tt,.6)
 # 8) whooshes antes de cada corte
 for tt in (6.0,10.6,14.6,17.4,23.0):
@@ -62,7 +63,10 @@ for tt in (6.0,10.6,14.6,17.4,23.0):
 for k in np.arange(16.2,23.0,.8): add(boom(.4)*.5,k,.35)
 # 10) campanita final en el logo
 for fq,d in [(1318,0),(1760,.08),(2637,.16)]:
-    m=int(1.6*SR); x=np.arange(m)/SR; add(np.sin(2*np.pi*fq*x)*np.exp(-x/.5)*.18,25.3+d)
+    m=int(1.6*SR); x=np.arange(m)/SR; add(np.sin(2*np.pi*fq*x)*np.exp(-x/.5)*.22,24.75+d)
+    add(np.sin(2*np.pi*fq*x)*np.exp(-x/.5)*.15,27.2+d)
+# 11) transformación: barrido ascendente brillante
+m=int(.6*SR); x=np.arange(m)/SR; add(np.sin(2*np.pi*np.cumsum(400+2600*(x/.6)**2)/SR)*np.exp(-((x-.45)/.2)**2)*.25,24.2)
 # master
 mix=np.tanh(mix*1.1); mix/=np.max(np.abs(mix))*1.12
 fade=np.ones(N); fn=int(.8*SR); fade[-fn:]=np.linspace(1,0,fn); mix*=fade[:,None]
