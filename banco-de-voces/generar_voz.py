@@ -1,5 +1,5 @@
 """Genera un guion con una voz del banco.
-Uso: python3 generar_voz.py nino_7 guion.txt salida.wav
+Uso: python3 generar_voz.py varon_1 guion.txt salida.wav
 La clave de Gemini va en GEMINI_API_KEY (en Claude Code la pone el entorno).
 Requiere ffmpeg con rubberband."""
 import base64, json, os, subprocess, sys, tempfile, urllib.request
@@ -7,8 +7,6 @@ import base64, json, os, subprocess, sys, tempfile, urllib.request
 LITE = "gemini-3.8-flash-lite-tts"
 FULL = "gemini-3.8-flash-tts"
 ALEGRE = "[niño varón de 8 años, alegre y espontáneo, sonriendo, español de Venezuela] "
-NINO = ("[niño varón de 7 años, habla normal y natural, contento pero tranquilo, "
-        "sin exagerar ni dramatizar, español de Venezuela] ")
 SERENO = ("[niño varón de 7 años, voz suave, natural y tierna, como hablando bajito "
           "a su teléfono, español de Venezuela] ")
 # nombre: (modelo, voz base, direccion, timbre, tono)
@@ -16,7 +14,6 @@ VOCES = {
     "varon_1": (FULL, "Puck", ALEGRE, 1.0, 1.0),
     "varon_2": (FULL, "Puck", ALEGRE, 1.05, 1.18),
     "varon_3": (LITE, "Sadachbia", SERENO, 1.04, 1.15),
-    "nino_7": (FULL, "Puck", NINO, 1.21, 1.24),
 }
 
 
