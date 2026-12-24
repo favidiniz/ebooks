@@ -1,0 +1,94 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<title>La cama de la abuela · 03</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@500;600;700;800&family=Caveat:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9AA5C;--hi:#EBD7A0;--dk:#8F7030;--iv:#FBF8F1;--ink:#1A1712}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#0C0B09}
+#st{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0C0B09;font-family:Montserrat,sans-serif;color:var(--iv)}
+.abs{position:absolute}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,11,9,.82) 0%,rgba(12,11,9,.35) 22%,rgba(12,11,9,0) 38%,rgba(12,11,9,0) 70%,rgba(12,11,9,.7) 100%)}
+.frame{position:absolute;inset:26px;z-index:60;border:1.5px solid rgba(201,170,92,.5);border-radius:22px;pointer-events:none}
+.tx{position:absolute;left:70px;right:70px;text-align:center;z-index:30;font:500 78px/1.06 "Cormorant Garamond",serif;color:var(--iv);text-shadow:0 4px 28px rgba(0,0,0,.75)}
+.tx i{color:var(--hi)}
+.tx.sm{font-size:62px}
+.caps{position:absolute;left:0;right:0;text-align:center;z-index:30;font:700 22px Montserrat;letter-spacing:.4em;padding-left:.4em;text-transform:uppercase;color:var(--hi);text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.w{display:inline-block}
+.l{display:inline-block}
+@keyframes wIn{from{opacity:0;transform:translateY(34px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes letIn{from{opacity:0;transform:translateY(70px) rotate(6deg);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes kb{from{transform:scale(1.14) translate(var(--kx,0),var(--ky,0))}to{transform:scale(1.0) translate(0,0)}}
+@keyframes kbIn{from{transform:scale(1.0)}to{transform:scale(1.12)}}
+.dust{position:absolute;top:-30px;border-radius:50%;z-index:25;background:radial-gradient(circle,#FFF3CF 0%,#EBD7A0 40%,rgba(201,170,92,0) 72%)}
+@keyframes fall{from{transform:translate(0,0)}to{transform:translate(var(--x),1420px)}}
+@keyframes rise{from{transform:translate(0,0)}to{transform:translate(var(--x),-1450px)}}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.star{position:absolute;z-index:31}
+@keyframes spk{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.logo{position:absolute;left:50%;z-index:40}
+.rif{position:absolute;left:0;right:0;text-align:center;z-index:40;font:600 17px Montserrat;letter-spacing:.3em;color:rgba(251,248,241,.65)}
+
+.bg3{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#2A2112,#0C0B09 72%)}
+.stack{position:absolute;left:290px;top:860px;width:500px;z-index:10;animation:silIn 1s ease-out .2s both}
+@keyframes silIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.fold{height:62px;margin-top:-6px;border-radius:14px;background:linear-gradient(180deg,#FFFCF6,#EDE6D6);box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 -6px 0 rgba(143,112,48,.12);border:1px solid rgba(143,112,48,.25);position:relative}
+.fold:after{content:"";position:absolute;left:14px;right:14px;top:10px;border-top:1.5px dashed rgba(143,112,48,.45)}
+.rb{position:absolute;z-index:12;background:linear-gradient(90deg,#8F7030,#EBD7A0 35%,#C9AA5C 60%,#8F7030)}
+.rbv{left:520px;top:850px;width:40px;height:220px;animation:rbOff .7s cubic-bezier(.6,0,.3,1) 1.5s forwards}
+@keyframes rbOff{to{transform:translateY(900px);opacity:0}}
+.bowS{position:absolute;left:450px;top:790px;width:180px;height:144px;z-index:13;animation:bowOff 1s cubic-bezier(.5,-.4,.5,1) 1.2s forwards}
+@keyframes bowOff{0%{transform:none}30%{transform:scale(1.2) rotate(-8deg)}100%{transform:translateY(-800px) rotate(40deg) scale(.6);opacity:0}}
+.sheet{position:absolute;left:170px;top:400px;width:740px;height:620px;z-index:11;border-radius:18px;transform-origin:50% 100%;
+ background:linear-gradient(160deg,#FFFCF6 0%,#F5F0E4 40%,#EBE3D1 100%);box-shadow:0 30px 60px rgba(0,0,0,.5);
+ animation:unfurl 1.3s cubic-bezier(.2,1.2,.3,1) 2.0s both,wave 3s ease-in-out 3.3s infinite alternate}
+.sheet:before{content:"";position:absolute;inset:22px;border:2px solid rgba(201,170,92,.7);border-radius:10px}
+.sheet:after{content:"";position:absolute;inset:34px;border:1px dashed rgba(201,170,92,.55);border-radius:6px}
+.sheet .fl{position:absolute;inset:0;border-radius:18px;background:repeating-linear-gradient(100deg,rgba(143,112,48,0) 0 90px,rgba(143,112,48,.07) 120px,rgba(143,112,48,0) 150px)}
+@keyframes unfurl{0%{opacity:0;transform:scaleY(.08) translateY(400px)}40%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes wave{from{transform:skewX(0) scaleY(1)}to{transform:skewX(-1.2deg) scaleY(.985)}}
+.mono{position:absolute;left:50%;top:150px;width:180px;margin-left:-90px;opacity:0;animation:wIn .9s ease-out 3.0s both;filter:sepia(1) saturate(1.4) brightness(.85)}
+.mtxt{position:absolute;left:0;right:0;top:380px;text-align:center;font:400 64px "Pinyon Script",cursive;color:#8F7030;opacity:0;animation:wIn .9s ease-out 3.4s both}
+
+.thr{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:50;pointer-events:none;overflow:visible}
+.thr path{fill:none;stroke-linecap:round}
+.thr .g{stroke:#EBD7A0;stroke-width:12;opacity:.28;filter:blur(6px)}
+.thr .c{stroke:#EBD7A0;stroke-width:4}
+.thr .d{stroke-dasharray:2600;stroke-dashoffset:2600;animation:thDraw 2.6s cubic-bezier(.45,.05,.4,1) .15s forwards}
+@keyframes thDraw{to{stroke-dashoffset:0}}
+.spark{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px;border-radius:50%;z-index:51;background:radial-gradient(circle,#FFFFFF,#FFF3CF 35%,rgba(235,215,160,0) 70%);
+ offset-rotate:0deg;animation:spk2 2.6s cubic-bezier(.45,.05,.4,1) .15s both}
+@keyframes spk2{0%{offset-distance:0%;opacity:1}96%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.clk{position:absolute;left:60px;top:56px;z-index:55;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 12px;border-radius:40px;
+ background:rgba(12,11,9,.72);border:1.5px solid rgba(201,170,92,.75);font:700 24px Montserrat;color:#EBD7A0;letter-spacing:.04em;animation:popIn .6s cubic-bezier(.2,1.5,.4,1) .1s both}
+.clk svg{width:34px;height:34px}
+.clk .mh{transform-origin:17px 17px;animation:mh 1.4s cubic-bezier(.3,0,.2,1) .2s both}
+@keyframes mh{from{transform:rotate(-300deg)}to{transform:none}}
+.nar{position:absolute;left:80px;right:80px;text-align:center;z-index:30;font:500 60px/1.12 "Cormorant Garamond",serif;color:var(--iv);text-shadow:0 4px 26px rgba(0,0,0,.85)}
+.nar i{color:var(--hi)}
+.sil{filter:brightness(0) drop-shadow(0 0 2px #EBD7A0) drop-shadow(0 0 18px rgba(201,170,92,.55))}
+
+</style></head><body><div id="st">
+
+<div class="bg3"></div><i class="dust" style="left:507px;top:-30px;width:6px;height:6px;--x:65px;z-index:25;animation:fall 8.7s linear -8.2s infinite,tw 1.3s ease-in-out -1.9s infinite"></i><i class="dust" style="left:508px;top:-30px;width:6px;height:6px;--x:-57px;z-index:25;animation:fall 9.2s linear -8.9s infinite,tw 2.3s ease-in-out -1.9s infinite"></i><i class="dust" style="left:964px;top:-30px;width:12px;height:12px;--x:35px;z-index:25;animation:fall 12.5s linear -1.4s infinite,tw 2.5s ease-in-out -1.0s infinite"></i><i class="dust" style="left:46px;top:-30px;width:8px;height:8px;--x:40px;z-index:25;animation:fall 9.7s linear -4.0s infinite,tw 1.4s ease-in-out -0.0s infinite"></i><i class="dust" style="left:701px;top:-30px;width:14px;height:14px;--x:38px;z-index:25;animation:fall 9.9s linear -6.7s infinite,tw 2.1s ease-in-out -1.6s infinite"></i><i class="dust" style="left:61px;top:-30px;width:11px;height:11px;--x:55px;z-index:25;animation:fall 9.6s linear -3.7s infinite,tw 1.4s ease-in-out -1.8s infinite"></i><i class="dust" style="left:858px;top:-30px;width:13px;height:13px;--x:17px;z-index:25;animation:fall 12.5s linear -2.7s infinite,tw 2.5s ease-in-out -1.1s infinite"></i><i class="dust" style="left:725px;top:-30px;width:6px;height:6px;--x:2px;z-index:25;animation:fall 11.0s linear -0.3s infinite,tw 1.2s ease-in-out -0.6s infinite"></i><i class="dust" style="left:142px;top:-30px;width:7px;height:7px;--x:5px;z-index:25;animation:fall 7.8s linear -5.3s infinite,tw 2.3s ease-in-out -1.6s infinite"></i><i class="dust" style="left:754px;top:-30px;width:10px;height:10px;--x:-12px;z-index:25;animation:fall 10.1s linear -7.8s infinite,tw 1.7s ease-in-out -0.8s infinite"></i><i class="dust" style="left:55px;top:-30px;width:7px;height:7px;--x:-13px;z-index:25;animation:fall 10.7s linear -4.2s infinite,tw 1.3s ease-in-out -0.3s infinite"></i><i class="dust" style="left:922px;top:-30px;width:12px;height:12px;--x:13px;z-index:25;animation:fall 9.1s linear -8.4s infinite,tw 2.2s ease-in-out -0.3s infinite"></i><i class="dust" style="left:1006px;top:-30px;width:9px;height:9px;--x:-79px;z-index:25;animation:fall 7.8s linear -0.5s infinite,tw 1.2s ease-in-out -1.6s infinite"></i><i class="dust" style="left:840px;top:-30px;width:7px;height:7px;--x:-48px;z-index:25;animation:fall 8.8s linear -8.0s infinite,tw 2.5s ease-in-out -1.6s infinite"></i><i class="dust" style="left:448px;top:-30px;width:9px;height:9px;--x:37px;z-index:25;animation:fall 9.4s linear -3.4s infinite,tw 2.2s ease-in-out -2.0s infinite"></i><i class="dust" style="left:153px;top:-30px;width:8px;height:8px;--x:89px;z-index:25;animation:fall 10.2s linear -8.0s infinite,tw 2.3s ease-in-out -0.2s infinite"></i><i class="dust" style="left:808px;top:-30px;width:7px;height:7px;--x:-85px;z-index:25;animation:fall 9.6s linear -0.7s infinite,tw 1.8s ease-in-out -1.8s infinite"></i><i class="dust" style="left:326px;top:-30px;width:5px;height:5px;--x:-75px;z-index:25;animation:fall 11.1s linear -3.1s infinite,tw 1.5s ease-in-out -1.8s infinite"></i><i class="dust" style="left:949px;top:-30px;width:9px;height:9px;--x:-28px;z-index:25;animation:fall 9.9s linear -6.8s infinite,tw 1.7s ease-in-out -1.6s infinite"></i><i class="dust" style="left:710px;top:-30px;width:13px;height:13px;--x:60px;z-index:25;animation:fall 10.4s linear -8.6s infinite,tw 1.5s ease-in-out -1.3s infinite"></i><i class="dust" style="left:597px;top:-30px;width:6px;height:6px;--x:80px;z-index:25;animation:fall 8.3s linear -3.3s infinite,tw 1.2s ease-in-out -1.9s infinite"></i><i class="dust" style="left:999px;top:-30px;width:9px;height:9px;--x:-82px;z-index:25;animation:fall 10.7s linear -3.3s infinite,tw 1.2s ease-in-out -1.5s infinite"></i><i class="dust" style="left:264px;top:-30px;width:10px;height:10px;--x:-19px;z-index:25;animation:fall 8.7s linear -0.1s infinite,tw 1.8s ease-in-out -1.9s infinite"></i><i class="dust" style="left:555px;top:-30px;width:14px;height:14px;--x:3px;z-index:25;animation:fall 9.4s linear -7.9s infinite,tw 1.2s ease-in-out -1.8s infinite"></i>
+<div class="stack"><div class="fold"></div><div class="fold"></div><div class="fold"></div><div class="fold"></div></div>
+<div class="rb rbv"></div><svg class="bowS" viewBox="0 0 300 240"><defs><linearGradient id="gbs" x1="0" x2="1"><stop offset="0" stop-color="#8F7030"/><stop offset=".4" stop-color="#EBD7A0"/><stop offset=".7" stop-color="#C9AA5C"/><stop offset="1" stop-color="#8F7030"/></linearGradient></defs>
+<path d="M150 120 C90 20 10 30 30 110 C40 150 110 140 150 120Z" fill="url(#gbs)" stroke="#6E5524" stroke-width="3"/>
+<path d="M150 120 C210 20 290 30 270 110 C260 150 190 140 150 120Z" fill="url(#gbs)" stroke="#6E5524" stroke-width="3"/>
+<path d="M140 125 L95 235 L125 215 L140 240Z" fill="url(#gbs)"/><path d="M160 125 L205 235 L175 215 L160 240Z" fill="url(#gbs)"/>
+<ellipse cx="150" cy="122" rx="28" ry="32" fill="url(#gbs)" stroke="#6E5524" stroke-width="3"/></svg>
+<div class="sheet"><div class="fl"></div><img class="mono" src="assets/reel3/crown.png" alt=""><div class="mtxt">Para diciembre</div></div>
+<div class="nar" style="top:110px"><span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 0.50s both">Me</span> <span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 0.61s both">ponen</span> <span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 0.72s both">las</span> <span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 0.83s both">sábanas</span> <span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 0.94s both">buenas,</span></div>
+<div class="nar sm" style="top:1080px;font-size:56px"><span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 3.40s both">las</span> <span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 3.52s both">que</span> <span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 3.64s both">la</span> <span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 3.76s both">abuela</span> <span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 3.88s both">guarda</span> <br> <span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 4.00s both"><i>solo</i></span> <span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 4.12s both"><i>para</i></span> <span class="w" style="animation:wIn 0.75s cubic-bezier(.2,.8,.2,1) 4.24s both"><i>diciembre.</i></span></div>
+<div class="clk"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#C9AA5C" stroke-width="2"/><line x1="17" y1="17" x2="10.1" y2="21.0" stroke="#EBD7A0" stroke-width="2.6" stroke-linecap="round"/><g class="mh" style="transform:rotate(0deg)"><line x1="17" y1="17" x2="17" y2="5" stroke="#EBD7A0" stroke-width="2" stroke-linecap="round"/></g></svg>8:00 p. m.</div>
+<svg class="thr" viewBox="0 0 1080 1350"><path class="g d" d="M0 1255 C 300 1185, 760 1260, 1080 1190"/><path class="c d" d="M0 1255 C 300 1185, 760 1260, 1080 1190"/></svg><div class="spark" style="offset-path:path('M0 1255 C 300 1185, 760 1260, 1080 1190')"></div>
+
+<div class="frame"></div>
+</div>
+<script>
+window.__ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>0))).then(()=>Promise.all([].map(s=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=s;})))));
+window.__seek=t=>{document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000;});};
+if(!/render/.test(location.search)){const t0=performance.now();(function loop(){__seek(((performance.now()-t0)/1000)%8);requestAnimationFrame(loop)})();}
+</script></body></html>
