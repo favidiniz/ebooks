@@ -18,7 +18,8 @@ NOTE = ("Audiolibro de romance oscuro, leído en español latinoamericano neutro
         "Ella es la narradora: voz femenina cálida, íntima y expresiva, con pausas dramáticas; también interpreta a Lira, "
         "una muchacha de veintidós años, pobre, orgullosa e insolente, con una voz más joven y claramente distinta de la narración. "
         "Él interpreta al príncipe Darián, de voz grave, profunda, fría y burlona, y también a los demás hombres, cambiando la voz según se indica. "
-        "Las indicaciones entre corchetes son de actuación y nunca se leen en voz alta.\n\n")
+        "Las indicaciones entre corchetes son de actuación y nunca se leen en voz alta. "
+        "Muy importante: TODAS las líneas que empiezan con «Ella:» las lee siempre la voz de mujer, también cuando la narración sigue los pensamientos de Darián o de otro hombre; la voz de hombre solo lee las líneas que empiezan con «Él:».\n\n")
 
 def lines(items):
     out = []
@@ -68,6 +69,25 @@ def tts(text, fn):
     print(f"  {os.path.basename(fn)} en {time.time()-t0:.0f}s, modelo={MODELS[0]}", flush=True)
     return fn
 
+def assemble(outdir, bl, out_mp3, upto=None):
+    """Concatena bloques (usa subpartes a,b.. si existen) con pausas; 1,8 s entre escenas."""
+    seq = []
+    for i, (c, scene_end) in enumerate(bl, 1):
+        if upto and i > upto: break
+        subs = sorted(f for f in os.listdir(outdir) if re.fullmatch(f"bloque{i:02d}[a-z].wav", f))
+        files = subs or [f"bloque{i:02d}.wav"]
+        for f in files: seq += [os.path.join(outdir, f), ("gap", 0.5)]
+        if scene_end: seq[-1] = ("gap", 1.8)
+    lst = os.path.join(outdir, "lista.txt"); lines = []
+    for x in seq:
+        if isinstance(x, tuple):
+            g = os.path.join(outdir, f"gap{int(x[1]*10)}.wav")
+            if not os.path.exists(g): subprocess.run(["ffmpeg","-loglevel","error","-y","-f","lavfi","-i","anullsrc=r=24000:cl=mono","-t",str(x[1]),"-c:a","pcm_s16le",g], check=True)
+            x = g
+        lines.append(f"file '{os.path.abspath(x)}'")
+    open(lst, "w").write("\n".join(lines) + "\n")
+    subprocess.run(["ffmpeg","-loglevel","error","-y","-f","concat","-safe","0","-i",lst,"-af","loudnorm=I=-18:TP=-1.5","-ar","24000","-ac","1","-c:a","libmp3lame","-b:a","64k",out_mp3], check=True)
+
 if __name__ == "__main__":
     src, outdir = sys.argv[1], sys.argv[2]
     os.makedirs(outdir, exist_ok=True)
@@ -76,7 +96,14 @@ if __name__ == "__main__":
     a = int(sys.argv[3]) if len(sys.argv) > 3 else 1
     b = int(sys.argv[4]) if len(sys.argv) > 4 else len(bl)
     print(f"{len(bl)} bloques; tamaños: {[sum(len(x) for x in c) for c, _ in bl]}", flush=True)
+    split = int(os.environ.get("SPLIT", "1"))
     for i in range(a, b + 1):
         c, _ = bl[i-1]
-        open(os.path.join(outdir, f"bloque{i:02d}.txt"), "w").write("\n".join(c))
-        tts("\n".join(c), os.path.join(outdir, f"bloque{i:02d}.wav"))
+        n = max(1, min(split, len(c)))
+        size = -(-len(c) // n)
+        for j in range(n):
+            part = c[j*size:(j+1)*size]
+            if not part: continue
+            name = f"bloque{i:02d}" + (chr(97+j) if n > 1 else "")
+            open(os.path.join(outdir, name + ".txt"), "w").write("\n".join(part))
+            tts("\n".join(part), os.path.join(outdir, name + ".wav"))
