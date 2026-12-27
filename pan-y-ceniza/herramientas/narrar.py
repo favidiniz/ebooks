@@ -81,7 +81,7 @@ def tts(spk, emo, text, cache):
     fn = os.path.join(cache, key + ".wav")
     if os.path.exists(fn): return fn
     body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":voice}}}}}
-    for attempt in range(8):
+    for attempt in range(40):
         try:
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent", data=json.dumps(body).encode(), headers={"Content-Type":"application/json","x-goog-api-key":"dummy"})
             r = json.load(urllib.request.urlopen(req, timeout=300))
@@ -95,7 +95,7 @@ def tts(spk, emo, text, cache):
         except Exception as e:
             code = getattr(e, "code", None)
             print(f"  reintento {attempt+1} ({code or e}) [{spk}] {text[:40]!r}", flush=True)
-            time.sleep(min(60, 4 * 2 ** attempt))
+            time.sleep(min(45, 4 * 2 ** attempt))
     raise SystemExit("Falló TTS: " + text[:80])
 
 def silence(path, secs):
