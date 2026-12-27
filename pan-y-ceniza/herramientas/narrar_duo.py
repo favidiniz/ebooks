@@ -53,8 +53,16 @@ def tts(text, fn):
                 {"speaker":"Él","voiceConfig":{"prebuiltVoiceConfig":{"voiceName":EL}}}]}}}}
     t0 = time.time(); r = None
     while MODELS:
+        b = body
+        if MODELS[0].startswith("gemini-3.8"):
+            # este modelo exige el hablante por fragmento y lee los corchetes: se quitan
+            parts = []
+            for l in text.split("\n"):
+                spk, t = l.split(": ", 1)
+                parts.append({"text": re.sub(r"^\[[^\]]*\]\s*", "", t), "speechMetadata": {"speaker": spk}})
+            b = {"contents":[{"role":"user","parts":parts}], "generationConfig": body["generationConfig"]}
         req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODELS[0]}:generateContent",
-            data=json.dumps(body).encode(), headers={"Content-Type":"application/json","x-goog-api-key":"dummy"})
+            data=json.dumps(b).encode(), headers={"Content-Type":"application/json","x-goog-api-key":"dummy"})
         try: r = json.load(urllib.request.urlopen(req, timeout=900)); break
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
