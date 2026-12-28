@@ -1,4 +1,9 @@
-# Plan de contenidos LC&A · Enero 2027 (borrador para corregir)
+# Plan de contenidos LC&A · Enero 2027 (v2)
+
+**Cambios v2 (tras feedback):**
+- **Fondos con fotos realistas intervenidas y animadas** (zoom lento, capa naranja, línea del hilo conductor dibujándose encima), no colores planos.
+- **Personas = siempre los modelos de LC&A** (`modelos/`), generados con el retrato como referencia en Canva. Nunca se publican sus nombres. Stock solo para lugares, objetos y cielos, sin personas.
+- **G2 lleva la ruta real** (salida Santa Rosa → 5 paradas → Catedral) **y una slide extra con el cronograma de días previos**.
 
 **Campaña paraguas: «Empezar el año cuidado».** La primera quincena gira alrededor de la **Divina Pastora (jueves 14, visita 169)** y la segunda, alrededor de la rutina del año.
 
@@ -18,7 +23,7 @@
 | **Mar 5** | **Carrusel G1** · El propósito que no se rinde |
 | Mié 6 | **Flyer** Día de Reyes |
 | **Jue 7** | **Carrusel P1 (modelos)** · La lista de la nevera |
-| Vie 8 → Mié 13 | **Story set S1** · Cuenta regresiva Divina Pastora (una historia por día) |
+| Mar 5 → Mié 13 | **Story set S1** · Cuenta regresiva Divina Pastora (arranca con la bajada de la imagen el 5; vela por día) |
 | **Sáb 9** | **Carrusel G2** · Guía del peregrino que viene de afuera (con mapa) |
 | **Lun 11** | **Carrusel P2 (modelos)** · El bolso del peregrino |
 | Mar 12 | **Story set S2** · Quitter's Day (interactivo) + **Story set S3** · Tu petición camina con nosotros (caja de preguntas, 12 y 13) |
@@ -45,14 +50,15 @@
 3. «La buena noticia: quienes se pusieron **una meta concreta** fueron **15% más propensos** a seguir.» *Fuente: Strava.*
 4. «Hay propósitos que no dependen de la fuerza de voluntad: se hacen **una vez** y te cuidan todo el año.» Checklist: revisar cuándo vence tu póliza · guardar el número de emergencias · agendar tu chequeo. La barra se llena con un escudo. CTA: «Guarda este post para el 12».
 
-### G2 · «Guía del peregrino que viene de afuera» (sábado 9)
-**Hilo conductor:** la **ruta animada de Santa Rosa a la Catedral**, que avanza tramo a tramo de slide en slide, con una figura de peregrino caminando.
-1. «¿Vienes a Barquisimeto el 14? Esta guía es para ti.» Portada con el mapa.
-2. «El recorrido: **unos 7,5 km** desde Santa Rosa hasta la Catedral… y **cerca de 7 horas** de camino.» *Fuentes: El Diario, Diario de Los Andes.*
-3. «No vas solo: en 2024 se estimaron **más de 2,7 millones** de fieles.» Por eso conviene acordar **un punto de encuentro** con la familia y dejar a los niños con pulsera y teléfono. *Fuente: ACI Prensa.*
-4. «Para el camino: hidratación, protector solar y calzado cómodo. Y en la cartera: cédula y tu carnet del seguro o número de emergencias.» El peregrino llega a la Catedral al atardecer.
+### G2 · «Guía del peregrino que viene de afuera» (sábado 9) · 5 slides
+**Hilo conductor:** la **ruta animada de Santa Rosa a la Catedral**, dibujada en naranja sobre una foto real de la ciudad, que avanza parada a parada de slide en slide.
+1. «¿Vienes a Barquisimeto el 14? Esta guía es para ti.» Portada: foto real de la Virgen + inicio de la ruta.
+2. **Antes del 14 también hay cita** (cronograma 2027): 5 ene, bajada de la imagen (10:00 am) y recorrido por la Plaza Bolívar · 6 ene, Misa del Deporte e inicio de ruta turística · 12 ene, Misa del Cultor Larense y serenata · 13 ene, vigilia en Santa Rosa · 14 ene, misa de salida presidida por el arzobispo y procesión a la Catedral. *Fuente: Arquidiócesis de Barquisimeto (Pbro. Humberto Tirado, Comisión Central), dic 2026.*
+3. **La ruta, parada a parada:** Salida Iglesia Santa Rosa de Lima → ① Av. Lara con Bracamonte → ② Plaza Macario Yépez (Parroquia Claret) → ③ Av. Morán con Venezuela → ④ Av. Venezuela con Av. Vargas → ⑤ Calle 26 con Av. Venezuela → Llegada: Catedral. **Unos 7,5 km y cerca de 7 horas.** *Fuentes: recorrido publicado por la Arquidiócesis (vía Últimas Noticias), El Diario.*
+4. «No vas solo: en 2024 se estimaron **más de 2,7 millones** de fieles.» Acuerda **un punto de encuentro** con tu familia (ej. una de las 5 paradas) y deja a los niños con pulsera y teléfono. *Fuente: ACI Prensa.*
+5. «Para el camino: hidratación, protector solar y calzado cómodo. En la cartera: cédula y tu carnet del seguro o número de emergencias.» La ruta llega a la Catedral al atardecer.
 
-⚠️ Confirmar el horario 2027 cuando la arquidiócesis publique el cronograma (en 2026 salió a las 9:00 am).
+⚠️ El mapa que me pasaste es el de **2024 (visita 166)**. Antes de producir confirmo si las paradas se mantienen en 2027 (hay un «Recorrido 2026» publicado; si cambió, me pasas captura).
 
 ### G3 · «El invitado silencioso» (sábado 16)
 **Hilo conductor:** una **línea de latido (electrocardiograma)** que cruza todas las slides; al final se estabiliza.
@@ -70,10 +76,16 @@
 
 ---
 
-## 4 carruseles con modelos (fotos generadas a partir de las fotos de tus modelos)
-⚠️ **Todavía no me has pasado las fotos de los modelos.** Necesito 3 a 5 fotos por persona (de frente, de perfil y de cuerpo entero, con buena luz) y saber quién es quién.
+## 4 carruseles con modelos (imágenes generadas en Canva con el retrato de referencia)
+| Carrusel | Protagonista | Apoyo |
+|---|---|---|
+| P1 · La lista de la nevera | Carolina (planificación, «lo que se agenda se cumple») | — |
+| P2 · El bolso del peregrino | Familia Rodríguez Linares (mamá arma el bolso) | Luciana pregunta, adultos explican |
+| P3 · Un día de apagón en el negocio | Rafael, en su ferretería | Daniel (sobrino) le ayuda |
+| P4 · Volver a la rutina | Valentina (salud joven, emprendedora) | — |
+| Reel · Tu yo de diciembre te lo agradece | Daniel | — |
 
-### P1 · «La lista de la nevera» (jueves 7)
+### P1 · «La lista de la nevera» (jueves 7) · Carolina
 **Hilo conductor:** **una lista pegada en la nevera** con 4 propósitos; en cada slide la modelo tacha uno y lo convierte en una acción concreta.
 1. La modelo pega la lista: «Propósitos 2027 (esta vez de verdad)».
 2. «Ahorrar» se convierte en «ahorro automático el día de cobro». Dato: **361%** de inflación estimada en 2026, así que el dinero quieto pierde valor. *Fuente: Summa Consulting & Strategy.*
@@ -87,14 +99,14 @@
 3. Rosario, estampita y abanico: la parte del corazón.
 4. Cédula, cargador y **carnet del seguro o número de emergencias**, porque con **millones de personas** en la calle conviene tenerlo a mano. *Fuente: ACI Prensa.* Cierre: «Listos para caminar contigo».
 
-### P3 · «Un día de apagón en el negocio» (martes 19)
-**Hilo conductor:** **un reloj de pared que avanza** las horas del día en la tienda de la modelo emprendedora.
-1. 7:00 am: abre su negocio en Barquisimeto.
+### P3 · «Un día de apagón en el negocio» (martes 19) · Rafael
+**Hilo conductor:** **un reloj de pared que avanza** las horas del día en su ferretería del centro.
+1. 7:00 am: abre la ferretería.
 2. 11:00 am: se va la luz. «En 2026 hubo zonas con **cortes de 6 a 8 horas** continuas.» *Fuente: El Diario.*
 3. 4:00 pm: vuelve la luz… con un bajón. Equipos y mercancía en riesgo. Tips: protector de voltaje, inventario y respaldo de la data.
 4. 7:00 pm: cierra tranquila. «Pregúntanos cómo proteger tu negocio ante daños e imprevistos.»
 
-### P4 · «Volver a la rutina» (martes 26)
+### P4 · «Volver a la rutina» (martes 26) · Valentina
 **Hilo conductor:** **un post-it en la pantalla del computador** que cambia de mensaje en cada slide (puede ser en la oficina de LC&A).
 1. «Enero, semana 4: volvió la rutina.» La modelo en su escritorio.
 2. «La salud mental también cuenta: unos **332 millones** de personas viven con depresión en el mundo.» *Fuente: OMS.*
@@ -133,6 +145,8 @@
 - Vía, enero 2025 (332 accidentes, 127 fallecidos): [El Diario](https://eldiario.com/2025/02/21/osv-registro-332-accidentes-transito-enero-de-2025/) · [Los Tiempos](https://www.lostiempos.com/actualidad/mundo/20250222/venezuela-murieron-mas-100-personas-accidentes-transito-enero-ong)
 - Ciudad Crepuscular: [Wikipedia, Barquisimeto](https://en.wikipedia.org/wiki/Barquisimeto)
 - Divina Pastora (7,5 km, ~7 h, 2,7 M): ver `divina_pastora_2027.md`
+- Cronograma 2027 (5, 6, 12, 13 y 14 ene): Arquidiócesis de Barquisimeto, publicación del 15 dic 2026 (captura enviada por la clienta)
+- Paradas de la ruta: mapa «Ruta de peregrinación Divina Pastora 2024, visita 166» (vía Últimas Noticias)
 - Apagones de 6–8 h: [El Diario, ago 2026](https://eldiario.com/2026/08/14/protestas-corpoelec-fallas-electricas/)
 - Inflación 361%: [Bitácora Económica (Summa)](https://bitacoraeconomica.com/summa-consulting-preve-inflacion-de-361-y-crecimiento-de-68-al-cierre-de-2026-la-economia-venezolana-empieza-a-tener-los-problemas-de-crecer/)
 - Día del Maestro (1932): [La Patilla](https://lapatilla.com/2024/01/15/este-15ene-se-celebra-el-dia-del-maestro-en-venezuela/)
