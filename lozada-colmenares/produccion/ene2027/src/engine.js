@@ -14,6 +14,8 @@ window.animSlide=function(s,t){
   s.querySelectorAll('[data-count]').forEach(e=>{if(!e._o)e._o=e.textContent; const d=+e.dataset.count; const p=cover?1:eo(lin(t,d,d+1.3));
     const m=e._o.match(/^(\D*)([\d.,]+)(.*)$/); if(!m)return; const raw=m[2]; const dec=(raw.split(',')[1]||'').length; const v=parseFloat(raw.replace(/\./g,'').replace(',','.'));
     let x=v*p; let str=dec?x.toFixed(dec).replace('.',','):Math.round(x).toLocaleString('es-ES'); e.textContent=p>=1?e._o:m[1]+str+m[3];});
+  s.querySelectorAll('[data-arc]').forEach(c=>{const [a,b,d]=c.dataset.arc.split(',').map(Number); const p=cover?1:eo(lin(t,d,d+1.6)); const f=a+(b-a)*p;
+    c.setAttribute('stroke-dasharray',`${(f*100).toFixed(2)} 100`); const dot=c.parentNode.querySelector('.arcdot'); if(dot){const R=+c.getAttribute('r'); const an=(f*360-90)*Math.PI/180; dot.setAttribute('cx',(R*Math.cos(an)).toFixed(1)); dot.setAttribute('cy',(R*Math.sin(an)).toFixed(1));}});
   // hilo conductor: trazo continuo entre slides
   s.querySelectorAll('.thread').forEach(svg=>{const clip=svg.querySelector('.clipr'); const head=svg.querySelector('.head');
     const w=cover?1080:1080*eo(lin(t,.15,2.4)); const x=i*1080+w; clip.setAttribute('x',i*1080-20); clip.setAttribute('width',w+20);
