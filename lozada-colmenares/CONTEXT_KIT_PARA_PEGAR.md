@@ -128,3 +128,5 @@
 - [ ] ¿Stories con interacción?
 - [ ] ¿CTA suave?
 - [ ] Si es animado, ¿la portada está completa en el primer cuadro?
+
+- **Flyers de días especiales: SIEMPRE en tamaño historia (1080×1920).**

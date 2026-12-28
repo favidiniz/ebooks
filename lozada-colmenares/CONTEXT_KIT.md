@@ -189,3 +189,5 @@ El naranja es el que manda. El gris acompaña el logo y los detalles. El texto v
 - La carpeta **EXPERTOS** de la raíz está vacía (los videos de expertos están dentro de cada mes).
 - Hay ~1.700 videos (MOV/MP4) que no se revisaron cuadro a cuadro. Solo se revisaron guiones y shotlists.
 - Hay un documento sin título en `2026/AGOSTO/STORIES` con texto legal de condominio (fachadas). No parece contenido de redes.
+
+- **Flyers de días especiales: SIEMPRE en tamaño historia (1080×1920).**
