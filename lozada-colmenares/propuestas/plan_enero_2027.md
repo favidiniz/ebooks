@@ -125,7 +125,7 @@
 | S5 | 23 | **Quiz «¿Qué tan preparado empiezas 2027?»**: ¿sabes cuándo vence tu póliza? ¿tienes el número de emergencias? ¿tienes un punto de encuentro familiar? | **Escudo** que se va completando según las respuestas |
 | S6 | 30 | **«Este o este» barquisimetano**: atardecer en el Obelisco o en la Flor · cachapa o arepa · Cardenalito o Parque del Este; cierre «Lo que sí no se negocia: estar cuidado» | **Balanza** con dos opciones |
 
-## Flyers de días especiales (animados, con metáfora visual)
+## Flyers de días especiales (animados, con metáfora visual) · SIEMPRE tamaño historia 1080×1920
 | Fecha | Flyer | Metáfora |
 |---|---|---|
 | 6 ene | **Día de Reyes** | Tres regalos envueltos en naranja: **salud, hogar y tranquilidad** («los regalos que duran todo el año») |

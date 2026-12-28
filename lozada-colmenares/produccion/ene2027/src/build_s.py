@@ -225,5 +225,10 @@ def F4():
 <path d="M400 30 V100" stroke="#45413E" stroke-width="10" stroke-linecap="round"/><path d="M340 110 L120 275 M360 145 L170 290 M460 110 L680 275 M440 145 L630 290" stroke="#ADADAD" stroke-width="7" stroke-linecap="round"/></svg>
 <div class="fx" style="top:960px"><h1 data-in=".9" style="font-size:84px">Aprender también<br><span class="hl">es protegerse.</span></h1><div class="fs" data-in="1.2" style="font-size:32px">Día Internacional de la Educación.</div></div>{ft()}'''
 for cid,f,bg in [('F1_dia_de_reyes',F1,'var(--bg)'),('F2_dia_lucha_contra_la_depresion',F2,'var(--o)'),('F3_dia_del_maestro',F3,'var(--bg)'),('F4_dia_internacional_de_la_educacion',F4,'var(--o)')]:
-    page(cid,FCSS+f'.{cid[:2]}{{background:{bg}}}'+('.%s .sfoot span{color:var(--ink)}'%cid[:2] if 'bg' in bg else ''),[f()],story=False)
+    h=f()
+    if h.startswith('<div class="duo">'):
+        k=h.index('<div class="grain"></div>')+len('<div class="grain"></div>'); bgl,h=h[:k],h[k:]
+    else: bgl=''
+    h=bgl+'<div class="fwrap">'+h+'</div>'
+    page(cid,FCSS+'.FL{height:1920px}.FL .fwrap{position:absolute;left:0;right:0;top:240px;height:1440px}'+f'.{cid[:2]}{{background:{bg}}}'+('.%s .sfoot span{color:var(--ink)}'%cid[:2] if 'bg' in bg else ''),[h],story=False)
 print('ok s')
