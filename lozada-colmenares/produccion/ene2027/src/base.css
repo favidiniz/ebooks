@@ -32,3 +32,5 @@ h2{font-size:66px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin-
 .thread{position:absolute;left:0;top:0;width:1080px;height:1440px;pointer-events:none;overflow:visible}
 .abs{position:absolute}
 .strike{position:absolute;left:-6px;right:-6px;top:52%;height:6px;background:var(--o);border-radius:4px;transform-origin:left center}
+
+.slide.story{height:1920px}

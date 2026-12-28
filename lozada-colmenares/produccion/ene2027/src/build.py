@@ -33,11 +33,14 @@ P1CSS='''.P1{background:var(--bg);color:var(--ink)}
 .P1 .src{position:absolute;left:64px;bottom:118px;font-size:19px;color:#8E8882;max-width:640px}
 .P1 .foot{position:absolute;left:64px;right:64px;bottom:28px;display:flex;justify-content:space-between;align-items:center}
 .P1 .foot img{height:56px}.P1 .foot span{font-size:21px;font-weight:500;color:var(--ink)}
-.o{color:var(--o)}'''
-P1=[dict(img='P1_1.jpg',pos='50% 30%',tag='Propósitos 2027',t='La lista <span class="o">de la nevera</span>',sub='Tres propósitos para 2027. Esta vez, con plan. <b>Desliza →</b>'),
+.o{color:var(--o)}
+.P1 .post{position:absolute;right:76px;top:660px;width:290px;height:320px;background:#fff;padding:12px 12px 46px;rotate:5deg;box-shadow:0 18px 30px rgba(70,50,30,.25)}
+.P1 .post .in{position:relative;width:100%;height:100%;overflow:hidden}.P1 .post i{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-style:normal;font-size:20px;font-weight:700;color:var(--o)}
+.P1 .post .mg{position:absolute;top:-16px;left:130px;width:40px;height:40px;border-radius:50%;background:var(--ink);opacity:.85;z-index:2}'''
+P1=[dict(img='P1_1.jpg',pos='50% 30%',tag='Propósitos 2027',t='La lista <span class="o">de la nevera</span>',sub='Tres propósitos para 2027. Esta vez, con plan. <b>Desliza →</b>',post=('bq1.jpg','Barquisimeto 2027')),
     dict(img='P1_2.jpg',pos='50% 35%',tag='Propósito 1',t='Ahorrar… <span class="o">en automático.</span>',sub='El día que cobras, aparta una parte antes de gastar.',n='361%',l='inflación estimada al cierre de 2026',src='Fuente: Summa Consulting & Strategy, proyección 2026 (vía Bitácora Económica). El dinero quieto pierde valor.'),
     dict(img='P1_3.jpg',pos='40% 35%',tag='Propósito 2',t='Cuidarme: <span class="o">el chequeo va en la agenda.</span>',sub='Una cita en enero vale más que mil «después».',n='44%',l='de los adultos con hipertensión no sabe que la tiene',src='Fuente: OMS, informe mundial sobre hipertensión 2025.'),
-    dict(img='P1_4.jpg',pos='35% 40%',tag='Propósito 3',t='Estar tranquila: <span class="o">póliza revisada.</span>',sub='Vencimiento anotado, número de emergencias guardado y beneficiarios al día. <b>¿Dudas? Te orientamos.</b>',src='Recomendación Lozada Colmenares & Asociados.')]
+    dict(img='P1_4.jpg',pos='35% 40%',tag='Propósito 3',t='Estar tranquila: <span class="o">póliza revisada.</span>',sub='Vencimiento anotado, número de emergencias guardado y beneficiarios al día. <b>¿Dudas? Te orientamos.</b>',post=('bq3.jpg','Mi ciudad, mi casa'),src='Recomendación Lozada Colmenares & Asociados.')]
 def p1(i,s):
     items=['Ahorrar','Cuidarme','Estar tranquila']; note='<div class="note" data-float="6"><b>MI LISTA 2027</b>'
     for k,it in enumerate(items):
@@ -45,6 +48,7 @@ def p1(i,s):
         note+=f'<div class="it">{it}{st}</div>'
     note+='</div>'
     stat=f'<div class="stat" data-pop=".9"><div class="n" data-count="1.1">{s["n"]}</div><div class="l">{s["l"]}</div></div>' if 'n' in s else ''
+    if 'post' in s: stat=f'<div class="post" data-pop=".8"><div class="mg"></div><div class="in"><img class="bg" src="img/bq/{s["post"][0]}" style="object-position:50% 40%"></div><i>{s["post"][1]}</i></div>'
     return f'''<div class="frame"><div class="mag"></div><div class="in">{img(s["img"],s["pos"],1 if i%2==0 else -1)}</div></div>
 {thread(i,1346,'#EC6C2D',6,None,True,'#F4F0EA')}
 <span class="tagx" data-in=".05">{s["tag"]}</span><span class="cnt">{i+1}/4</span>{note}{stat}
@@ -71,20 +75,38 @@ P2CSS='''.P2{background:var(--o)}
 .P2 .stat .n{font-size:72px;font-weight:900;color:var(--o);line-height:1;letter-spacing:-.03em}.P2 .stat p{font-size:28px;line-height:1.25;margin-top:6px}.P2 .stat .s{font-size:18px;color:#8E8882;margin-top:10px}
 .P2 .band{position:absolute;left:0;right:0;bottom:0;height:104px;background:var(--o);display:flex;justify-content:space-between;align-items:center;padding:0 60px}
 .P2 .band img{height:58px}.P2 .band span{font-size:21px;font-weight:500;color:var(--bg)}'''
-P2=[dict(img='P2_1.jpg',pos='50% 70%',tag='Divina Pastora · Visita 169',t='<span>El bolso</span><br><span>del peregrino</span>',sub='Lo que llevamos el 14 de enero. <b>Desliza y arma el tuyo →</b>'),
-    dict(img='P2_2.jpg',pos='50% 60%',tag='Para el cuerpo',t='<span>Agua, protector</span><br><span>solar y abanico.</span>',sub='El sol de Barquisimeto no perdona.',n='7,5 km',p='y cerca de 7 horas de camino, de Santa Rosa a la Catedral.',s='Fuente: El Diario, recorrido de la Divina Pastora.'),
-    dict(img='P2_3.jpg',pos='50% 60%',tag='Para el corazón',t='<span>El rosario</span><br><span>y la estampita.</span>',sub='Lo que llevamos para pedir y para agradecer.',n='+2,7 millones',p='de fieles acompañaron a la Divina Pastora en 2024.',s='Fuente: ACI Prensa.'),
-    dict(img='P2_4.jpg',pos='50% 75%',tag='Lo que no puede faltar',t='<span>Cédula, cargador</span><br><span>y carnet del seguro.</span>',sub='Y el número de emergencias guardado, el punto de encuentro acordado y los niños con pulsera.',n='Caminamos contigo',p='este 14 de enero.',s='Recomendación Lozada Colmenares & Asociados.')]
+P2CSS+='''
+.P2 .pol{position:absolute;background:#fff;padding:14px 14px 54px;box-shadow:0 22px 34px rgba(0,0,0,.35);z-index:3}
+.P2 .pol .in{position:relative;width:100%;height:100%;overflow:hidden}
+.P2 .pol i{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-style:normal;font-size:22px;font-weight:700;color:var(--ink)}
+.P2 .est{position:absolute;background:var(--bg);padding:18px;border-radius:260px 260px 18px 18px;box-shadow:0 26px 40px rgba(0,0,0,.35);z-index:2}
+.P2 .est .in{position:relative;width:100%;height:100%;overflow:hidden;border-radius:244px 244px 6px 6px;border:4px solid var(--o)}
+.P2 .est i{position:absolute;left:0;right:0;bottom:-58px;text-align:center;font-style:normal;font-size:24px;font-weight:800;letter-spacing:.12em;color:var(--bg);text-transform:uppercase}'''
+P2=[dict(bg='multitud_calle.jpg',pos='50% 55%',tag='Divina Pastora · Visita 169',t='<span>El bolso</span><br><span>del peregrino</span>',sub='Lo que llevamos el 14 de enero. <b>Desliza y arma el tuyo →</b>',
+         lt='left:60px;top:auto;bottom:150px;rotate:-6deg',pol=('P2_1.jpg','50% 60%','right:60px;bottom:140px;width:430px;height:540px;rotate:4deg','Nosotros, el 14')),
+    dict(bg='procesion_urna_arboles.jpg',pos='88% 50%',tag='Para el cuerpo',t='<span>Agua, protector</span><br><span>solar y abanico.</span>',sub='El sol de Barquisimeto no perdona.',
+         lt='left:60px;right:auto;top:520px;rotate:-5deg',n='7,5 km',p='y cerca de 7 horas de camino, de Santa Rosa a la Catedral.',s='Fuente: El Diario, recorrido de la Divina Pastora.',st='max-width:560px'),
+    dict(bg=None,tag='Para el corazón',t='<span>El rosario</span><br><span>y la estampita.</span>',sub='Lo que llevamos para pedir y para agradecer.',
+         lt='left:60px;right:auto;top:520px;rotate:-5deg',est=('virgen_flores_vertical.jpg','50% 20%','right:60px;top:340px;width:460px;height:660px;rotate:4deg','Divina Pastora'),
+         n='+2,7 millones',p='de fieles acompañaron a la Divina Pastora en 2024.',s='Fuente: ACI Prensa.',st='max-width:560px'),
+    dict(bg='procesion_obelisco_catedral.jpg',pos='12% 50%',tag='Lo que no puede faltar',t='<span>Cédula, cargador</span><br><span>y carnet del seguro.</span>',sub='Y el número de emergencias guardado, el punto de encuentro acordado y los niños con pulsera.',
+         lt='right:50px;top:auto;bottom:640px;rotate:6deg',pol=('P2_4.jpg','50% 70%','left:60px;bottom:150px;width:380px;height:470px;rotate:-4deg','Punto de encuentro: ✓')),
+    dict(bg='virgen_blanco_corona.jpg',pos='68% 30%',tag='14 de enero',t='<span>Caminamos</span><br><span>contigo.</span>',sub='Que la Divina Pastora nos acompañe en el camino. <b>Feliz visita 169, Barquisimeto.</b>',
+         lt='right:50px;top:auto;bottom:150px;rotate:6deg',ttl='top:auto;bottom:150px',subw='max-width:560px')]
 def p2(i,s):
-    items=['Agua y protector','Rosario','Cédula y carnet']; tag='<div class="ltag" data-float="5"><b>EN EL BOLSO</b>'
+    items=['Agua y protector','Rosario','Cédula y carnet']; tag=f'<div class="ltag" data-float="5" style="{s["lt"]}"><b>EN EL BOLSO</b>'
     for k,it in enumerate(items):
-        a=f' data-pop="{0.9}"' if k==i-1 else ''
+        a=' data-pop="0.9"' if k==i-1 else ''
         tag+='<div class="it2">'+(f'<span class="ck"{a}>✓</span>' if k<i else '<span class="ck0"></span>')+f'<span style="opacity:{1 if k<i else .4}">{it}</span></div>'
     tag+='</div>'
-    stat=f'<div class="stat" data-in=".9"><div class="n" data-count="1.1">{s["n"]}</div><p>{s["p"]}</p><div class="s">{s["s"]}</div></div>' if 'n' in s else ''
-    return f'''{img(s["img"],s["pos"],1 if i%2==0 else -1)}<div class="grain"></div>
-<span class="tagx" data-in=".05">{s["tag"]}</span><span class="cnt">{i+1}/4</span>
-<div class="ttl">{tt(i,s["t"])}<div class="sub" data-in=".45">{s["sub"]}</div></div>{tag}{stat}
+    stat=f'<div class="stat" data-in=".9" style="{s.get("st","")}"><div class="n" data-count="1.1">{s["n"]}</div><p>{s["p"]}</p><div class="s">{s["s"]}</div></div>' if 'n' in s else ''
+    bg=f'<img class="bg" src="img/dp/{s["bg"]}" data-z="{1 if i%2==0 else -1}" style="object-position:{s["pos"]}">' if s['bg'] else ''
+    pol=''
+    if 'pol' in s: f,pp,css,cap=s['pol']; pol=f'<div class="pol" data-pop=".6" style="{css}"><div class="in">{img(f,pp)}</div><i>{cap}</i></div>'
+    if 'est' in s: f,pp,css,cap=s['est']; pol=f'<div class="est" data-pop=".5" style="{css}"><div class="in"><img class="bg" src="img/dp/{f}" data-z="1" style="object-position:{pp}"></div><i>{cap}</i></div>'
+    return f'''{bg}<div class="grain"></div>
+<span class="tagx" data-in=".05">{s["tag"]}</span><span class="cnt">{i+1}/{len(P2)}</span>
+<div class="ttl" style="{s.get("ttl","")}">{tt(i,s["t"])}<div class="sub" data-in=".45" style="{s.get("subw","")}">{s["sub"]}</div></div>{tag}{stat}{pol}
 <div class="band"><img src="img/LCA_logo_blanco.svg"><span>{RIF}</span></div>
 {thread(i,1336,'#F4F0EA',8,'1 22',True,'#EC6C2D')}'''
 page('P2_bolso_del_peregrino',P2CSS,[p2(i,s) for i,s in enumerate(P2)])
@@ -107,7 +129,7 @@ P3CSS='''.P3{background:var(--o);color:var(--bg)}
 .P3 .foot{position:absolute;left:64px;right:64px;bottom:28px;display:flex;justify-content:space-between;align-items:center}
 .P3 .foot img{height:54px}.P3 .foot span{font-size:21px;font-weight:500}'''
 HR=[(7,'7:00','am'),(11,'11:00','am'),(16,'4:00','pm'),(19,'7:00','pm')]
-P3=[dict(img='P3_1.jpg',pos='45% 45%',tag='Historia de un martes',t='Un día de apagón en el negocio',sub='Lo hemos vivido todos. Así se termina tranquilo. <b>Desliza →</b>'),
+P3=[dict(img='P3_1.jpg',pos='45% 45%',tag='Un martes en Barquisimeto',t='Un día de apagón en el negocio',sub='Lo hemos vivido todos en Lara. Así se termina tranquilo. <b>Desliza →</b>'),
     dict(img='P3_2.jpg',pos='40% 48%',tag='Se fue la luz',t='Se fue la luz.',sub='La caja, la nevera, los equipos… todo en pausa.',n='6 a 8 h',l='de cortes continuos en algunas zonas en 2026',src='Fuente: El Diario, agosto 2026.'),
     dict(img='P3_3.jpg',pos='40% 40%',tag='Volvió la luz',t='Volvió… con un bajón.',sub='Protector de voltaje en cada equipo, inventario al día con fotos y respaldo de la información del negocio.',src='Recomendación Lozada Colmenares & Asociados.'),
     dict(img='P3_4.jpg',pos='55% 40%',tag='Al cierre',t='Cerró tranquilo.',sub='<b>¿Tu negocio está protegido ante daños e imprevistos?</b> Escríbenos y te orientamos.',src='Lozada Colmenares & Asociados · Corretaje de seguros.')]

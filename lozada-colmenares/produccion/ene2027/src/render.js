@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const path=require('path');const fs=require('fs');const {execSync}=require('child_process');
 const FPS=30,DUR=6;
 (async()=>{const args=process.argv.slice(2),stills=args.includes('--stills');
-const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:1600}});
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:2000}});
 for(const f of args.filter(a=>!a.startsWith('--'))){
   await p.goto('file://'+path.resolve(__dirname,f));await p.addScriptTag({path:path.resolve(__dirname,'engine.js')});
   await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);

@@ -16,6 +16,12 @@ window.animSlide=function(s,t){
     let x=v*p; let str=dec?x.toFixed(dec).replace('.',','):Math.round(x).toLocaleString('es-ES'); e.textContent=p>=1?e._o:m[1]+str+m[3];});
   s.querySelectorAll('[data-arc]').forEach(c=>{const [a,b,d]=c.dataset.arc.split(',').map(Number); const p=cover?1:eo(lin(t,d,d+1.6)); const f=a+(b-a)*p;
     c.setAttribute('stroke-dasharray',`${(f*100).toFixed(2)} 100`); const dot=c.parentNode.querySelector('.arcdot'); if(dot){const R=+c.getAttribute('r'); const an=(f*360-90)*Math.PI/180; dot.setAttribute('cx',(R*Math.cos(an)).toFixed(1)); dot.setAttribute('cy',(R*Math.sin(an)).toFixed(1));}});
+  s.querySelectorAll('[data-draw]').forEach(p=>{const d=+p.dataset.draw; const q=(cover&&!p.dataset.anim)?1:eo(lin(t,d,d+(+p.dataset.dur||1.4))); p.setAttribute('stroke-dasharray','1 1'); p.setAttribute('stroke-dashoffset',(1-q).toFixed(4));});
+  s.querySelectorAll('[data-flame]').forEach((f,k)=>{const lit=+f.dataset.flame; const p=(cover?1:eob(lin(t,lit,lit+.6))); const fl=1+.06*Math.sin(t*17+k*2)+.04*Math.sin(t*29+k); f.style.transform=`scale(${(p*fl).toFixed(3)},${(p*(2-fl)).toFixed(3)})`;});
+  s.querySelectorAll('[data-lvl]').forEach(b=>{const [a,c,d]=b.dataset.lvl.split(',').map(Number); const p=cover?1:eo(lin(t,d,d+1.3)); const v=a+(c-a)*p; b.style.height=v.toFixed(1)+'%'; const lab=b.parentNode.parentNode.querySelector('.lvl'); if(lab) lab.textContent=Math.round(v)+'%';});
+  s.querySelectorAll('[data-move]').forEach(m=>{const [x0,y0,x1,y1,d]=m.dataset.move.split(',').map(Number); const p=cover?1:eo(lin(t,d,d+2)); m.style.translate=`${(x0+(x1-x0)*p).toFixed(1)}px ${(y0+(y1-y0)*p).toFixed(1)}px`;});
+  s.querySelectorAll('[data-wd]').forEach(b=>{const [a,c,d]=b.dataset.wd.split(',').map(Number); const p=(cover&&!b.dataset.anim)?1:eo(lin(t,d,d+1.4)); const v=a+(c-a)*p; b.style.width=v.toFixed(1)+'%'; const lab=b.dataset.lab&&s.querySelector(b.dataset.lab); if(lab) lab.textContent=Math.round(v)+'%';});
+  s.querySelectorAll('[data-tw]').forEach((e,k)=>{e.style.opacity=(.45+.55*Math.abs(Math.sin(t*1.7+k*2.3))).toFixed(2);});
   // hilo conductor: trazo continuo entre slides
   s.querySelectorAll('.thread').forEach(svg=>{const clip=svg.querySelector('.clipr'); const head=svg.querySelector('.head');
     const w=cover?1080:1080*eo(lin(t,.15,2.4)); const x=i*1080+w; clip.setAttribute('x',i*1080-20); clip.setAttribute('width',w+20);
