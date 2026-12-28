@@ -8,6 +8,7 @@ def ft(color=False): return f'<div class="sfoot"><img src="img/LCA_logo_{"color"
 def tag(t,inv=False): return f'<span class="stag{" inv" if inv else ""}" data-in=".05">{t}</span>'
 def src(t,top,ink=False): return f'<div class="ssrc" data-in=".9" style="top:{top}px;{"color:#8E8882;text-shadow:none" if ink else ""}">{t}</div>'
 def slot(top,label,ink=False):
+    return ''  # espacio libre para el sticker de Instagram (no se dibuja)
     c='#45413E' if ink else '#F4F0EA'
     return f'<div class="slot" style="top:{top}px;border-color:{c};color:{c}" data-in=".8"><span>{label}</span></div>'
 SCSS='''.ST{height:1920px}
