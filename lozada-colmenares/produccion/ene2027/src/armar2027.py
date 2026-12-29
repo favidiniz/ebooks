@@ -37,8 +37,8 @@ plan={
   ("12 ene (martes) · Story set Quitter's Day",mine,'S2_quitters_day'),
   ('12 y 13 ene · Story set Tu petición camina con nosotros',mine,'S3_tu_peticion_camina_con_nosotros'),
   ('13 ene (miércoles) · Flyer Día contra la Depresión',mine,'F2_dia_lucha_contra_la_depresion'),
-  ('14 ene (jueves) · Story set Tiempo interior',mine,'S4_tiempo_interior'),
   ('15 ene (viernes) · Flyer Día del Maestro',mine,'F3_dia_del_maestro'),
+  ('15 ene (viernes) · Story set Tiempo interior',mine,'S4_tiempo_interior'),
   ('23 ene (sábado) · Story set Quiz ¿Qué tan preparado empiezas 2027?',mine,'S5_quiz_preparado_2027'),
   ('24 ene (domingo) · Flyer Día de la Educación',mine,'F4_dia_internacional_de_la_educacion'),
   ('30 ene (sábado) · Story set Este o este barquisimetano',mine,'S6_este_o_este_barquisimetano')],
@@ -55,11 +55,14 @@ for sec,items in plan.items():
     for k,(name,fn,arg) in enumerate(items,1):
         dst=f'{M}/{sec}/{k:02d} · {name}' if sec!='Sin fecha (reserva)' else f'{M}/{sec}/{name}'
         fn(dst,arg) if arg is not None else fn(dst)
-import sys; sys.path.insert(0,S); from captions import C
+import sys; sys.path.insert(0,S); from captions_final import C
+done=set()
 for r,ds,fs in os.walk(M):
-    for k,v in C.items():
-        if r.endswith(k) or r.endswith('Carrusel '+k) or r.endswith('Reel '+k):
-            open(r+'/Caption.txt','w').write(v+'\n')
+    for k,(v,nota) in C.items():
+        if r.endswith(k):
+            open(r+'/Caption.txt','w').write(v); done.add(k)
+            if nota: open(r+'/Notas internas.txt','w').write(nota+'\n')
+print('sin caption:',set(C)-done)
 bad=[p for p,_,f in os.walk(M) for x in f+[os.path.basename(p)] if '_' in x]
 print('underscores:',bad[:5])
 for r,ds,fs in sorted(os.walk(M)):
