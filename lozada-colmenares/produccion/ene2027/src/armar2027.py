@@ -61,7 +61,7 @@ for r,ds,fs in os.walk(M):
     for k,(v,nota) in C.items():
         if r.endswith(k):
             open(r+'/Caption.txt','w').write(v); done.add(k)
-            if nota: open(r+'/Notas internas.txt','w').write(nota+'\n')
+            pass
 print('sin caption:',set(C)-done)
 bad=[p for p,_,f in os.walk(M) for x in f+[os.path.basename(p)] if '_' in x]
 print('underscores:',bad[:5])
