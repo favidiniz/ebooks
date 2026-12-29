@@ -123,8 +123,8 @@ def wx(day,txt,c,rain=False,umb=None):
 <svg class="abs" viewBox="0 0 440 400" style="left:320px;top:720px;width:440px;height:400px;z-index:4" data-float="8">{"" if umb is None else u}<g transform="translate(0,{60 if umb is not None else 0})">{CLOUD.format(c=c)}{r}</g></svg>'''
 def s4(i):
     if i==0:
-        return f'''{tag("13 de enero",True)}{wx("HOY","Nublado.","#ADADAD",True)}
-<div class="sx" style="top:1200px"><h2 data-in=".6" style="font-size:66px">A veces el clima de adentro<br>no se ve <span class="oo">desde afuera.</span></h2><div class="sb" data-in=".9">Día Mundial de Lucha contra la Depresión.</div></div>{ft(True)}'''
+        return f'''{tag("Tiempo interior",True)}{wx("HOY","Nublado.","#ADADAD",True)}
+<div class="sx" style="top:1200px"><h2 data-in=".6" style="font-size:66px">A veces el clima de adentro<br>no se ve <span class="oo">desde afuera.</span></h2><div class="sb" data-in=".9">Esta semana fue el Día Mundial de Lucha contra la Depresión (13 de enero).</div></div>{ft(True)}'''
     if i==1:
         return f'''{tag("Un dato",True)}<div class="sx" style="top:420px"><div class="big oo" style="font-size:230px" data-count=".4">332</div><div style="font-size:74px;font-weight:900;line-height:1.05">millones de personas</div><div class="sb">viven con depresión en el mundo. No es debilidad: es una condición de salud.</div></div>
 <svg class="abs" viewBox="0 0 440 400" style="left:320px;top:1150px;width:440px;height:400px" data-float="8">{CLOUD.format(c="#ADADAD")}</svg>{src("Fuente: OMS, nota descriptiva «Depresión».",1640,True)}{ft(True)}'''
