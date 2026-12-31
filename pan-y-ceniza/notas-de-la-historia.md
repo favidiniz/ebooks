@@ -24,3 +24,12 @@
 - Darián la defiende en el patio ("algo mío", "mi testigo"); el soldado de barba negra, 10 días de calabozo.
 - Ordena brasero, mantas, caldo, y en secreto cuatro comidas al día de su propia mesa. Halvard le cuenta que ella esconde pan bajo la paja.
 - Teo herido en el hombro, Brann lo busca. Guardias: Kessel (veterano, cicatriz) y Aren (joven, amable).
+
+## Continuidad (cap. 3)
+- Darián intenta provocarla para que vuelva a ser desafiante (puerta pintada "Chivata", Teo cobarde, su madre "la Muda"). Ella sigue apagada: "Sí, Alteza".
+- Cierra con llave y le ordena levantarse la blusa (para ver el golpe, pero como provocación): ella cree que va a violarla. Él, destrozado, se arrodilla lejos y le jura que nunca; cuenta que colgó a 4 de sus soldados por intentar violar a una muchacha el día de la rendición.
+- Ella: "Solo tenía que haber sido un poquito más delicado conmigo. Un poquito nada más."
+- Él inspecciona el golpe con permiso: moratón enorme con forma de asta, corte pequeño, costilla quizá rajada pero no rota; y ve sus costillas y caderas marcadas por el hambre: se da cuenta del hambre que él causó. Le cura con vino y árnica (Aldous trajo el material).
+- Ella le cuenta lo de Pipo y Nina; Halvard los trae al palacio (sin uniforme, ni una palabra a Osric).
+- Primeros destellos: "Sigue siendo usted un monstruo. Pero gracias." / "Lo tiene al revés" (el informe).
+- Él empieza a sentirse atraído y no lo admite. La tapa dormida con la capa negra forrada de lobo que le regaló su madre antes de morir.
