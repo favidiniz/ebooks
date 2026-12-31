@@ -15,6 +15,7 @@ MEN = {"B": "el capitán Brann, voz ronca y brutal de cincuenta años",
        "S": "un soldado",
        "T": "Teo, joven de veintitrés años",
        "F": "el Gordo Ferrán, comerciante asustado"}
+FEM = {"P": "Pipo, niño de nueve años", "I": "Nina, niña de seis años", "G": "Gerda, cocinera mayor"}
 NOTE = ("Audiolibro de romance oscuro, leído en español latinoamericano neutro. "
         "Ella es la narradora: voz femenina cálida, íntima y expresiva, con pausas dramáticas; también interpreta a Lira, "
         "una muchacha de veintidós años, pobre, orgullosa e insolente, con una voz más joven y claramente distinta de la narración. "
@@ -30,6 +31,7 @@ def lines(items):
         t = text.replace("\n\n", " ")
         if spk == "N": out.append(f"Ella: {t}")
         elif spk == "L": out.append(f"Ella: [como Lira{', ' + emo if emo else ''}] {t}")
+        elif spk in FEM: out.append(f"Ella: [como {FEM[spk]}{', ' + emo if emo else ''}] {t}")
         elif spk == "D": out.append(f"Él: [{emo or 'frío'}] {t}")
         else: out.append(f"Él: [como {MEN[spk]}{'; ' + emo if emo else ''}] {t}")
     return out

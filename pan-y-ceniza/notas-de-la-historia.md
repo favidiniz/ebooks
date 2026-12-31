@@ -33,3 +33,13 @@
 - Ella le cuenta lo de Pipo y Nina; Halvard los trae al palacio (sin uniforme, ni una palabra a Osric).
 - Primeros destellos: "Sigue siendo usted un monstruo. Pero gracias." / "Lo tiene al revés" (el informe).
 - Él empieza a sentirse atraído y no lo admite. La tapa dormida con la capa negra forrada de lobo que le regaló su madre antes de morir.
+
+## Continuidad (cap. 4)
+- Reencuentro con Pipo y Nina en las cocinas (Gerda, cocinera mayor valdremeña). Pipo encara a Darián ("¿El del hambre?" / "Ese mismo"); trato: si Lira se salta comidas, Pipo se lo dice.
+- Consejo: Darián humilla a Osric (amenaza con contar al rey sus fallos de seguridad); declara a Lira y a los niños bajo su protección.
+- Teo capturado en una barca del muelle viejo, hombro infectado, confesó (lo hizo solo, por su padre y su hermano). En la celda llama a Lira "chivata" y "puta del príncipe"; Darián lo agarra del cuello. Sentencia pendiente; Darián manda a Aldous a curarle, sin prometer nada.
+- Darián firma la libertad de Lira: casa nº 7 de la calle de los Plateros (Ciudad Alta), 50 monedas de plata al mes, dos guardias. Ella lo toma como un pago para echarla y discuten.
+- Ella le besa primero; él la besa contra la estantería. Para cuando ella dice "Darián" por primera vez. Confesión sin cursilería: no dice "te quiero"; ofrece el papel pase lo que pase, o quedarse a su lado a la luz del día (no como querida escondida), enseñarle la Ciudad Baja. Honesto: su padre el rey no lo aceptará.
+- Ella guarda el papel "por si acaso". "Mañana no me voy. Lo demás ya lo veremos. Buenas noches, Darián."
+- Gancho: carta sin abrir del rey de Valdremor (sello dorado).
+- Lira lleva ya vestido verde musgo; sabe leer (monjas de San Telmo).
