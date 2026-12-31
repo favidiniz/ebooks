@@ -351,24 +351,32 @@ html += '</div>'
 s3 = planet_scene()
 bed3 = bed_side(flap=False, grapes=False)
 s3 += P(500, 1420, '<ellipse cx="0" cy="190" rx="360" ry="40" fill="#000000" opacity=".35"/>')
-s3 += P(500, 1420, A(bed3, 'land 1.0s cubic-bezier(.3,.7,.4,1) 9.8s both'), 1.0)
+s3 += P(500, 1420, A(A(bed3, 'land 1.0s cubic-bezier(.3,.7,.4,1) 9.8s both'), 'liftOff .8s cubic-bezier(.6,0,.9,.5) 13.8s forwards'), 1.0)
 for k in range(6):
     s3 += P(500 + (k - 2.5) * 120, 1600, A('<circle r="56" fill="#F3E7CF" opacity=".7" filter="url(#blur3)"/>', f'puff .9s ease-out {10.5 + k*.02:.2f}s both'))
-# grapes rising to 12 moons
-gpts = [(-36, -10), (-18, -14), (0, -16), (18, -14), (36, -10), (-27, -26), (-9, -30), (9, -30), (27, -26), (-18, -42), (0, -46), (18, -42)]
-bx, by = 460, 1350
-grp = '<path d="M-58,-6 Q0,64 58,-6Z" fill="#CFEAF5" fill-opacity=".85" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3"/>'
-s3 += P(bx, by, A(grp, 'land 1.0s cubic-bezier(.3,.7,.4,1) 9.8s both'))
-for k, (gx, gy) in enumerate(gpts):
-    a = math.radians(205 + k * (130 / 11))
-    tx = 540 + 420 * math.cos(a); ty = 1000 + 360 * math.sin(a)
-    dx = tx - (bx + gx); dy = ty - (by + gy)
-    moon = f'<circle r="42" fill="url(#glowW)" style="animation:moonGlow 1.2s ease-in-out {-k*.2:.1f}s infinite"/><circle r="11" fill="url(#grape)"/>'
-    s3 += P(bx + gx, by + gy, f'<g style="--gx:{dx:.0f}px;--gy:{dy:.0f}px;--gs:3.2;transform-box:fill-box;transform-origin:50% 50%;animation:land 1.0s cubic-bezier(.3,.7,.4,1) 9.8s both,grapeUp 1.1s cubic-bezier(.3,.6,.3,1) {12.1 + k*.14:.2f}s forwards">{moon}</g>')
+# the sheep's clock: almost midnight -> push the bed home
+pass  # s3 = s3.replace("A(bed3, 'land 1.0s cubic-bezier(.3,.7,.4,1) 9.8s both')", "A(A(bed3, 'land 1.0s cubic-bezier(.3,.7,.4,1) 9.8s both'), 'liftOff .8s cubic-bezier(.6,0,.9,.5) 13.8s forwards')")
+s3 += P(460, 1350, A(A(bowl(0, 0, True), 'land 1.0s cubic-bezier(.3,.7,.4,1) 9.8s both'), 'liftOff .8s cubic-bezier(.6,0,.9,.5) 13.8s forwards'))
+ticks = ''.join(f'<rect x="-4" y="-180" width="8" height="{30 if k%3==0 else 16}" fill="#8F7030" transform="rotate({k*30})"/>' for k in range(12))
+clock = ('<circle r="300" fill="url(#glowW)"/><circle r="205" fill="#F5EBD6" stroke="#E2B65C" stroke-width="16"/><circle r="182" fill="none" stroke="#C9AA5C" stroke-width="2"/>' + ticks
+         + '<text y="-120" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="54" fill="#1A1712">XII</text>'
+         + '<rect x="-7" y="-95" width="14" height="100" rx="7" fill="#1A1712" transform="rotate(-3)"/><rect x="-5" y="-150" width="10" height="155" rx="5" fill="#1A1712" transform="rotate(-6)"/>'
+         + A('<rect x="-2" y="-165" width="4" height="190" fill="#B8955A"/>', 'secT 2.6s linear 12.0s both', '50% 86.8%') + '<circle r="14" fill="#E2B65C"/>')
+s3 += P(450, 830, A(clock, 'pop .7s cubic-bezier(.3,1.5,.5,1) 11.9s both,shake .12s linear 13.2s 5'))
+for k in range(3):
+    sh = sheep(0, 0, 0).replace('animation:hop 1.6s cubic-bezier(.4,0,.6,1) 0.00s infinite both', f'animation:rushL .9s cubic-bezier(.3,.7,.4,1) {12.5 + k*.15:.2f}s both,hop2 .35s ease-in-out {13.4 + k*.1:.2f}s infinite')
+    s3 += f'<g transform="translate({850 + k*80},{1500 + (k%2)*28}) scale(-1.15,1.15)">{sh}</g>'
+css += """
+@keyframes secT{from{transform:rotate(-60deg)}to{transform:rotate(-2deg)}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes liftOff{0%{transform:none}25%{transform:translate(0,12px)}100%{transform:translate(260px,-1300px) scale(.5) rotate(-12deg)}}
+@keyframes rushL{from{transform:translate(-700px,0)}to{transform:translate(0,0)}}
+@keyframes hop2{0%,100%{margin:0;translate:0 0}50%{translate:0 -40px}}
+"""
 s3 += zzz(330, 1270, 10.9, 3, '#FFFFFF')
 html += f'<div class="sc" style="opacity:0;animation:fadeIn .3s ease-out 9.75s forwards,vOut .25s ease-in 14.6s forwards">{svg(s3)}'
-html += say('Allá viven las ovejas que <i>contamos</i> <i>para</i> <i>dormir.</i>', 10.2, 300, 11.9)
-html += say('Doce uvas. Doce lunas. <i>Doce</i> <i>deseos.</i>', 12.1, 300, 14.4)
+html += say('Llegó al planeta donde viven las ovejas que <i>contamos</i> <i>para</i> <i>dormir…</i>', 10.1, 300, 11.95)
+html += say('…pero hasta ellas saben que esta noche <i>¡no</i> <i>se</i> <i>duerme!</i>', 12.1, 300, 14.4)
 html += '</div>'
 
 # ===== SCENE 4: rush 14.6 - 16.45 =====

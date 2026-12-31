@@ -83,7 +83,10 @@ for k in range(3):
     t0 = 9.9 + k*.53 + .88
     while t0 < 14.4: add(boing(260 + k*40), t0, .14, .5); t0 += 1.6
 scale = [74, 76, 78, 79, 81, 83, 85, 86, 88, 90, 91, 93]
-for k, n in enumerate(scale): add(bell(n, 1.4), 12.1 + k*.14, .16, (k/11 - .5)*.8)
+add(bell(98, 1.4), 11.9, .16)
+for k in range(8): add(tick(1500 if k % 2 else 1200), 12.0 + k*.3, .18)
+for k, n in enumerate([81, 77, 79, 72, 72, 79, 81, 77]): add(bell(n, 1.0), 13.2 + k*.07, .1)
+for k in range(6): add(boing(320 + k*30), 13.3 + k*.1, .1, .5)
 # --- rush 14.6-16.4
 add(whoosh(1.8), 14.6, .45)
 for i, t0 in enumerate([14.62, 15.22, 15.82]):
