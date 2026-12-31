@@ -1,6 +1,6 @@
 import numpy as np, wave
 from scipy.signal import butter, sosfilt, fftconvolve
-SR = 44100; T = 22.0; N = int(SR * T)
+SR = 44100; T = 28.0; N = int(SR * T)
 rng = np.random.default_rng(31)
 L = np.zeros(N); R = np.zeros(N)
 def t_arr(d): return np.arange(int(d * SR)) / SR
@@ -100,6 +100,12 @@ for k, ch in enumerate(prog):
     for j, n in enumerate(ch): add(bell(n + 12, 1.6), t0 + j*.09, .1, (j - 1.5)*.3)
     add(piano(ch[0] - 24, 1.8), t0, .25)
 for k in range(24): add(musicbox([86, 90, 93, 98, 93, 90][k % 6], .8), 16.6 + k*.2, .08, np.sin(k)*.5)
+for k in range(7):
+    add(pop(220 + k*30), 20.5 + k*.34, .5, (k % 2)*.6 - .3); add(bell(86 + [0,2,4,5,7,9,11][k], 1.2), 20.5 + k*.34, .12)
+for k, ch in enumerate([[62, 66, 69, 74], [67, 71, 74, 79], [69, 73, 76, 81], [62, 66, 69, 74]]):
+    add(pad(ch, 2.2, .3), 22.0 + k*1.5, .4); add(piano(ch[0] - 12, 2.2), 22.0 + k*1.5, .2)
+    for j, n in enumerate(ch): add(musicbox(n + 12, 1.2), 22.0 + k*1.5 + j*.18, .07)
+add(bell(98, 3.0), 23.4, .15)
 # ---- mix
 ir = rng.standard_normal(int(2.2*SR))*np.exp(-t_arr(2.2)*2.8)*.03
 Lw = fftconvolve(L, ir)[:N]; Rw = fftconvolve(R, ir[::-1])[:N]
