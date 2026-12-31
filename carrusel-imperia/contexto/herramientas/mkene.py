@@ -45,7 +45,7 @@ CSS = '''
 .big{position:absolute;left:0;right:0;text-align:center;z-index:30;font:600 300px/1 "Cormorant Garamond",serif;color:var(--gold)}
 .stamp{position:absolute;z-index:35;padding:18px 46px;border:7px solid var(--dk);border-radius:20px;font:800 120px/1 Montserrat;letter-spacing:.06em;color:var(--dk);transform:rotate(-12deg);animation:stIn .45s cubic-bezier(.3,1.6,.5,1) 1.4s both;mix-blend-mode:multiply}
 @keyframes stIn{0%{opacity:0;transform:scale(2.4) rotate(-30deg)}100%{opacity:1;transform:rotate(-12deg)}}
-.hand{font-family:Caveat,cursive}
+.hand{font-family:"Cormorant Garamond",serif;font-style:italic}
 .chat{position:absolute;z-index:30;max-width:760px;padding:28px 36px;border-radius:34px;font:500 34px/1.35 Montserrat}
 .chat.q{left:90px;background:#2A241A;color:var(--iv);border-bottom-left-radius:8px}
 .chat.a{right:90px;background:var(--gold);color:#1A1712;border-bottom-right-radius:8px}
@@ -185,11 +185,11 @@ sets[5] = dict(name='Calculadora de sueño', mat='San Remo Doble Pillow top', st
 nb = '<div class="lines"></div><div class="margin"></div>'
 sets[6] = dict(name='Mi rutina de noche 2027', mat='Premium', sticker='Historia 3: Encuesta ("¿Cuál vas a cumplir primero?")', pages=[
     page(False, f'''{nb}<div class="kick" style="top:470px;left:190px;animation:wIn .7s ease-out .3s both">Propósitos que sí se cumplen</div>
-<div class="hd hand" style="top:520px;left:190px;font-size:140px;font-weight:700;line-height:.95">{W("Mi rutina <br> de noche <br> <i>2027</i>", .5)}</div>
-<div style="position:absolute;left:330px;top:1060px;width:600px;z-index:20;transform:rotate(-5deg);animation:matIn 1s cubic-bezier(.2,.9,.3,1) 1.2s both"><div style="padding:22px 22px 70px;background:#FFFDF8;box-shadow:0 20px 50px rgba(60,45,20,.25)"><img src="assets/ene27/label-premium-sin-anos.png" style="width:100%;display:block"><div class="hand" style="text-align:center;font-size:48px;color:var(--ink);margin-top:14px">mi nuevo hábito ♡</div></div><div style="position:absolute;left:220px;top:-22px;width:160px;height:44px;background:rgba(235,215,160,.75);transform:rotate(3deg)"></div></div>''', rif=True),
-    page(False, f'''{nb}<div class="hd hand" style="top:450px;left:190px;font-size:96px;font-weight:700">{W("Lo que <i>sí</i> voy a hacer:", .3)}</div>
-<div class="bd hand" style="top:660px;left:190px;font-size:66px;line-height:80px;color:var(--ink)">{W("1. Pantallas fuera 30 min antes. <br> 2. Cuarto oscuro y fresco. <br> 3. Misma hora, incluso el sábado. <br> 4. Cama solo para descansar.", .8, .07)}</div>'''),
-    page(False, f'''{nb}<div class="hd hand" style="top:450px;left:190px;font-size:96px;font-weight:700">{W("¿Cuál vas a <i>cumplir</i> primero?", .3)}</div>
+<div class="hd hand" style="top:520px;left:190px;font-size:130px;font-weight:600;line-height:.95">{W("Mi rutina <br> de noche <br> <i>2027</i>", .5)}</div>
+<div style="position:absolute;left:330px;top:1060px;width:600px;z-index:20;transform:rotate(-5deg);animation:matIn 1s cubic-bezier(.2,.9,.3,1) 1.2s both"><div style="padding:22px 22px 70px;background:#FFFDF8;box-shadow:0 20px 50px rgba(60,45,20,.25)"><img src="assets/enero/label-premium.png" style="width:100%;display:block"><div class="hand" style="text-align:center;font-size:48px;color:var(--ink);margin-top:14px">mi nuevo hábito ♡</div></div><div style="position:absolute;left:220px;top:-22px;width:160px;height:44px;background:rgba(235,215,160,.75);transform:rotate(3deg)"></div></div>''', rif=True),
+    page(False, f'''{nb}<div class="hd hand" style="top:450px;left:190px;font-size:92px;font-weight:600">{W("Lo que <i>sí</i> voy a hacer:", .3)}</div>
+<div class="bd hand" style="top:660px;left:190px;font-size:52px;line-height:80px;color:var(--ink)">{W("1. Pantallas fuera 30 min antes. <br> 2. Cuarto oscuro y fresco. <br> 3. Misma hora, incluso el sábado. <br> 4. Cama solo para descansar.", .8, .07)}</div>'''),
+    page(False, f'''{nb}<div class="hd hand" style="top:450px;left:190px;font-size:92px;font-weight:600">{W("¿Cuál vas a <i>cumplir</i> primero?", .3)}</div>
 {stk(820, 420, "Encuesta")}'''),
     page(True, f'''<div class="hd" style="top:450px;text-align:center">{W("El propósito más fácil: <br> <i>dormir</i> <i>como</i> <i>realeza.</i>", .3)}</div>
 {mat("m7168.png", 260, 860, 560)}
@@ -244,8 +244,8 @@ flyers = {
 <div class="bd" style="top:1400px;text-align:center;font:italic 500 56px 'Cormorant Garamond',serif;color:var(--hi);animation:wIn .8s ease-out 3s both">Descansa como realeza.</div>''')),
     'maestro': dict(fecha='2027-01-15', name='Día del Maestro', pg=page(False, f'''{nb}
 <div class="kick" style="top:470px;left:190px;animation:wIn .7s ease-out .2s both">15 de enero · Día del Maestro</div>
-<div class="hd hand" style="top:530px;left:190px;font-size:170px;font-weight:700;line-height:.95">{W("Gracias, <br> <i>profe.</i>", .5)}</div>
-<div class="bd hand" style="top:930px;left:190px;font-size:64px;line-height:80px;color:var(--ink)">{W("Por cada noche corrigiendo, <br> cada clase preparada <br> y cada paciencia infinita…", 1.4, .07)}</div>
+<div class="hd hand" style="top:530px;left:190px;font-size:160px;font-weight:600;line-height:.95">{W("Gracias, <br> <i>profe.</i>", .5)}</div>
+<div class="bd hand" style="top:930px;left:190px;font-size:52px;line-height:80px;color:var(--ink)">{W("Por cada noche corrigiendo, <br> cada clase preparada <br> y cada paciencia infinita…", 1.4, .07)}</div>
 <div class="hd" style="top:1240px;left:190px;font-size:84px">{W("hoy te toca <br> <i>descansar.</i>", 2.8)}</div>
 <div class="stamp" style="left:640px;top:1430px;font-size:46px;padding:14px 26px;border-width:5px;animation-delay:3.6s">10/10 ★</div>''')),
     'blue-monday': dict(fecha='2027-01-18', name='Blue Monday', pg=page(True, f'''<style>.strike{{position:relative;display:inline-block}}.strike:after{{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:8px;background:var(--gold);transform-origin:0 50%;animation:stro .6s ease-out 1.6s both}}@keyframes stro{{from{{transform:scaleX(0)}}to{{transform:none}}}}</style>
