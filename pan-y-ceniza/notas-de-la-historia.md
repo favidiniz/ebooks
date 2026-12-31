@@ -16,3 +16,11 @@
 - Plazo: dos noches (hasta el amanecer de pasado mañana): un nombre, la horca del Mercado o la Torre Vieja (el potro).
 - Celda en la torre de poniente; la custodian Kessel y el pequeño Aren (compañía del príncipe). Comida escondida bajo la paja.
 - Secundarios: capitán Brann (humillado con la soga), Lord Osric (quiere el potro), Halvard (segundo de Darián, nota que ella está en los huesos), Aldous (cirujano).
+
+## Continuidad (cap. 2)
+- Darián hace desfilar a 43 detenidos; la cara de Lira delata a la señora Ribas. Él le miente a la madre ("Lira ya lo dijo") y ella da el nombre: Mateo Ribas.
+- Las hijas Ribas vuelven a casa y contarán que Lira es una chivata: Lira ya no puede volver a la Ciudad Baja. Teresa (9) estaba escondida, está bien.
+- Lira queda rota: "Haga lo que quiera conmigo". Se le escapa "¿Y quién les va a llevar comida ahora?" (Pipo y Nina, él aún no sabe quiénes son).
+- Darián la defiende en el patio ("algo mío", "mi testigo"); el soldado de barba negra, 10 días de calabozo.
+- Ordena brasero, mantas, caldo, y en secreto cuatro comidas al día de su propia mesa. Halvard le cuenta que ella esconde pan bajo la paja.
+- Teo herido en el hombro, Brann lo busca. Guardias: Kessel (veterano, cicatriz) y Aren (joven, amable).

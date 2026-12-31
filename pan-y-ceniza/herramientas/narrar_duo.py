@@ -13,7 +13,8 @@ MEN = {"B": "el capitán Brann, voz ronca y brutal de cincuenta años",
        "O": "Lord Osric, viejo cortesano, voz untuosa y afilada",
        "H": "Halvard, caballero sereno y sobrio",
        "S": "un soldado",
-       "T": "Teo, joven de veintitrés años"}
+       "T": "Teo, joven de veintitrés años",
+       "F": "el Gordo Ferrán, comerciante asustado"}
 NOTE = ("Audiolibro de romance oscuro, leído en español latinoamericano neutro. "
         "Ella es la narradora: voz femenina cálida, íntima y expresiva, con pausas dramáticas; también interpreta a Lira, "
         "una muchacha de veintidós años, pobre, orgullosa e insolente, con una voz más joven y claramente distinta de la narración. "

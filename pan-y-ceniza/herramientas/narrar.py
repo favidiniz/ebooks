@@ -17,6 +17,7 @@ VOICES = {
   "H": ("Iapetus", "con la voz masculina serena y sobria de un caballero leal de unos treinta y cinco años"),
   "O": ("Rasalgethi", "con la voz masculina de un viejo cortesano de sesenta años, untuosa y afilada"),
   "S": ("Fenrir", "con la voz masculina de un soldado"),
+  "F": ("Schedar", "con la voz masculina de un comerciante gordo y asustado"),
   "T": ("Puck", "con la voz masculina de un joven de veintitrés años"),
 }
 ATTRIB = re.compile(r"^(dijo|repitió|contestó|respondió|preguntó|susurró|gritó|añadió|insistió)( (él|ella|Lira|Darián|Brann|Halvard|Osric|Teo))?[.,]?$", re.I)
