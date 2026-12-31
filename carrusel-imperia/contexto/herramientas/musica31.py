@@ -1,6 +1,6 @@
 import numpy as np, wave
 from scipy.signal import butter, sosfilt, fftconvolve
-SR = 44100; T = 24.0; N = int(SR * T)
+SR = 44100; T = 22.0; N = int(SR * T)
 rng = np.random.default_rng(31)
 L = np.zeros(N); R = np.zeros(N)
 def t_arr(d): return np.arange(int(d * SR)) / SR
@@ -59,39 +59,47 @@ def boom():
 def cymbal(d=3.5):
     t = t_arr(d); return hp(noise(d), 5000)*np.exp(-t*1.1)
 
-# --- A: paper music box (D major) 0-5.4
-mel = [74, 78, 81, 78, 76, 74, 76, 78, 69, 74, 78, 81, 83, 81]
-for k, n in enumerate(mel): add(musicbox(n), .2 + k*.36, .22, .3*np.sin(k))
-for k, n in enumerate([50, 57, 55, 57]): add(piano(n, 2.0), .2 + k*1.44, .18)
-add(whoosh(1.2), .9, .12)
-for t0, f in [(1.9, 160), (2.2, 200), (2.55, 230), (2.7, 260), (2.85, 300)]: add(pop(f), t0, .5, np.sin(t0*5)*.4)
-add(crinkle(.8), 4.85, .35)
-add(whoosh(.7, False), 4.95, .2)
-# --- B: gold line 5.4-11
-add(pad([62, 66, 69, 74], 5.8, 1.2), 5.4, .5)
-for k in range(16): add(bell([86, 90, 93, 98][k % 4], 1.2), 5.6 + k*.18, .06, (k % 2)*.6 - .3)
+# --- room 0-4.15: lullaby + clock ticks
+mel = [74, 78, 81, 78, 76, 74, 76, 78, 69, 74, 78, 81]
+for k, n in enumerate(mel): add(musicbox(n), .15 + k*.33, .2, .3*np.sin(k))
+for k, n in enumerate([50, 57, 55]): add(piano(n, 2.0), .15 + k*1.33, .16)
+for k in range(4): add(tick(1400), .5 + k*1.0, .07)
+for k in range(10): add(bell(93 + (k % 3)*2, .8), 4.0 + k*.04, .05)
+rt = t_arr(1.6); add(lp(noise(1.6), 200)*(rt/1.6), 4.15, .5)
+add(whoosh(1.6), 4.3, .35)
+# --- flight 5.7-9.8
+add(pad([62, 66, 69, 74], 4.4, 1.0), 5.6, .55)
+for k in range(20): add(bell([86, 90, 93, 98][k % 4], 1.2), 5.8 + k*.2, .06, (k % 2)*.6 - .3)
+for k, n in enumerate([74, 78, 81, 86, 83, 81, 78, 81]): add(piano(n, 1.6), 5.8 + k*.5, .16)
+for t0 in (6.6, 7.6, 8.6): add(bell(102, 1.5), t0, .1, .5); add(whoosh(.8), t0 - .1, .12)
+add(whoosh(1.0), 9.3, .3)
+# --- planet 9.8-14.6
+add(pad([59, 62, 66, 71], 4.9, .8), 9.8, .5)
+add(boom()[:int(.6*SR)]*np.linspace(1, 0, int(.6*SR)), 10.45, .5)
+for k, n in enumerate([71, 74, 78, 76, 74, 71, 69, 71]): add(musicbox(n + 12), 10.0 + k*.3, .14)
+def boing(f0=300):
+    t = t_arr(.35); return np.sin(2*np.pi*(f0 + 250*np.sin(t*18))*t)*np.exp(-t*9)
+for k in range(3):
+    t0 = 9.9 + k*.53 + .88
+    while t0 < 14.4: add(boing(260 + k*40), t0, .14, .5); t0 += 1.6
 scale = [74, 76, 78, 79, 81, 83, 85, 86, 88, 90, 91, 93]
-for k, n in enumerate(scale): add(bell(n, 1.4), 7.4 + k*.2, .16, (k/11 - .5)*.8)
-add(whoosh(1.1), 9.95, .3)
-add(bell(98, 2.5), 10.6, .18)
-# --- C: memories 10.6-15.4
-for k, ch in enumerate([[62, 66, 69], [59, 62, 66], [55, 59, 62], [57, 61, 64]]):
-    for j, n in enumerate(ch): add(piano(n + 12, 2.4), 10.6 + k*1.2 + j*.03, .14)
-    add(piano(ch[0] - 12, 2.4), 10.6 + k*1.2, .16)
-for k in range(8): add(click(), 10.6 + k*.32 + .5, .35, (k % 2)*.8 - .4)
-add(whoosh(.6), 14.95, .3)
-# --- D: countdown + party
-for i, t0 in enumerate([15.6, 16.32, 17.04]):
-    add(tick(900 + i*200), t0, .55); add(bell(81 + i*5, 1.0), t0, .12)
-rt = t_arr(2.0); add(hp(noise(2.0), 1500)*(rt/2.0)**2, 15.6, .22)
-add(boom(), 17.6, .9); add(cymbal(), 17.6, .3)
+for k, n in enumerate(scale): add(bell(n, 1.4), 12.1 + k*.14, .16, (k/11 - .5)*.8)
+# --- rush 14.6-16.4
+add(whoosh(1.8), 14.6, .45)
+for i, t0 in enumerate([14.62, 15.22, 15.82]):
+    add(tick(900 + i*200), t0, .55); add(bell(81 + i*5, 1.0), t0, .14)
+rt = t_arr(1.8); add(hp(noise(1.8), 1500)*(rt/1.8)**2, 14.6, .22)
+# --- 12! 16.4-22
+add(boom(), 16.4, .9); add(cymbal(), 16.4, .3)
+for t0 in (16.5, 16.8, 17.2, 17.6, 18.0, 19.4, 19.8):
+    add(hp(noise(.5), 3000)*np.exp(-t_arr(.5)*8)*(rng.random(int(.5*SR)) > .7), t0 + .2, .25, rng.uniform(-.6, .6))
 prog = [[62, 66, 69, 74], [67, 71, 74, 79], [64, 67, 71, 76], [69, 73, 76, 81], [62, 66, 69, 74]]
 for k, ch in enumerate(prog):
-    t0 = 17.6 + k*1.25
-    add(pad(ch, 1.6, .15), t0, .45)
+    t0 = 16.4 + k*1.12
+    add(pad(ch, 1.5, .15), t0, .45)
     for j, n in enumerate(ch): add(bell(n + 12, 1.6), t0 + j*.09, .1, (j - 1.5)*.3)
     add(piano(ch[0] - 24, 1.8), t0, .25)
-for k in range(24): add(musicbox([86, 90, 93, 98, 93, 90][k % 6], .8), 17.8 + k*.21, .08, np.sin(k)*.5)
+for k in range(24): add(musicbox([86, 90, 93, 98, 93, 90][k % 6], .8), 16.6 + k*.2, .08, np.sin(k)*.5)
 # ---- mix
 ir = rng.standard_normal(int(2.2*SR))*np.exp(-t_arr(2.2)*2.8)*.03
 Lw = fftconvolve(L, ir)[:N]; Rw = fftconvolve(R, ir[::-1])[:N]
