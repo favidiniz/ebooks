@@ -1,0 +1,18 @@
+# Pan y ceniza: notas para mantener la historia
+
+## Preferencias de la lectora (mantener en todos los capítulos)
+- Dark romance, enemies to lovers, slow burn de verdad. Capítulos muy largos, muchos diálogos, escenas en tiempo real.
+- Él: príncipe cruel, dominante, sarcástico, temido. No se apiada de ella por atracción instantánea.
+- Ella: insolente y dura por fuera, pero con miedo real que acaba mostrando.
+- Revelación clave para él (más adelante): darse cuenta de que ella ha pasado hambre, que la vida no le ha ido bien y que ha sido fuerte. Él causó esa hambre con el asedio. Semilla en el cap. 1: la obliga a devolver el pan.
+- El quiebre: él la quiebra siendo cruel, después de lo dura que ha sido ella. Tras eso, ella queda con un espíritu de rendición, muy indefensa y a su merced.
+- Después del quiebre, él la trata como un tesoro y la mantiene defendida frente a todos. Ella NO lo nota. Nada cursi ni cringe: se ve en acciones, órdenes y protección, y en sus pensamientos privados, no en declaraciones.
+- Lo romántico y lo íntimo, cuando llegue, siempre consensuado entre adultos; el cautiverio y el miedo son conflicto, no consentimiento.
+
+## Continuidad (cap. 1)
+- Lira, 22, Ciudad Baja de Ardenza. Cuida a Pipo (9) y Nina (6), calle del Pozo Seco. Hermano Bruno murió de hambre a los 7 en el asedio (secreto).
+- Darián de Valdremor, ~30, ojos ámbar, "el Príncipe del Hambre". Herido en el antebrazo (11 puntos).
+- Asesino: Teo (Mateo Ribas), amigo de infancia; ella no lo delata. Pasadizo tras la galería de retratos hasta la puerta del canal.
+- Plazo: dos noches (hasta el amanecer de pasado mañana): un nombre, la horca del Mercado o la Torre Vieja (el potro).
+- Celda en la torre de poniente; la custodian Kessel y el pequeño Aren (compañía del príncipe). Comida escondida bajo la paja.
+- Secundarios: capitán Brann (humillado con la soga), Lord Osric (quiere el potro), Halvard (segundo de Darián, nota que ella está en los huesos), Aldous (cirujano).
